@@ -1,6 +1,5 @@
 @import 'tailwindcss';
 @import '@nuxt/ui';
-@import './logo.css';
 
 @theme static {
   /* Typography Roles */
