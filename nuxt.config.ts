@@ -8,7 +8,16 @@ export default defineNuxtConfig({
     '@vueuse/nuxt',
     '@nuxtjs/seo',
     '@nuxt/image',
+    '@nuxtjs/turnstile',
   ],
+
+  app: {
+    head: {
+      htmlAttrs: {
+        lang: 'en',
+      },
+    },
+  },
 
   site: {
     url: env.siteUrl,
@@ -23,9 +32,20 @@ export default defineNuxtConfig({
   },
 
   runtimeConfig: {
+    turnstile: {
+      secretKey: env.turnstileSecretKey,
+    },
     public: {
+      turnstile: {
+        siteKey: env.turnstileSiteKey,
+      },
       siteUrl: env.siteUrl,
     },
+  },
+
+  turnstile: {
+    secretKey: env.turnstileSecretKey,
+    siteKey: env.turnstileSiteKey,
   },
 
   experimental: {},
