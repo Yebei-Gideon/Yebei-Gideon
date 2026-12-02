@@ -6,6 +6,7 @@ export default defineNuxtConfig({
     '@nuxt/eslint',
     '@nuxt/ui',
     '@vueuse/nuxt',
+    '@vueuse/motion/nuxt',
     '@nuxtjs/seo',
     '@nuxt/image',
     '@nuxtjs/turnstile',
