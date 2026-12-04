@@ -17,6 +17,97 @@ export default defineNuxtConfig({
       htmlAttrs: {
         lang: 'en',
       },
+      meta: [
+        { charset: 'utf-8' },
+        { name: 'viewport', content: 'width=device-width, initial-scale=1' },
+        { name: 'format-detection', content: 'telephone=no' },
+        { name: 'theme-color', content: '#21262c' },
+        { name: 'apple-mobile-web-app-title', content: 'YG' },
+        { name: 'msapplication-TileColor', content: '#21262c' },
+        { name: 'msapplication-TileImage', content: '/icons/favicon-144x144.png' },
+        { name: 'msapplication-config', content: '/browserconfig.xml' },
+      ],
+      link: [
+        { rel: 'apple-touch-icon', sizes: '57x57', href: '/icons/favicon-57x57.png' },
+        { rel: 'apple-touch-icon', sizes: '60x60', href: '/icons/favicon-60x60.png' },
+        { rel: 'apple-touch-icon', sizes: '72x72', href: '/icons/favicon-72x72.png' },
+        { rel: 'apple-touch-icon', sizes: '76x76', href: '/icons/favicon-76x76.png' },
+        { rel: 'apple-touch-icon', sizes: '114x114', href: '/icons/favicon-114x114.png' },
+        { rel: 'apple-touch-icon', sizes: '120x120', href: '/icons/favicon-120x120.png' },
+        { rel: 'apple-touch-icon', sizes: '144x144', href: '/icons/favicon-144x144.png' },
+        { rel: 'apple-touch-icon', sizes: '152x152', href: '/icons/favicon-152x152.png' },
+        { rel: 'apple-touch-icon', sizes: '180x180', href: '/icons/favicon-180x180.png' },
+        {
+          rel: 'icon',
+          type: 'image/png',
+          sizes: '16x16',
+          href: '/icons/favicon-16x16.png',
+        },
+        {
+          rel: 'icon',
+          type: 'image/png',
+          sizes: '32x32',
+          href: '/icons/favicon-32x32.png',
+        },
+        {
+          rel: 'icon',
+          type: 'image/png',
+          sizes: '96x96',
+          href: '/icons/favicon-96x96.png',
+        },
+        {
+          rel: 'icon',
+          type: 'image/png',
+          sizes: '192x192',
+          href: '/icons/favicon-192x192.png',
+        },
+        { rel: 'shortcut icon', type: 'image/x-icon', href: '/icons/favicon.ico' },
+        { rel: 'icon', type: 'image/x-icon', href: '/icons/favicon.ico' },
+
+        { rel: 'manifest', href: '/manifest.json' },
+
+        {
+          rel: 'icon',
+          type: 'image/png',
+          href: '/icons/favicon-96x96.png',
+          sizes: '96x96',
+        },
+        { rel: 'icon', type: 'image/svg+xml', href: '/icons/favicon.svg' },
+        { rel: 'shortcut icon', href: '/icons/favicon.ico' },
+        { rel: 'apple-touch-icon', sizes: '180x180', href: '/icons/apple-touch-icon.png' },
+
+        { rel: 'icon', type: 'image/svg+xml', href: '/icons/favicon.svg' },
+        {
+          rel: 'icon',
+          type: 'image/png',
+          href: '/icons/favicon-96x96.png',
+          sizes: '96x96',
+        },
+        { rel: 'apple-touch-icon', sizes: '180x180', href: '/icons/apple-touch-icon.png' },
+        { rel: 'manifest', href: '/manifest.json' },
+      ],
+    },
+  },
+
+  studio: {
+    dev: false,
+    route: '/editor',
+    git: {
+      commit: {
+        messagePrefix: '[Studio] Update content:',
+      },
+    },
+    repository: {
+      provider: 'github',
+      branch: 'main',
+      owner: 'Yebei-Gideon',
+      repo: 'portfolio',
+    },
+  },
+
+  vite: {
+    resolve: {
+      tsconfigPaths: true,
     },
   },
 
