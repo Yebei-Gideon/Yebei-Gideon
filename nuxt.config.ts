@@ -14,6 +14,17 @@ export default defineNuxtConfig({
     'nuxt-studio',
   ],
 
+  imports: {
+    dirs: [
+      'composables',
+      'composables/**',
+      'components',
+      'components/**',
+      'utils',
+      'utils/**',
+    ],
+  },
+
   app: {
     head: {
       htmlAttrs: {
