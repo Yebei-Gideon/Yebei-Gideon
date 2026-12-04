@@ -14,6 +14,7 @@ interface ProfileFact {
 interface IntroConfig {
   eyebrow: string;
   heading: string;
+  summary: string;
   leadName: string;
   leadSentence: string;
   bodyParagraph: string;
@@ -31,9 +32,11 @@ interface IntroConfig {
 const intro: IntroConfig = {
   eyebrow: '01 // Background',
   heading: 'Building web platforms, backend APIs, and connected ESP32 systems.',
+  summary:
+    'Full-stack web engineering, relational backend architecture, and embedded firmware grounded in Computer Science fundamentals.',
   leadName: 'Gideon Yebei',
   leadSentence:
-    ' - a Software Engineer at NodeWave and final-year B.Sc. Computer Science student at Kenyatta University.',
+    ', a Software Engineer at NodeWave and final-year B.Sc. Computer Science student at Kenyatta University.',
   bodyParagraph:
     'My work spans full-stack web development with TypeScript, Vue, and Nuxt, relational backend APIs with Node.js, NestJS, and PostgreSQL, and embedded C/C++ firmware for ESP32 devices. I focus on clean system boundaries, automated testing, and practical security controls like JWT/X.509 device authentication, strict API validation, and cryptographically signed over-the-air firmware rollouts.',
   facts: [
@@ -102,25 +105,28 @@ function reveal(delayMs: number) {
     class="pt-8 sm:pt-10 md:pt-12 lg:pt-16"
   >
     <div class="border-y border-x-0 sm:border border-default bg-transparent">
-      <!-- Top Section Header Bar -->
       <div
         v-motion="reveal(0)"
-        class="px-4 py-5 sm:px-8 sm:py-7 md:px-10 border-b border-default space-y-1.5 text-left"
+        class="px-4 py-5 sm:px-8 sm:py-7 md:px-10 border-b border-default flex flex-col lg:flex-row lg:items-end justify-between gap-6 text-left"
       >
-        <p class="font-mono text-[11px] sm:text-xs uppercase tracking-wider text-primary font-medium">
-          {{ intro.eyebrow }}
+        <div class="max-w-2xl space-y-1.5">
+          <p class="font-mono text-[11px] sm:text-xs uppercase tracking-wider text-primary font-medium">
+            {{ intro.eyebrow }}
+          </p>
+          <h2
+            id="intro-heading"
+            class="font-display text-2xl sm:text-3xl font-bold tracking-tight text-highlighted leading-tight"
+          >
+            {{ intro.heading }}
+          </h2>
+        </div>
+
+        <p class="max-w-md text-sm text-muted leading-relaxed">
+          {{ intro.summary }}
         </p>
-        <h2
-          id="intro-heading"
-          class="font-display max-w-3xl text-2xl sm:text-3xl font-bold tracking-tight text-highlighted leading-tight"
-        >
-          {{ intro.heading }}
-        </h2>
       </div>
 
-      <!-- Main Content Split: Direct Narrative (7 cols) + Structured Facts (5 cols) -->
       <div class="grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-default">
-        <!-- Left Column: Summary & Actions -->
         <div
           v-motion="reveal(80)"
           class="lg:col-span-7 px-4 py-7 sm:p-8 md:p-10 flex flex-col justify-between gap-8 text-left"
@@ -160,7 +166,6 @@ function reveal(delayMs: number) {
           </div>
         </div>
 
-        <!-- Right Column: Scannable Profile Snapshot -->
         <dl
           v-motion="reveal(150)"
           class="lg:col-span-5 divide-y divide-default text-left"

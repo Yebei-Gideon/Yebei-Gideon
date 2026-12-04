@@ -162,7 +162,6 @@ function reveal(delayMs: number) {
     class="pt-8 sm:pt-10 md:pt-12 lg:pt-16"
   >
     <div class="border-y border-x-0 sm:border border-default bg-transparent">
-      <!-- Top Section Header Bar -->
       <div
         v-motion="reveal(0)"
         class="px-4 py-5 sm:px-8 sm:py-7 md:px-10 border-b border-default flex flex-col lg:flex-row lg:items-end justify-between gap-6 text-left"
@@ -177,25 +176,27 @@ function reveal(delayMs: number) {
           >
             {{ expertise.heading }}
           </h2>
-          <p class="text-sm sm:text-base text-muted leading-relaxed">
-            {{ expertise.summary }}
-          </p>
         </div>
 
-        <UButton
-          :to="expertise.cta.to"
-          color="neutral"
-          variant="outline"
-          size="lg"
-          icon="i-lucide-arrow-right"
-          trailing
-          class="self-start lg:self-auto justify-center rounded-none font-mono text-xs uppercase tracking-wider min-h-11 px-5 shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
-        >
-          {{ expertise.cta.label }}
-        </UButton>
+        <div class="max-w-md space-y-3.5 lg:text-left">
+          <p class="text-sm text-muted leading-relaxed">
+            {{ expertise.summary }}
+          </p>
+
+          <UButton
+            :to="expertise.cta.to"
+            color="neutral"
+            variant="outline"
+            size="md"
+            icon="i-lucide-arrow-right"
+            trailing
+            class="rounded-none font-mono text-xs uppercase tracking-wider min-h-10 px-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+          >
+            {{ expertise.cta.label }}
+          </UButton>
+        </div>
       </div>
 
-      <!-- 2x2 Transparent Architectural Grid -->
       <div class="grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 text-left">
         <article
           v-for="(area, idx) in expertise.areas"
@@ -228,7 +229,6 @@ function reveal(delayMs: number) {
             </p>
           </div>
 
-          <!-- Transparent Bento Grid of Tags -->
           <div class="border border-default bg-transparent">
             <div class="px-3 py-1.5 border-b border-default flex items-center justify-between gap-2">
               <span class="font-mono text-[10px] uppercase tracking-wider font-semibold text-muted">

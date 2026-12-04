@@ -202,7 +202,6 @@ function reveal(delayMs: number) {
     class="pt-8 sm:pt-10 md:pt-12 lg:pt-16"
   >
     <div class="border-y border-x-0 sm:border border-default bg-transparent">
-      <!-- Top Section Header Bar -->
       <div
         v-motion="reveal(0)"
         class="px-4 py-5 sm:px-8 sm:py-7 md:px-10 border-b border-default flex flex-col lg:flex-row lg:items-end justify-between gap-6 text-left"
@@ -217,25 +216,27 @@ function reveal(delayMs: number) {
           >
             {{ sectionData.heading }}
           </h2>
-          <p class="text-sm sm:text-base text-muted leading-relaxed">
-            {{ sectionData.summary }}
-          </p>
         </div>
 
-        <UButton
-          :to="sectionData.cta.to"
-          color="neutral"
-          variant="outline"
-          size="lg"
-          icon="i-lucide-arrow-right"
-          trailing
-          class="self-start lg:self-auto justify-center rounded-none font-mono text-xs uppercase tracking-wider min-h-11 px-5 shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
-        >
-          {{ sectionData.cta.label }}
-        </UButton>
+        <div class="max-w-md space-y-3.5 lg:text-left">
+          <p class="text-sm text-muted leading-relaxed">
+            {{ sectionData.summary }}
+          </p>
+
+          <UButton
+            :to="sectionData.cta.to"
+            color="neutral"
+            variant="outline"
+            size="md"
+            icon="i-lucide-arrow-right"
+            trailing
+            class="rounded-none font-mono text-xs uppercase tracking-wider min-h-10 px-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+          >
+            {{ sectionData.cta.label }}
+          </UButton>
+        </div>
       </div>
 
-      <!-- Stack -->
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 divide-y sm:divide-y-0 text-left">
         <div
           v-for="(group, idx) in sectionData.categories"
@@ -243,14 +244,11 @@ function reveal(delayMs: number) {
           v-motion="reveal(50 + idx * 45)"
           class="px-4 py-6 sm:p-7 md:p-8 flex flex-col justify-between gap-5"
           :class="[
-            // Tablet (sm -> lg) 2-column borders
             idx % 2 === 1 ? 'sm:border-l sm:border-default' : '',
             idx >= 2 ? 'sm:border-t sm:border-default' : '',
-            // Desktop (lg+) 3-column resets & borders
             idx % 3 === 0 ? 'lg:border-l-0' : 'lg:border-l lg:border-default',
             idx === 2 ? 'lg:border-t-0' : '',
             idx >= 3 ? 'lg:border-t lg:border-default' : '',
-            // Span final row cleanly on 2-col and 3-col grids
             idx === sectionData.categories.length - 1 ? 'sm:col-span-2 lg:col-span-3' : '',
           ]"
         >

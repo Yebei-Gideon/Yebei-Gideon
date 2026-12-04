@@ -95,7 +95,6 @@ function reveal(delayMs: number) {
     class="pt-8 sm:pt-10 md:pt-12 lg:pt-16"
   >
     <div class="border-y border-x-0 sm:border border-default bg-transparent">
-      <!-- Section Header -->
       <div
         v-motion="reveal(0)"
         class="px-4 py-5 sm:px-8 sm:py-7 md:px-10 border-b border-default flex flex-col lg:flex-row lg:items-end justify-between gap-6 text-left"
@@ -110,25 +109,27 @@ function reveal(delayMs: number) {
           >
             Featured software and embedded engineering projects.
           </h2>
-          <p class="text-sm sm:text-base text-muted leading-relaxed">
-            Production web applications, backend APIs, and cryptographically signed ESP32 firmware delivery systems.
-          </p>
         </div>
 
-        <UButton
-          to="/projects"
-          color="primary"
-          variant="outline"
-          size="lg"
-          icon="i-lucide-arrow-right"
-          trailing
-          class="self-start lg:self-auto justify-center rounded-none font-mono text-xs uppercase tracking-wider min-h-11 px-5 shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
-        >
-          View All Projects
-        </UButton>
+        <div class="max-w-md space-y-3.5 lg:text-left">
+          <p class="text-sm text-muted leading-relaxed">
+            Production web applications, backend APIs, and cryptographically signed ESP32 firmware delivery systems.
+          </p>
+
+          <UButton
+            to="/projects"
+            color="primary"
+            variant="outline"
+            size="md"
+            icon="i-lucide-arrow-right"
+            trailing
+            class="rounded-none font-mono text-xs uppercase tracking-wider min-h-10 px-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+          >
+            View All Projects
+          </UButton>
+        </div>
       </div>
 
-      <!-- Featured Grid -->
       <div class="grid grid-cols-1 md:grid-cols-2 text-left">
         <article
           v-for="(project, idx) in featuredProjects"
@@ -142,7 +143,6 @@ function reveal(delayMs: number) {
           ]"
         >
           <div>
-            <!-- 16:9 Cover Image -->
             <NuxtLink
               :to="`/projects/${project.slug}`"
               :aria-label="`Read ${project.title} project details`"
@@ -163,9 +163,7 @@ function reveal(delayMs: number) {
               </span>
             </NuxtLink>
 
-            <!-- Card Body -->
             <div class="px-4 py-6 sm:px-8 sm:pt-6 sm:pb-5 space-y-4">
-              <!-- Index + Category · Type + Status Badge -->
               <div class="flex items-center justify-between gap-2 border-b border-default pb-3">
                 <div class="flex items-center gap-2 font-mono text-xs min-w-0">
                   <span class="font-semibold text-primary shrink-0">
@@ -179,7 +177,6 @@ function reveal(delayMs: number) {
                 <ProjectsSharedStatusBadge :status="project.status" />
               </div>
 
-              <!-- Title & Description -->
               <div class="space-y-2">
                 <h3 class="font-display text-lg sm:text-xl font-bold text-highlighted group-hover:text-primary transition-colors">
                   <NuxtLink
@@ -197,7 +194,6 @@ function reveal(delayMs: number) {
             </div>
           </div>
 
-          <!-- Card Footer -->
           <div class="px-4 pb-6 sm:px-8 sm:pb-7 space-y-4">
             <div
               v-if="project.technologies.length > 0"
