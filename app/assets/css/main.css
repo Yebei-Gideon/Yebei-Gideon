@@ -60,19 +60,36 @@
   --color-obsidian-950: #11141c;
 }
 
-/* Soft Warm Stone Surface Tokens (Light Mode - Eye-Friendly, WCAG AAA Contrast) */
-:root {
+/* Soft Warm Stone Surface Tokens (Light Mode) */
+:root,
+html.light {
   --ui-radius: 0px;
+  --ui-header-height: 4rem;
+
   --ui-bg: #f3f2ee;
   --ui-bg-muted: #eae8e2;
-  --ui-bg-elevated: #ebe9e3;
-  --ui-bg-accented: #e0ddd5;
-  --ui-border: #d5d1c6;
-  --ui-border-accented: #bfbab0;
-  --ui-text: #353944;
-  --ui-text-muted: #5c6270;
-  --ui-text-highlighted: #14171f;
+  --ui-bg-elevated: #e7e4dc;
+  --ui-bg-accented: #dcd8ce;
+  --ui-bg-inverted: #11141c;
 
+  --ui-border: #d5d1c6;
+  --ui-border-muted: #e0ddd4;
+  --ui-border-accented: #bfbab0;
+  --ui-border-inverted: #232938;
+
+  --ui-text-dimmed: #777d8c;
+  --ui-text-muted: #5c6270;
+  --ui-text-toned: #464b57;
+  --ui-text: #353944;
+  --ui-text-highlighted: #14171f;
+  --ui-text-inverted: #f4f6fb;
+
+  --ui-primary: var(--color-jade-600);
+  --ui-secondary: var(--color-amberforge-600);
+  --ui-accent: var(--color-cobalt-600);
+
+  --surface-chrome: rgba(243, 242, 238, 0.72);
+  --surface-panel: rgba(234, 232, 226, 0.45);
   --grid-line: rgba(20, 23, 31, 0.055);
   --scrollbar-track: #f3f2ee;
   --scrollbar-thumb: #b8b5ac;
@@ -81,17 +98,31 @@
 }
 
 /* Unified Deep Obsidian Surface Tokens (Dark Mode) */
-.dark {
+html.dark {
   --ui-bg: #11141c;
   --ui-bg-muted: #141822;
-  --ui-bg-elevated: #161a24;
-  --ui-bg-accented: #1e2330;
-  --ui-border: #232938;
-  --ui-border-accented: #30384c;
-  --ui-text: #cbd2e1;
-  --ui-text-muted: #8b95ab;
-  --ui-text-highlighted: #f4f6fb;
+  --ui-bg-elevated: #171c27;
+  --ui-bg-accented: #1e2433;
+  --ui-bg-inverted: #f4f6fb;
 
+  --ui-border: #232938;
+  --ui-border-muted: #1b202c;
+  --ui-border-accented: #30384c;
+  --ui-border-inverted: #d5d1c6;
+
+  --ui-text-dimmed: #697389;
+  --ui-text-muted: #8b95ab;
+  --ui-text-toned: #aeb7ca;
+  --ui-text: #cbd2e1;
+  --ui-text-highlighted: #f4f6fb;
+  --ui-text-inverted: #11141c;
+
+  --ui-primary: var(--color-jade-400);
+  --ui-secondary: var(--color-amberforge-400);
+  --ui-accent: var(--color-cobalt-400);
+
+  --surface-chrome: rgba(17, 20, 28, 0.72);
+  --surface-panel: rgba(20, 24, 34, 0.45);
   --grid-line: rgba(244, 246, 251, 0.04);
   --scrollbar-track: #11141c;
   --scrollbar-thumb: #2b3245;
@@ -111,10 +142,12 @@
     text-rendering: optimizeLegibility;
     transition:
       background-color 0.2s ease,
-      color 0.2s ease;
+      color 0.2s ease,
+      border-color 0.2s ease;
   }
 
   * {
+    border-color: var(--ui-border);
     scrollbar-width: thin;
     scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
   }
@@ -163,6 +196,18 @@
   samp {
     font-family: var(--font-mono);
   }
+}
+
+@utility surface-chrome {
+  background-color: var(--surface-chrome);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+@utility surface-panel {
+  background-color: var(--surface-panel);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
 }
 
 @utility bg-grid-pattern {
