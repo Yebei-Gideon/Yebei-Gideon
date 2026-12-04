@@ -1,0 +1,247 @@
+@utility no-print {
+  @media print {
+    display: none !important;
+    visibility: hidden !important;
+  }
+}
+
+@media print {
+  /* Override Nuxt UI dark/light tokens to high-contrast ink on white paper */
+  :root,
+  html.light,
+  html.dark {
+    --ui-bg: #ffffff !important;
+    --ui-bg-muted: #f8fafc !important;
+    --ui-bg-elevated: #f1f5f9 !important;
+    --ui-bg-accented: #e2e8f0 !important;
+    --ui-border: #cbd5e1 !important;
+    --ui-border-muted: #e2e8f0 !important;
+    --ui-border-accented: #94a3b8 !important;
+    --ui-text: #1e293b !important;
+    --ui-text-toned: #334155 !important;
+    --ui-text-muted: #475569 !important;
+    --ui-text-dimmed: #64748b !important;
+    --ui-text-highlighted: #090d16 !important;
+    --ui-primary: #09755a !important;
+  }
+
+  html,
+  body,
+  #__nuxt {
+    background: #ffffff !important;
+    color: #1e293b !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    font-size: 9.5pt !important;
+    line-height: 1.45 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  /* Hide site chrome, footer, background canvas, toasts, and Nuxt DevTools */
+  footer,
+  nav,
+  aside,
+  [role='banner'],
+  [role='contentinfo'],
+  [role='region'][aria-label*='Notification'],
+  #nuxt-devtools-container,
+  #nuxt-devtools-anchor,
+  [id^='nuxt-devtools'],
+  [class*='nuxt-devtools'],
+  iframe[src*='__nuxt_devtools__'],
+  body > *:not(#__nuxt) {
+    display: none !important;
+    visibility: hidden !important;
+  }
+
+  #__nuxt .fixed {
+    display: none !important;
+  }
+
+  .resume-page-wrapper {
+    max-width: none !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+  }
+
+  .resume-document {
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: none !important;
+    background: #ffffff !important;
+    color: #1e293b !important;
+    backdrop-filter: none !important;
+    box-shadow: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .resume-document svg {
+    display: inline-block !important;
+    visibility: visible !important;
+    color: #09755a !important;
+    fill: currentColor;
+  }
+
+  /* Header */
+  .resume-header {
+    display: grid !important;
+    grid-template-columns: 1fr !important;
+    visibility: visible !important;
+    margin-bottom: 10pt !important;
+    border: 1pt solid #94a3b8 !important;
+    background-color: #cbd5e1 !important;
+  }
+
+  .resume-identity-cell {
+    padding: 10pt 12pt !important;
+    background-color: #f8fafc !important;
+    text-align: center !important;
+  }
+
+  .resume-name {
+    font-size: 19pt !important;
+    line-height: 1.15 !important;
+    color: #090d16 !important;
+  }
+
+  .resume-headline {
+    font-size: 9pt !important;
+    font-weight: 600 !important;
+    color: #09755a !important;
+  }
+
+  .resume-contact-grid {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 1pt !important;
+    background-color: #cbd5e1 !important;
+  }
+
+  .resume-contact-grid > .bento-cell {
+    padding: 5pt 8pt !important;
+    background-color: #ffffff !important;
+  }
+
+  /* Sections */
+  .resume-section {
+    padding-top: 9pt !important;
+    margin-top: 9pt !important;
+    border-top: none !important;
+  }
+
+  .resume-section-heading {
+    font-size: 9.5pt !important;
+    color: #090d16 !important;
+    border-bottom: 1pt solid #94a3b8 !important;
+    padding-bottom: 3pt !important;
+    margin-bottom: 7pt !important;
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  /* Technical Stack Grid */
+  .resume-skills-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 1pt !important;
+    border: 1pt solid #cbd5e1 !important;
+    background-color: #cbd5e1 !important;
+  }
+
+  .resume-skills-grid > .bento-cell {
+    padding: 0 !important;
+    background-color: #ffffff !important;
+  }
+
+  .resume-skill-bento {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 1pt !important;
+    background-color: #cbd5e1 !important;
+  }
+
+  .resume-skill-bento > .bento-cell {
+    padding: 3pt 6pt !important;
+    background-color: #ffffff !important;
+    font-size: 7.75pt !important;
+    color: #090d16 !important;
+  }
+
+  /* Project Stack Grid */
+  .resume-project-stack {
+    border: 1pt solid #cbd5e1 !important;
+    background-color: #cbd5e1 !important;
+  }
+
+  .resume-project-stack-grid {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 1pt !important;
+    background-color: #cbd5e1 !important;
+  }
+
+  .resume-project-stack-grid.grid-cols-1 {
+    grid-template-columns: 1fr !important;
+  }
+
+  .resume-project-stack-grid.grid-cols-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+
+  .resume-project-stack-grid > .bento-cell {
+    padding: 3pt 6pt !important;
+    background-color: #ffffff !important;
+    font-size: 7.75pt !important;
+    color: #090d16 !important;
+  }
+
+  .print\:col-span-2 {
+    grid-column: span 2 / span 2 !important;
+  }
+
+  .print\:col-span-3 {
+    grid-column: span 3 / span 3 !important;
+  }
+
+  .resume-entry {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .resume-document a {
+    color: inherit !important;
+    text-decoration: none !important;
+  }
+
+  /* Timeline Rail */
+  .resume-timeline {
+    border-left: 1pt solid #94a3b8 !important;
+    margin-left: 6pt !important;
+  }
+
+  .resume-timeline-node {
+    border: 1pt solid #09755a !important;
+  }
+
+  .resume-timeline-node.bg-primary {
+    background-color: #09755a !important;
+  }
+
+  .resume-timeline-node.bg-default {
+    background-color: #ffffff !important;
+  }
+
+  /* Vector SVG Icons in Print */
+  .resume-document svg {
+    display: inline-block !important;
+    visibility: visible !important;
+    color: #09755a !important;
+    fill: currentColor;
+  }
+}
