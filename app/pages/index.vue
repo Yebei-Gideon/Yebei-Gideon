@@ -1,6 +1,6 @@
 <script setup lang="ts">
 useSeoMeta({
-  title: 'Gideon Yebei | Software Engineer & Systems Developer',
+  title: 'Home',
   description:
     'Explore the work, engineering projects, and technical interests of Gideon Yebei - Software Engineer, Web & Systems Developer, and Cybersecurity Specialist.',
   ogTitle: 'Gideon Yebei | Software Engineer',
@@ -9,11 +9,13 @@ useSeoMeta({
   ogType: 'website',
 });
 
+const { public: { siteUrl } } = useRuntimeConfig();
+
 useHead({
   link: [
     {
       rel: 'canonical',
-      href: '/',
+      href: `${siteUrl}/`,
     },
   ],
 });
@@ -22,5 +24,13 @@ useHead({
 <template>
   <UContainer class="max-w-7xl px-0 sm:px-6 lg:px-8">
     <HomeHero />
+    <HomeIntroduction />
+    <HomeExpertise />
+    <HomeFeaturedProjects />
+    <HomeTechnicalStack />
+    <HomeExperience />
+    <HomeOpenSource />
+    <HomeWriting />
+    <HomeContact />
   </UContainer>
 </template>
