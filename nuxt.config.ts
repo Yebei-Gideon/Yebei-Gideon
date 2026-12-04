@@ -10,6 +10,8 @@ export default defineNuxtConfig({
     '@nuxtjs/seo',
     '@nuxt/image',
     '@nuxtjs/turnstile',
+    '@nuxt/content',
+    'nuxt-studio',
   ],
 
   app: {
