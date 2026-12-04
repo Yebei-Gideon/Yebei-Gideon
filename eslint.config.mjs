@@ -84,7 +84,14 @@ export default withNuxt(
         'error',
         {
           case: 'kebabCase',
-          ignore: ['README.md'],
+          ignore: [
+            'node_modules',
+            'dist',
+            '.nuxt',
+            '.data',
+            '.output',
+            'README.md',
+          ],
         },
       ],
       'no-console': 'off',
