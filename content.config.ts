@@ -429,8 +429,11 @@ export default defineContentConfig({
           }),
         ).default([]),
         optionalSections: z.object({
-          languages: z.array(z.string()).default([]),
-          interests: z.array(z.string()).default([]),
+          languages: z.array(z.string()).optional().default([]),
+          availability: z.array(z.string()).optional().default([]),
+          interests: z.array(z.string()).optional().default([]),
+          community: z.array(z.string()).optional().default([]),
+          certifications: z.array(z.string()).optional().default([]),
         }).optional(),
         sectionOrder: z.array(
           z.enum([

@@ -1,0 +1,188 @@
+name: Gideon Yebei
+headline: Secure Software Development for Web, Backend, and Embedded Systems
+email: gideon.yebei.tech@gmail.com
+location: Nairobi, Kenya
+website: https://yebei.vercel.app
+pdfFilename: Gideon-Yebei-Resume.pdf
+
+summary: >-
+  Software Engineer focused on web and backend development, systems engineering,
+  and cybersecurity-conscious software design. Experienced in building maintainable
+  full-stack applications, reliable backend APIs, and connected embedded IoT
+  solutions through practical engineering and continuous learning.
+
+socialLinks:
+  - label: GitHub
+    handle: github.com/Yebei-Gideon
+    url: https://github.com/Yebei-Gideon
+  - label: LinkedIn
+    handle: linkedin.com/in/gideon-yebei
+    url: https://linkedin.com/in/gideon-yebei
+  - label: X
+    handle: x.com/0x00_GK
+    url: https://x.com/0x00_GK
+
+skillGroups:
+  - category: Programming Languages
+    items:
+      - TypeScript
+      - JavaScript
+      - Python
+      - Java
+      - Kotlin
+      - C / C++
+  - category: Frontend Development
+    items:
+      - Vue
+      - Nuxt
+      - HTML5
+      - CSS3
+      - Tailwind CSS
+  - category: Backend & APIs
+    items:
+      - Node.js
+      - Fastify
+      - NestJS
+      - REST API Design
+  - category: Databases & Data Layer
+    items:
+      - PostgreSQL
+      - Prisma
+      - Supabase
+  - category: Systems & Infrastructure
+    items:
+      - Linux
+      - Docker
+      - Git
+      - Bun
+      - Bash
+  - category: Embedded & IoT
+    items:
+      - ESP32
+      - Embedded C / C++
+      - Sensor & Device Integration
+  - category: Security-Focused Engineering
+    items:
+      - Authentication & Authorization
+      - API Security
+      - Secure Software Development
+      - Firmware OTA Update Security Concepts
+
+featuredExperienceSlugs:
+  - nodewave
+
+featuredLeadershipSlugs:
+  - nova-ryzex
+
+# CMS-controlled list of project slugs (file names without .md/.yml in content/projects/).
+# Only published, non-draft, non-archived projects matching these slugs will appear, in this exact order.
+featuredProjectSlugs:
+  - nodewave
+  - nodefota
+  - secure-iot-fota-platform
+  - fota-client-esp32
+
+fallbackExperience:
+  - slug: nodewave
+    organization: NodeWave
+    organizationUrl: https://nodewave.net
+    role: Software Engineer
+    employmentType: Apprenticeship
+    period: Jan 2025 – Present
+    location: Nairobi County, Kenya
+    workMode: Hybrid
+    summary: >-
+      Full-stack web and embedded IoT engineering across cloud telemetry dashboards,
+      content workflows, and device firmware validation.
+    highlights:
+      - Developed interactive web dashboards to enhance user engagement and data visualization.
+      - Conducted firmware testing for IoT devices, ensuring reliability and performance.
+      - Engaged in full-stack web development and website maintenance, optimizing user experience.
+      - Integrated content management systems (CMS) to streamline content updates and management.
+    technologies:
+      - Web Development
+      - Firmware
+      - TypeScript
+      - Vue & Nuxt
+      - IoT Systems
+
+education:
+  - institution: Kenyatta University
+    program: Bachelor of Science (BS), Computer Science
+    period: Sep 2022 – Dec 2026
+    statusNote: In Progress
+    icon: i-lucide-graduation-cap
+    activities: Volleyball, Computer Science Club
+    summary: >-
+      Mastering both theoretical concepts and practical applications, equipping myself to tackle complex problems and innovate in the tech industry.
+    skills:
+      - Computer Science
+      - Algorithms & Data Structures
+
+  - institution: ALX SE
+    program: Software Engineering
+    period: Nov 2023 – Sep 2024
+    icon: i-lucide-terminal
+    summary: >-
+      Enhancing my expertise by honing my skills in solving real-world engineering challenges.
+    skills:
+      - Git
+      - GitHub
+      - C / Python
+      - Linux & Systems
+
+  - institution: CS50
+    program: CS50's Introduction to Computer Science
+    icon: i-lucide-code-2
+    summary: >-
+      Gaining foundational computer science knowledge through CS50's Introduction to Computer Science, paving the way for a successful career in technology.
+    credentials:
+      - title: Certificate of Excellence - CS50x with Projectstake Academy
+    skills:
+      - Web Development
+      - Computer Science
+      - C / SQL / Python
+
+  - institution: ALX AiCE
+    program: Artificial Intelligence Career Essentials
+    period: May 2024 – Jun 2024
+    icon: i-lucide-sparkles
+    summary: >-
+      Advancing my career in AI through ALX AI Career Essentials and mastering essential AI workflows and tools.
+    credentials:
+      - title: ALX AI Career Essentials Certificate
+    skills:
+      - Entrepreneurship
+      - Professional Growth
+      - AI Tooling
+
+  - institution: ALX VA
+    program: Virtual Assistant
+    period: Sep 2024 – Nov 2024
+    icon: i-lucide-briefcase
+    summary: >-
+      Developed structured remote operations, executive communication, and workflow coordination capabilities.
+    credentials:
+      - title: ALX Virtual Assistant Certificate
+    skills:
+      - Virtual Assistance
+
+fallbackLeadership:
+  - slug: nova-ryzex
+    organization: NOVA-RYZEX
+    role: Founder / Leader
+    summary: >-
+      Technical initiative focused on collaborative software engineering,
+      open-source development, and peer knowledge sharing.
+    highlights:
+      - Coordinating collaborative software development initiatives and technical discussions.
+      - Fostering practical knowledge sharing around web development, systems programming, and secure engineering practices.
+    technologies: []
+
+optionalSections:
+  languages:
+    - English (Fluent)
+    - Swahili (Native)
+  availability:
+    - Remote & Hybrid (UTC+3 / EAT)
+  certifications: []
