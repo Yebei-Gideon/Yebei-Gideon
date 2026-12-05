@@ -19,8 +19,8 @@ const props = withDefaults(defineProps<{
   target: undefined,
   preview: true,
   prefetch: false,
-  underline: false,
-  icon: false,
+  underline: true,
+  icon: undefined,
 });
 
 const BaseNuxtLink = defineNuxtLink({
@@ -29,6 +29,7 @@ const BaseNuxtLink = defineNuxtLink({
 
 const isExternal = computed(() => /^https?:\/\//i.test(props.to));
 const shouldPreview = computed(() => isExternal.value && props.preview);
+const showExternalIcon = computed(() => props.icon ?? isExternal.value);
 
 const resolvedTarget = computed(() =>
   props.target ?? (isExternal.value ? '_blank' : undefined));
@@ -69,7 +70,7 @@ onMounted(() => {
 </script>
 
 <template>
-  <!-- External Link with ProseA-style Theme-Aware Popover -->
+  <!-- External Link with Theme-Aware Preview Popover -->
   <template v-if="isExternal">
     <UPopover
       v-if="isMounted && shouldPreview"
@@ -94,24 +95,19 @@ onMounted(() => {
         :rel="resolvedRel"
         data-link-preview-handled
         v-bind="$attrs"
-        :class="[
-          underline && 'group relative inline-flex items-baseline gap-1 font-medium text-highlighted hover:text-primary focus-visible:text-primary transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary',
-        ]"
+        class="inline-flex items-baseline gap-1 font-medium text-primary hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
         @pointerenter="loadPreview"
         @focus="loadPreview"
       >
-        <span
-          v-if="underline"
-          class="relative inline-block after:content-[''] after:absolute after:left-0 after:bottom-0 after:h-[1.5px] after:w-full after:bg-primary after:origin-left after:scale-x-0 group-hover:after:scale-x-100 group-focus-visible:after:scale-x-100 after:transition-transform after:duration-300 after:ease-out"
-        >
+        <span :class="underline ? 'app-link-underline' : ''">
           <slot />
         </span>
-        <slot v-else />
 
         <UIcon
-          v-if="icon"
+          v-if="showExternalIcon"
           name="i-lucide-arrow-up-right"
-          class="size-3.5 shrink-0 self-center text-primary/80 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+          mode="svg"
+          class="app-link-icon size-3.5 text-primary/85"
           aria-hidden="true"
         />
       </a>
@@ -168,6 +164,7 @@ onMounted(() => {
 
                 <UIcon
                   name="i-lucide-external-link"
+                  mode="svg"
                   class="size-3 text-muted shrink-0"
                   aria-hidden="true"
                 />
@@ -201,22 +198,17 @@ onMounted(() => {
       :rel="resolvedRel"
       :data-preview="preview ? undefined : 'false'"
       v-bind="$attrs"
-      :class="[
-        underline && 'group relative inline-flex items-baseline gap-1 font-medium text-highlighted hover:text-primary focus-visible:text-primary transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary',
-      ]"
+      class="inline-flex items-baseline gap-1 font-medium text-primary hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
     >
-      <span
-        v-if="underline"
-        class="relative inline-block after:content-[''] after:absolute after:left-0 after:bottom-0 after:h-[1.5px] after:w-full after:bg-primary after:origin-left after:scale-x-0 group-hover:after:scale-x-100 group-focus-visible:after:scale-x-100 after:transition-transform after:duration-300 after:ease-out"
-      >
+      <span :class="underline ? 'app-link-underline' : ''">
         <slot />
       </span>
-      <slot v-else />
 
       <UIcon
-        v-if="icon"
+        v-if="showExternalIcon"
         name="i-lucide-arrow-up-right"
-        class="size-3.5 shrink-0 self-center text-primary/80 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+        mode="svg"
+        class="app-link-icon size-3.5 text-primary/85"
         aria-hidden="true"
       />
     </a>
@@ -228,16 +220,18 @@ onMounted(() => {
     :to="to"
     :target="target"
     v-bind="$attrs"
-    :class="[
-      underline && 'group relative inline-block font-medium text-highlighted hover:text-primary focus-visible:text-primary transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary',
-    ]"
+    class="inline-flex items-baseline gap-1 font-medium text-primary hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
   >
-    <span
-      v-if="underline"
-      class="relative inline-block after:content-[''] after:absolute after:left-0 after:bottom-0 after:h-[1.5px] after:w-full after:bg-primary after:origin-left after:scale-x-0 group-hover:after:scale-x-100 group-focus-visible:after:scale-x-100 after:transition-transform after:duration-300 after:ease-out"
-    >
+    <span :class="underline ? 'app-link-underline' : ''">
       <slot />
     </span>
-    <slot v-else />
+
+    <UIcon
+      v-if="icon"
+      name="i-lucide-arrow-right"
+      mode="svg"
+      class="app-link-icon size-3.5 text-primary/85"
+      aria-hidden="true"
+    />
   </BaseNuxtLink>
 </template>

@@ -2,6 +2,7 @@
 @import '@nuxt/ui';
 @import './resume.css';
 @import './logo.css';
+@import './app-link.css';
 
 @theme static {
   /* Typography Roles */

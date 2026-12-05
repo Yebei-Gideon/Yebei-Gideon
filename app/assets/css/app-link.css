@@ -1,0 +1,117 @@
+@utility app-link {
+  position: relative;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.25rem;
+  font-weight: 500;
+  text-decoration: none;
+  background-image: linear-gradient(var(--ui-primary), var(--ui-primary));
+  background-position: 0% 100%;
+  background-repeat: no-repeat;
+  background-size: 0% 1.5px;
+  padding-bottom: 1px;
+  transition:
+    color 0.2s ease,
+    background-size 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+
+  &:hover,
+  &:focus-visible {
+    color: var(--ui-primary);
+    background-size: 100% 1.5px;
+  }
+}
+
+@utility app-link-underline {
+  display: inline;
+  text-decoration: none;
+  background-image: linear-gradient(var(--ui-primary), var(--ui-primary));
+  background-position: 0% 100%;
+  background-repeat: no-repeat;
+  background-size: 0% 1.5px;
+  padding-bottom: 1px;
+  transition: background-size 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+
+  &:hover,
+  &:focus-visible,
+  a:hover &,
+  a:focus-visible & {
+    background-size: 100% 1.5px;
+  }
+}
+
+@utility app-link-icon {
+  display: inline-block;
+  flex-shrink: 0;
+  align-self: center;
+  transition:
+    transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+    color 0.2s ease;
+
+  a:hover &,
+  a:focus-visible & {
+    transform: translate(2px, -2px);
+    color: var(--ui-primary);
+  }
+}
+
+/* Automatically style inline content / prose / external links across the site */
+@layer base {
+  .prose a[href],
+  [data-mdc-prose] a[href],
+  article a[href]:not([class*='border']):not([class*='px-']),
+  p a[href]:not([class*='border']):not([class*='px-']) {
+    position: relative;
+    display: inline;
+    text-decoration: none !important;
+    padding-bottom: 1px;
+    background-image: linear-gradient(var(--ui-primary), var(--ui-primary));
+    background-position: 0% 100%;
+    background-repeat: no-repeat;
+    background-size: 0% 1.5px;
+    transition:
+      color 0.2s ease,
+      background-size 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .prose a[href]:hover,
+  .prose a[href]:focus-visible,
+  [data-mdc-prose] a[href]:hover,
+  [data-mdc-prose] a[href]:focus-visible,
+  article a[href]:not([class*='border']):not([class*='px-']):hover,
+  article a[href]:not([class*='border']):not([class*='px-']):focus-visible,
+  p a[href]:not([class*='border']):not([class*='px-']):hover,
+  p a[href]:not([class*='border']):not([class*='px-']):focus-visible {
+    color: var(--ui-primary);
+    background-size: 100% 1.5px;
+  }
+
+  /* Trailing external link arrow for all http/https prose & inline links */
+  .prose a[href^='http']::after,
+  [data-mdc-prose] a[href^='http']::after,
+  article a[href^='http']:not([class*='border']):not([class*='px-'])::after,
+  p a[href^='http']:not([class*='border']):not([class*='px-'])::after {
+    content: '↗';
+    display: inline-block;
+    margin-left: 0.2em;
+    font-family: var(--font-mono, ui-monospace, monospace);
+    font-size: 0.85em;
+    line-height: 1;
+    color: var(--ui-primary);
+    opacity: 0.85;
+    transition:
+      transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 0.2s ease;
+  }
+
+  .prose a[href^='http']:hover::after,
+  .prose a[href^='http']:focus-visible::after,
+  [data-mdc-prose] a[href^='http']:hover::after,
+  [data-mdc-prose] a[href^='http']:focus-visible::after,
+  article a[href^='http']:not([class*='border']):not([class*='px-']):hover::after,
+  article a[href^='http']:not([class*='border']):not([class*='px-']):focus-visible::after,
+  p a[href^='http']:not([class*='border']):not([class*='px-']):hover::after,
+  p a[href^='http']:not([class*='border']):not([class*='px-']):focus-visible::after {
+    opacity: 1;
+    transform: translate(2px, -2px);
+  }
+}
