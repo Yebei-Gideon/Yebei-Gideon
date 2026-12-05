@@ -21,22 +21,14 @@ useSchemaOrg([
 
 <template>
   <UContainer class="max-w-7xl px-0 sm:px-6 lg:px-8 pb-20">
-    <ContactHero />
+    <ContactHero
+      email="yebei@nodewave.net"
+      github-url="https://github.com/Yebei-Gideon"
+      linkedin-url="https://linkedin.com/in/gideon-yebei"
+      x-url="https://x.com/0x00_GK"
+      location="Nairobi, Kenya · EAT (UTC+3)"
+    />
 
-    <div class="pt-8 sm:pt-10 md:pt-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-      <div class="lg:col-span-8">
-        <ContactForm />
-      </div>
-
-      <div class="lg:col-span-4">
-        <ContactChannels
-          email="yebei@nodewave.net"
-          github-url="https://github.com/Yebei-Gideon"
-          linkedin-url="https://linkedin.com/in/gideon-yebei"
-          x-url="https://x.com/0x00GK"
-          location="Nairobi, Kenya (EAT / UTC+3)"
-        />
-      </div>
-    </div>
+    <ContactForm />
   </UContainer>
 </template>

@@ -19,7 +19,7 @@ const props = withDefaults(defineProps<{
   email: 'yebei@nodewave.net',
   githubUrl: 'https://github.com/Yebei-Gideon',
   linkedinUrl: 'https://linkedin.com/in/gideon-yebei',
-  xUrl: 'https://x.com/0x00GK',
+  xUrl: 'https://x.com/0x00_GK',
   location: 'Nairobi, Kenya · EAT (UTC+3)',
   availability: 'Open to Engineering Roles & Consulting',
   responseWindow: 'Within 24 – 48 Hours',
@@ -59,7 +59,7 @@ const channels = computed<ChannelItem[]>(() =>
     },
     props.xUrl && {
       label: 'X / Twitter',
-      handle: '@0x00GK',
+      handle: '@0x00_GK',
       url: props.xUrl,
       icon: 'i-simple-icons-x',
     },
@@ -203,40 +203,42 @@ async function copyEmail() {
           </UButton>
         </div>
 
-        <a
+        <div
           v-for="(channel, idx) in channels"
           :key="channel.label"
-          :href="channel.url"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="group px-4 py-4 sm:px-6 sm:py-5 flex items-center justify-between gap-3 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary"
+          class="min-w-0 flex"
           :class="[
             idx === 0 ? 'max-lg:border-t max-lg:border-default lg:border-r lg:border-default' : '',
             idx === 1 ? 'max-lg:border-t max-lg:border-default sm:border-r sm:border-default' : '',
             idx === 2 ? 'max-lg:border-t max-lg:border-default' : '',
           ]"
         >
-          <div class="space-y-1 min-w-0">
-            <span class="font-mono text-[10px] uppercase tracking-wider text-muted flex items-center gap-1.5">
-              <UIcon
-                :name="channel.icon"
-                class="size-3.5 text-primary shrink-0"
-                aria-hidden="true"
-              />
-              <span>{{ channel.label }}</span>
-            </span>
-            <span class="block font-mono text-xs font-medium text-highlighted group-hover:text-primary transition-colors truncate">
-              {{ channel.handle }}
-            </span>
-          </div>
+          <UiAppLink
+            :to="channel.url"
+            class="group w-full px-4 py-4 sm:px-6 sm:py-5 flex items-center justify-between gap-3 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary"
+          >
+            <div class="space-y-1 min-w-0">
+              <span class="font-mono text-[10px] uppercase tracking-wider text-muted flex items-center gap-1.5">
+                <UIcon
+                  :name="channel.icon"
+                  class="size-3.5 text-primary shrink-0"
+                  aria-hidden="true"
+                />
+                <span>{{ channel.label }}</span>
+              </span>
+              <span class="block font-mono text-xs font-medium text-highlighted group-hover:text-primary transition-colors truncate">
+                {{ channel.handle }}
+              </span>
+            </div>
 
-          <UIcon
-            name="i-lucide-arrow-up-right"
-            class="size-4 text-muted group-hover:text-primary shrink-0 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-            aria-hidden="true"
-          />
-          <span class="sr-only">(opens in a new tab)</span>
-        </a>
+            <UIcon
+              name="i-lucide-arrow-up-right"
+              class="size-4 text-muted group-hover:text-primary shrink-0 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+              aria-hidden="true"
+            />
+            <span class="sr-only">(opens in a new tab)</span>
+          </UiAppLink>
+        </div>
       </div>
     </div>
   </section>

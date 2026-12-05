@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { useClipboard } from '@vueuse/core';
 import { z } from 'zod';
 
 import { useEditorialMotion } from '~/utils/motion/presets';
@@ -10,6 +11,13 @@ defineOptions({
 });
 
 type SubjectValue = 'engineering-role' | 'project-collaboration' | 'consulting-inquiry' | 'general';
+
+interface ContactApiResponse {
+  ok: boolean;
+  referenceId?: string;
+  receivedAt: string;
+  messageId?: string;
+}
 
 const subjectOptions: Array<{ value: SubjectValue; label: string; description: string }> = [
   {
@@ -85,9 +93,11 @@ const turnstileRef = useTemplateRef<{ reset?: () => void }>('turnstileRef');
 const isSubmitting = ref(false);
 const submittedSuccess = ref(false);
 const submittedEmail = ref('');
+const referenceId = ref('');
 const serverError = ref<string | null>(null);
 
 const toast = useToast();
+const { copy, copied } = useClipboard();
 const { fadeUp } = useEditorialMotion();
 
 const messageLength = computed(() => state.message.trim().length);
@@ -133,6 +143,19 @@ if (import.meta.client) {
   );
 }
 
+async function copyReference() {
+  if (!referenceId.value)
+    return;
+  await copy(referenceId.value);
+  toast.add({
+    title: 'Reference ID copied',
+    description: referenceId.value,
+    icon: 'i-lucide-check',
+    color: 'primary',
+    duration: 2200,
+  });
+}
+
 async function onSubmit(event: FormSubmitEvent<ContactSchema>) {
   serverError.value = null;
 
@@ -144,7 +167,7 @@ async function onSubmit(event: FormSubmitEvent<ContactSchema>) {
   isSubmitting.value = true;
 
   try {
-    await $fetch('/api/contact', {
+    const response = await $fetch<ContactApiResponse>('/api/contact', {
       method: 'POST',
       body: {
         ...event.data,
@@ -153,6 +176,7 @@ async function onSubmit(event: FormSubmitEvent<ContactSchema>) {
     });
 
     submittedEmail.value = event.data.email;
+    referenceId.value = response.referenceId ?? '';
     submittedSuccess.value = true;
 
     if (import.meta.client) {
@@ -161,10 +185,12 @@ async function onSubmit(event: FormSubmitEvent<ContactSchema>) {
 
     toast.add({
       title: 'Message dispatched',
-      description: 'Your message has been received.',
+      description: response.referenceId
+        ? `Confirmation receipt sent (${response.referenceId}).`
+        : 'Confirmation receipt sent to your inbox.',
       icon: 'i-lucide-check',
       color: 'primary',
-      duration: 4000,
+      duration: 4500,
     });
   } catch (err: unknown) {
     const fetchErr = err as { data?: { statusMessage?: string }; statusMessage?: string };
@@ -184,6 +210,7 @@ function resetForm() {
   state.message = '';
   state.website = '';
   turnstileToken.value = '';
+  referenceId.value = '';
   serverError.value = null;
   submittedSuccess.value = false;
   turnstileRef.value?.reset?.();
@@ -197,7 +224,6 @@ function resetForm() {
     class="pt-8 sm:pt-10 md:pt-12"
   >
     <div class="border-y border-x-0 sm:border border-default bg-transparent text-left">
-      <!-- Two-Column Desktop Section Header -->
       <div class="px-4 py-5 sm:px-8 sm:py-7 md:px-10 border-b border-default flex flex-col lg:flex-row lg:items-end justify-between gap-6">
         <div class="max-w-2xl space-y-1.5">
           <p class="font-mono text-[11px] sm:text-xs uppercase tracking-wider text-primary font-medium">
@@ -218,7 +244,6 @@ function resetForm() {
         </div>
       </div>
 
-      <!-- Main Split Bento Grid: Form (8 cols) + Inquiry Guidelines (4 cols) -->
       <div class="grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-default">
         <div class="lg:col-span-8 px-4 py-6 sm:p-8 md:p-10">
           <div
@@ -228,22 +253,48 @@ function resetForm() {
             aria-live="polite"
             class="space-y-6"
           >
-            <div class="border border-primary/50 p-5 sm:p-6 space-y-2">
-              <div class="flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-primary font-semibold">
-                <UIcon
-                  name="i-lucide-check-circle-2"
-                  class="size-4 shrink-0"
-                  aria-hidden="true"
-                />
-                <span>Message Received</span>
+            <div class="border border-primary/50 p-5 sm:p-6 space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-primary font-semibold">
+                  <UIcon
+                    name="i-lucide-check-circle-2"
+                    class="size-4 shrink-0"
+                    aria-hidden="true"
+                  />
+                  <span>Message Received</span>
+                </div>
+
+                <div
+                  v-if="referenceId"
+                  class="flex items-center gap-2"
+                >
+                  <span class="font-mono text-xs text-muted">
+                    REF // <span class="text-highlighted font-semibold">{{ referenceId }}</span>
+                  </span>
+                  <UButton
+                    type="button"
+                    :color="copied ? 'primary' : 'neutral'"
+                    variant="outline"
+                    size="xs"
+                    :icon="copied ? 'i-lucide-check' : 'i-lucide-copy'"
+                    aria-label="Copy reference ID"
+                    class="rounded-none font-mono text-[10px] uppercase tracking-wider"
+                    @click="copyReference"
+                  >
+                    {{ copied ? 'Copied' : 'Copy' }}
+                  </UButton>
+                </div>
               </div>
-              <p class="text-sm text-highlighted font-medium">
-                Your note has been logged and dispatched.
-              </p>
-              <p class="text-sm text-muted leading-relaxed">
-                I review incoming messages regularly and will reply directly to
-                <span class="font-mono text-xs text-highlighted">{{ submittedEmail }}</span>.
-              </p>
+
+              <div class="space-y-1.5">
+                <p class="text-sm text-highlighted font-medium">
+                  Your note has been logged and an automated confirmation receipt was sent to
+                  <span class="font-mono text-xs text-primary">{{ submittedEmail }}</span>.
+                </p>
+                <p class="text-sm text-muted leading-relaxed">
+                  I review incoming messages regularly and will reply directly within 24 to 48 hours (EAT / UTC+3).
+                </p>
+              </div>
             </div>
 
             <div class="flex flex-wrap items-center gap-3 pt-1">
@@ -433,7 +484,6 @@ function resetForm() {
           </UForm>
         </div>
 
-        <!-- Right Sidebar Column: Helpful Context Checklist -->
         <aside
           aria-label="Helpful context to include"
           class="lg:col-span-4 flex flex-col justify-between"

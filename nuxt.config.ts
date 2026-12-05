@@ -30,6 +30,8 @@ export default defineNuxtConfig({
       htmlAttrs: {
         lang: 'en',
       },
+      title: 'Yebei-Gideon - Software Engineer',
+      titleTemplate: '%s | Yebei-Gideon - Software Engineer',
       meta: [
         { charset: 'utf-8' },
         { name: 'viewport', content: 'width=device-width, initial-scale=1' },
@@ -137,6 +139,16 @@ export default defineNuxtConfig({
   },
 
   runtimeConfig: {
+    smtp: {
+      host: env.smtpHost,
+      port: env.smtpPort,
+      secure: env.smtpSecure,
+      user: env.smtpUser,
+      pass: env.smtpPass,
+      contactFromName: env.contactFromName,
+      contactFromEmail: env.contactFromEmail,
+      contactToEmail: env.contactToEmail,
+    },
     turnstile: {
       secretKey: env.turnstileSecretKey,
     },
