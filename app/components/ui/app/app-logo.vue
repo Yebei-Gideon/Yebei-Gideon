@@ -147,36 +147,36 @@ const SIZE_CLASSES: Record<LogoSize, {
   taglineClass: string;
 }> = {
   sm: {
-    box: 'size-8',
+    box: 'size-9',
     gap: 'gap-2.5',
-    blockW: 'w-[126px]',
-    wordmarkW: 126,
-    wordmarkH: 19,
-    taglineClass: 'text-[6.5px] tracking-[0.045em]',
+    blockW: 'w-[152px]',
+    wordmarkW: 152,
+    wordmarkH: 20,
+    taglineClass: 'text-[8px] tracking-[0.04em]',
   },
   md: {
     box: 'size-10',
-    gap: 'gap-3.5',
-    blockW: 'w-[142px]',
-    wordmarkW: 142,
+    gap: 'gap-3',
+    blockW: 'w-[162px]',
+    wordmarkW: 162,
     wordmarkH: 22,
-    taglineClass: 'text-[7.25px] tracking-[0.055em]',
+    taglineClass: 'text-[8.5px] tracking-[0.045em]',
   },
   lg: {
     box: 'size-12',
-    gap: 'gap-4',
-    blockW: 'w-[162px]',
-    wordmarkW: 162,
+    gap: 'gap-3.5',
+    blockW: 'w-[180px]',
+    wordmarkW: 180,
     wordmarkH: 25,
-    taglineClass: 'text-[8.25px] tracking-[0.06em]',
+    taglineClass: 'text-[9px] tracking-[0.05em]',
   },
   xl: {
     box: 'size-16',
-    gap: 'gap-5',
-    blockW: 'w-[186px]',
-    wordmarkW: 186,
+    gap: 'gap-4.5',
+    blockW: 'w-[204px]',
+    wordmarkW: 204,
     wordmarkH: 29,
-    taglineClass: 'text-[9.5px] tracking-[0.065em]',
+    taglineClass: 'text-[10px] tracking-[0.055em]',
   },
 };
 
@@ -217,7 +217,6 @@ const resolved = computed(() => {
   };
 });
 
-const clipId = useId();
 const animationKey = ref(0);
 
 function replay() {
@@ -232,7 +231,7 @@ function replay() {
     :is="interactive ? 'NuxtLink' : 'div'"
     :to="interactive ? to : undefined"
     aria-label="Yebei-Gideon"
-    class="group inline-flex select-none"
+    class="group inline-flex items-center select-none"
     :class="interactive ? 'focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary' : ''"
     @mouseenter="replay"
   >
@@ -242,15 +241,16 @@ function replay() {
       :class="[
         resolved.isStacked ? 'flex-col items-start' : 'flex-row items-center',
         resolved.dims.gap,
-        preset === 'terminal' ? 'px-3 py-1.5 bg-muted border border-default' : '',
-        preset === 'kernel' ? 'px-3 py-2 bg-default border border-default' : '',
-        preset === 'blueprint' ? 'p-3.5 bg-default border border-default' : '',
+        resolved.isMonoWordmark ? 'px-2.5 py-1.5 surface-panel border border-default' : '',
+        preset === 'terminal' ? 'px-2.5 py-1.5 surface-panel border border-default' : '',
+        preset === 'kernel' ? 'px-2.5 py-1.5 surface-panel border border-default' : '',
+        preset === 'blueprint' ? 'px-2.5 py-1.5 surface-panel border border-default' : '',
       ]"
     >
       <!-- ICON CELL -->
       <div
         v-if="resolved.showIcon"
-        class="relative shrink-0 overflow-hidden bg-default border border-default transition-colors duration-200 group-hover:border-primary"
+        class="relative shrink-0 overflow-hidden surface-panel border border-default transition-colors duration-200 group-hover:border-primary"
         :class="resolved.dims.box"
       >
         <!-- PIXEL MONOGRAM -->
@@ -269,8 +269,8 @@ function replay() {
             y="1"
             width="1"
             height="1"
-            fill="var(--color-jade-500)"
-            :class="animated ? 'animate-[node-pulse_1.6s_steps(2)_infinite]' : ''"
+            fill="var(--ui-primary)"
+            :class="animated ? 'logo-node-pulse-steps' : ''"
           />
           <rect
             v-for="([px, py], idx) in PIXEL_Y"
@@ -279,8 +279,8 @@ function replay() {
             :y="py"
             width="1"
             height="1"
-            fill="var(--color-jade-500)"
-            :class="animated ? 'animate-[pixel-pop_0.18s_steps(2)_both]' : ''"
+            fill="var(--ui-primary)"
+            :class="animated ? 'logo-pixel-pop' : ''"
             :style="animated ? { animationDelay: `${idx * 22}ms` } : undefined"
           />
           <rect
@@ -291,7 +291,7 @@ function replay() {
             width="1"
             height="1"
             fill="var(--ui-text-highlighted)"
-            :class="animated ? 'animate-[pixel-pop_0.18s_steps(2)_both]' : ''"
+            :class="animated ? 'logo-pixel-pop' : ''"
             :style="animated ? { animationDelay: `${160 + idx * 18}ms` } : undefined"
           />
         </svg>
@@ -317,7 +317,7 @@ function replay() {
           />
           <path
             d="M7 8 L11.5 16.5 L16 8 L11.5 16.5 L11.5 28"
-            stroke="var(--color-jade-500)"
+            stroke="var(--ui-primary)"
             stroke-width="2.25"
             stroke-linecap="square"
             stroke-linejoin="miter"
@@ -368,7 +368,7 @@ function replay() {
             y="16.5"
             width="3"
             height="3"
-            fill="var(--color-jade-500)"
+            fill="var(--ui-primary)"
             opacity="0"
           >
             <animate
@@ -382,7 +382,7 @@ function replay() {
           </rect>
         </svg>
 
-        <!-- CIRCUIT MONOGRAM (PCB Copper Traces + Solder Vias) -->
+        <!-- CIRCUIT MONOGRAM -->
         <svg
           v-else-if="preset === 'circuit'"
           width="100%"
@@ -392,17 +392,15 @@ function replay() {
           xmlns="http://www.w3.org/2000/svg"
           aria-hidden="true"
         >
-          <!-- Bus Edge Pins -->
           <path
             d="M0 11H4M0 25H4M32 11H36M32 25H36"
             stroke="var(--ui-border-accented)"
             stroke-width="1"
           />
 
-          <!-- Base Trace Paths -->
           <path
             d="M7 8L11.5 16.5L16 8M11.5 16.5V28"
-            stroke="var(--color-jade-500)"
+            stroke="var(--ui-primary)"
             stroke-width="2"
             stroke-linecap="square"
             :class="animated ? 'logo-stroke-y' : ''"
@@ -415,17 +413,15 @@ function replay() {
             :class="animated ? 'logo-stroke-g' : ''"
           />
 
-          <!-- Signal Pulse Overlay -->
           <path
             v-if="animated"
             d="M29 11H19.5V27H29V19.5H24"
-            stroke="var(--color-jade-400)"
+            stroke="var(--ui-primary)"
             stroke-width="2"
             stroke-dasharray="10 52"
-            class="animate-[circuit-pulse_2s_linear_infinite]"
+            class="logo-circuit-pulse"
           />
 
-          <!-- Solder Vias -->
           <rect
             v-for="([vx, vy], idx) in CIRCUIT_VIAS_Y"
             :key="`vy-${idx}`"
@@ -434,7 +430,7 @@ function replay() {
             width="3"
             height="3"
             fill="var(--ui-bg)"
-            stroke="var(--color-jade-500)"
+            stroke="var(--ui-primary)"
             stroke-width="1"
           />
           <rect
@@ -450,7 +446,7 @@ function replay() {
           />
         </svg>
 
-        <!-- MATRIX MONOGRAM (Binary/Hex Scramble -> Vector Lock) -->
+        <!-- MATRIX MONOGRAM -->
         <svg
           v-else-if="preset === 'matrix'"
           width="100%"
@@ -460,26 +456,24 @@ function replay() {
           xmlns="http://www.w3.org/2000/svg"
           aria-hidden="true"
         >
-          <!-- Ephemeral Hex Glyphs -->
           <g v-if="animated">
             <text
               v-for="(glyph, idx) in MATRIX_GLYPHS"
               :key="`mg-${idx}`"
               :x="glyph.x"
               :y="glyph.y"
-              fill="var(--color-jade-500)"
-              class="font-mono text-[7px] font-bold animate-[matrix-flash_0.55s_steps(2)_both]"
+              fill="var(--ui-primary)"
+              class="font-mono text-[7px] font-bold logo-matrix-flash"
               :style="{ animationDelay: glyph.delay }"
             >
               {{ glyph.text }}
             </text>
           </g>
 
-          <!-- Locked Vector Monogram -->
-          <g :class="animated ? 'animate-[matrix-lock_0.3s_ease_0.36s_both]' : ''">
+          <g :class="animated ? 'logo-matrix-lock' : ''">
             <path
               d="M7 8L11.5 16.5L16 8M11.5 16.5V28"
-              stroke="var(--color-jade-500)"
+              stroke="var(--ui-primary)"
               stroke-width="2.25"
               stroke-linecap="square"
               stroke-linejoin="miter"
@@ -506,8 +500,8 @@ function replay() {
         >
           <g
             v-if="preset === 'blueprint'"
-            stroke="var(--ui-border)"
-            stroke-width="0.5"
+            stroke="var(--ui-border-muted)"
+            stroke-width="0.6"
           >
             <line
               x1="12"
@@ -546,13 +540,13 @@ function replay() {
             y="3"
             width="2"
             height="2"
-            fill="var(--color-jade-500)"
-            :class="animated ? 'animate-[node-pulse_2.2s_ease-in-out_infinite]' : ''"
+            fill="var(--ui-primary)"
+            :class="animated ? 'logo-node-pulse' : ''"
           />
 
           <path
             d="M7 8L11.5 16.5L16 8M11.5 16.5V28"
-            stroke="var(--color-jade-500)"
+            stroke="var(--ui-primary)"
             stroke-width="2.25"
             stroke-linecap="square"
             stroke-linejoin="miter"
@@ -571,7 +565,7 @@ function replay() {
 
         <div
           v-if="preset === 'blueprint' && animated"
-          class="pointer-events-none absolute inset-x-0 top-0 h-1 bg-primary/45 animate-[blueprint-scan_2.4s_linear_infinite]"
+          class="pointer-events-none absolute inset-x-0 top-0 h-1 bg-primary/45 logo-blueprint-scan"
         />
       </div>
 
@@ -595,33 +589,23 @@ function replay() {
             <svg
               :width="resolved.dims.wordmarkW"
               :height="resolved.dims.wordmarkH"
-              viewBox="0 0 120 22"
+              viewBox="0 0 130 22"
               preserveAspectRatio="xMinYMid meet"
               fill="none"
               xmlns="http://www.w3.org/2000/svg"
               class="w-full overflow-visible"
               aria-hidden="true"
             >
-              <defs>
-                <clipPath :id="clipId">
-                  <rect
-                    x="0"
-                    y="0"
-                    :width="animated ? undefined : 120"
-                    height="22"
-                    :class="animated ? 'logo-type-clip' : ''"
-                  />
-                </clipPath>
-              </defs>
-
               <text
                 x="0"
                 y="17"
                 fill="var(--ui-text-highlighted)"
-                :clip-path="`url(#${clipId})`"
-                :class="resolved.isMonoWordmark ? 'font-mono text-[15px] font-bold tracking-tight' : 'font-display text-[18px] font-bold tracking-tight'"
+                :class="[
+                  resolved.isMonoWordmark ? 'font-mono text-[15px] font-bold tracking-tight' : 'font-display text-[18px] font-bold tracking-tight',
+                  animated ? 'logo-wordmark-reveal' : '',
+                ]"
               >
-                Yebei<tspan fill="var(--color-jade-500)">-</tspan>Gideon
+                Yebei<tspan fill="var(--ui-primary)">-</tspan>Gideon
               </text>
 
               <rect
@@ -630,24 +614,23 @@ function replay() {
                 y="3"
                 :width="resolved.isMonoWordmark ? 6 : 2"
                 height="15"
-                fill="var(--color-jade-500)"
+                fill="var(--ui-primary)"
                 :class="animated ? 'logo-cursor' : ''"
               />
             </svg>
 
             <span
               v-if="resolved.showTagline"
-              class="block w-full truncate font-mono uppercase text-muted leading-none mt-1"
+              class="block w-full truncate font-mono uppercase text-muted leading-none mt-1 transition-colors group-hover:text-toned"
               :class="[
                 resolved.dims.taglineClass,
-                animated ? 'animate-[meta-fade_0.4s_ease_0.85s_both]' : '',
+                animated ? 'logo-meta-fade' : '',
               ]"
             >
               {{ resolved.taglineText }}
             </span>
           </div>
 
-          <!-- Kernel Systemd [ OK ] Telemetry Pill -->
           <span
             v-if="preset === 'kernel'"
             class="ml-1.5 inline-flex items-center gap-1 px-1.5 py-0.5 bg-primary/10 border border-primary/30 font-mono text-[8px] font-semibold text-primary leading-none"
@@ -659,168 +642,3 @@ function replay() {
     </div>
   </component>
 </template>
-
-<style scoped>
-@reference '~/assets/css/main.css';
-
-@utility logo-stroke-y {
-  stroke-dasharray: 42;
-  stroke-dashoffset: 42;
-  animation: draw-stroke 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-}
-
-@utility logo-stroke-g {
-  stroke-dasharray: 62;
-  stroke-dashoffset: 62;
-  animation: draw-stroke 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.14s forwards;
-}
-
-@utility logo-type-clip {
-  width: 0px;
-  animation: type-clip 0.84s steps(12, end) 0.28s forwards;
-}
-
-@utility logo-cursor {
-  opacity: 0;
-  animation:
-    cursor-track 0.84s steps(12, end) 0.28s forwards,
-    cursor-blink 0.85s steps(2, start) 1.12s infinite;
-}
-
-@keyframes draw-stroke {
-  to {
-    stroke-dashoffset: 0;
-  }
-}
-
-@keyframes type-clip {
-  from {
-    width: 0px;
-  }
-  to {
-    width: 112px;
-  }
-}
-
-@keyframes cursor-track {
-  0% {
-    opacity: 1;
-    transform: translateX(0px);
-  }
-  100% {
-    opacity: 1;
-    transform: translateX(114px);
-  }
-}
-
-@keyframes cursor-blink {
-  0%,
-  49% {
-    opacity: 1;
-  }
-  50%,
-  100% {
-    opacity: 0;
-  }
-}
-
-@keyframes node-pulse {
-  0%,
-  100% {
-    opacity: 0.35;
-  }
-  50% {
-    opacity: 1;
-  }
-}
-
-@keyframes meta-fade {
-  from {
-    opacity: 0;
-    transform: translateY(2px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes pixel-pop {
-  from {
-    opacity: 0;
-    transform: scale(0.4);
-  }
-  to {
-    opacity: 1;
-    transform: scale(1);
-  }
-}
-
-@keyframes blueprint-scan {
-  0% {
-    transform: translateY(-100%);
-    opacity: 0;
-  }
-  20% {
-    opacity: 0.85;
-  }
-  80% {
-    opacity: 0.85;
-  }
-  100% {
-    transform: translateY(1600%);
-    opacity: 0;
-  }
-}
-
-@keyframes circuit-pulse {
-  from {
-    stroke-dashoffset: 62;
-  }
-  to {
-    stroke-dashoffset: 0;
-  }
-}
-
-@keyframes matrix-flash {
-  0% {
-    opacity: 0;
-  }
-  30% {
-    opacity: 1;
-  }
-  100% {
-    opacity: 0;
-  }
-}
-
-@keyframes matrix-lock {
-  from {
-    opacity: 0;
-    transform: scale(0.92);
-  }
-  to {
-    opacity: 1;
-    transform: scale(1);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .logo-stroke-y,
-  .logo-stroke-g {
-    stroke-dashoffset: 0;
-    animation: none;
-  }
-
-  .logo-type-clip {
-    width: 112px;
-    animation: none;
-  }
-
-  .logo-cursor {
-    opacity: 1;
-    transform: translateX(114px);
-    animation: none;
-  }
-}
-</style>

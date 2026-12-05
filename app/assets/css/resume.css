@@ -5,6 +5,59 @@
   }
 }
 
+/* Native Tailwind v4 utilities so better-tailwindcss recognizes all resume-* classes */
+@utility resume-page-wrapper {
+  box-sizing: border-box;
+}
+@utility resume-document {
+  box-sizing: border-box;
+}
+@utility resume-header {
+  box-sizing: border-box;
+}
+@utility resume-identity-cell {
+  box-sizing: border-box;
+}
+@utility resume-name {
+  box-sizing: border-box;
+}
+@utility resume-headline {
+  box-sizing: border-box;
+}
+@utility resume-contact-grid {
+  box-sizing: border-box;
+}
+@utility resume-section {
+  box-sizing: border-box;
+}
+@utility resume-section-heading {
+  box-sizing: border-box;
+}
+@utility resume-skills-grid {
+  box-sizing: border-box;
+}
+@utility resume-skill-bento {
+  box-sizing: border-box;
+}
+@utility resume-project-stack {
+  box-sizing: border-box;
+}
+@utility resume-project-stack-grid {
+  box-sizing: border-box;
+}
+@utility resume-timeline {
+  box-sizing: border-box;
+}
+@utility resume-timeline-node {
+  box-sizing: border-box;
+}
+@utility resume-entry {
+  box-sizing: border-box;
+}
+@utility resume-additional-grid {
+  box-sizing: border-box;
+}
+
 @media print {
   /* Override Nuxt UI dark/light tokens to high-contrast ink on white paper */
   :root,
@@ -32,8 +85,8 @@
     color: #1e293b !important;
     margin: 0 !important;
     padding: 0 !important;
-    font-size: 9.5pt !important;
-    line-height: 1.45 !important;
+    font-size: 9pt !important;
+    line-height: 1.4 !important;
     -webkit-print-color-adjust: exact !important;
     print-color-adjust: exact !important;
   }
@@ -81,6 +134,10 @@
     transform: none !important;
   }
 
+  .resume-document > * + * {
+    margin-top: 8pt !important;
+  }
+
   .resume-document svg {
     display: inline-block !important;
     visibility: visible !important;
@@ -90,100 +147,96 @@
 
   /* Header */
   .resume-header {
-    display: grid !important;
-    grid-template-columns: 1fr !important;
+    display: block !important;
     visibility: visible !important;
-    margin-bottom: 10pt !important;
+    margin-bottom: 8pt !important;
     border: 1pt solid #94a3b8 !important;
-    background-color: #cbd5e1 !important;
+    background-color: #ffffff !important;
   }
 
   .resume-identity-cell {
-    padding: 10pt 12pt !important;
+    padding: 8pt 10pt !important;
     background-color: #f8fafc !important;
+    border-bottom: 1pt solid #94a3b8 !important;
     text-align: center !important;
   }
 
   .resume-name {
-    font-size: 19pt !important;
+    font-size: 18pt !important;
     line-height: 1.15 !important;
     color: #090d16 !important;
   }
 
   .resume-headline {
-    font-size: 9pt !important;
+    font-size: 8.5pt !important;
     font-weight: 600 !important;
     color: #09755a !important;
   }
 
   .resume-contact-grid {
     display: grid !important;
-    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-    gap: 1pt !important;
-    background-color: #cbd5e1 !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    background-color: #ffffff !important;
   }
 
   .resume-contact-grid > .bento-cell {
-    padding: 5pt 8pt !important;
+    padding: 4pt 8pt !important;
     background-color: #ffffff !important;
+    border-color: #cbd5e1 !important;
   }
 
   /* Sections */
   .resume-section {
-    padding-top: 9pt !important;
-    margin-top: 9pt !important;
+    padding-top: 8pt !important;
+    margin-top: 8pt !important;
     border-top: none !important;
   }
 
   .resume-section-heading {
-    font-size: 9.5pt !important;
+    font-size: 9pt !important;
     color: #090d16 !important;
     border-bottom: 1pt solid #94a3b8 !important;
-    padding-bottom: 3pt !important;
-    margin-bottom: 7pt !important;
-    break-after: avoid;
-    page-break-after: avoid;
+    padding-bottom: 2.5pt !important;
+    margin-bottom: 6pt !important;
   }
 
   /* Technical Stack Grid */
   .resume-skills-grid {
     display: grid !important;
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-    gap: 1pt !important;
     border: 1pt solid #cbd5e1 !important;
-    background-color: #cbd5e1 !important;
-  }
-
-  .resume-skills-grid > .bento-cell {
-    padding: 0 !important;
     background-color: #ffffff !important;
   }
 
   .resume-skill-bento {
     display: grid !important;
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-    gap: 1pt !important;
-    background-color: #cbd5e1 !important;
+    background-color: #ffffff !important;
   }
 
-  .resume-skill-bento > .bento-cell {
-    padding: 3pt 6pt !important;
+  .resume-skill-bento.print\:grid-cols-4 {
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  }
+
+  .resume-skill-bento > li,
+  .resume-project-stack-grid > li {
+    padding: 2.5pt 5pt !important;
     background-color: #ffffff !important;
-    font-size: 7.75pt !important;
+    border-color: #cbd5e1 !important;
+    font-size: 7.5pt !important;
     color: #090d16 !important;
   }
 
-  /* Project Stack Grid */
+  /* Project & Experience Stack Grid */
   .resume-project-stack {
     border: 1pt solid #cbd5e1 !important;
-    background-color: #cbd5e1 !important;
+    background-color: #ffffff !important;
   }
 
   .resume-project-stack-grid {
     display: grid !important;
     grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-    gap: 1pt !important;
-    background-color: #cbd5e1 !important;
+    background-color: #ffffff !important;
   }
 
   .resume-project-stack-grid.grid-cols-1 {
@@ -194,11 +247,22 @@
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
   }
 
-  .resume-project-stack-grid > .bento-cell {
-    padding: 3pt 6pt !important;
+  /* Additional Information Grid */
+  .resume-additional-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    border: 1pt solid #cbd5e1 !important;
     background-color: #ffffff !important;
-    font-size: 7.75pt !important;
-    color: #090d16 !important;
+  }
+
+  .resume-additional-grid.grid-cols-1 {
+    grid-template-columns: 1fr !important;
+  }
+
+  .resume-additional-grid > div {
+    padding: 4pt 8pt !important;
+    background-color: #ffffff !important;
+    border-color: #cbd5e1 !important;
   }
 
   .print\:col-span-2 {
@@ -209,9 +273,8 @@
     grid-column: span 3 / span 3 !important;
   }
 
-  .resume-entry {
-    break-inside: avoid;
-    page-break-inside: avoid;
+  .print\:col-span-4 {
+    grid-column: span 4 / span 4 !important;
   }
 
   .resume-document a {
@@ -235,13 +298,5 @@
 
   .resume-timeline-node.bg-default {
     background-color: #ffffff !important;
-  }
-
-  /* Vector SVG Icons in Print */
-  .resume-document svg {
-    display: inline-block !important;
-    visibility: visible !important;
-    color: #09755a !important;
-    fill: currentColor;
   }
 }

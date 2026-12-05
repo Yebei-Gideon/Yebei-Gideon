@@ -1,0 +1,192 @@
+@utility logo-stroke-y {
+  stroke-dasharray: 42;
+  stroke-dashoffset: 42;
+  animation: draw-stroke 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@utility logo-stroke-g {
+  stroke-dasharray: 62;
+  stroke-dashoffset: 62;
+  animation: draw-stroke 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.14s forwards;
+}
+
+@utility logo-wordmark-reveal {
+  clip-path: inset(0 100% 0 0);
+  animation: wordmark-type 0.84s steps(12, end) 0.28s forwards;
+}
+
+@utility logo-cursor {
+  opacity: 0;
+  animation:
+    cursor-track 0.84s steps(12, end) 0.28s forwards,
+    cursor-blink 0.85s steps(2, start) 1.12s infinite;
+}
+
+@utility logo-meta-fade {
+  animation: meta-fade 0.4s ease 0.85s both;
+}
+
+@utility logo-node-pulse {
+  animation: node-pulse 2.2s ease-in-out infinite;
+}
+
+@utility logo-node-pulse-steps {
+  animation: node-pulse 1.6s steps(2) infinite;
+}
+
+@utility logo-pixel-pop {
+  animation: pixel-pop 0.18s steps(2) both;
+}
+
+@utility logo-blueprint-scan {
+  animation: blueprint-scan 2.4s linear infinite;
+}
+
+@utility logo-circuit-pulse {
+  animation: circuit-pulse 2s linear infinite;
+}
+
+@utility logo-matrix-flash {
+  animation: matrix-flash 0.55s steps(2) both;
+}
+
+@utility logo-matrix-lock {
+  animation: matrix-lock 0.3s ease 0.36s both;
+}
+
+@keyframes draw-stroke {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes wordmark-type {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0% 0 0);
+  }
+}
+
+@keyframes cursor-track {
+  0% {
+    opacity: 1;
+    transform: translateX(0px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(114px);
+  }
+}
+
+@keyframes cursor-blink {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes node-pulse {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes meta-fade {
+  from {
+    opacity: 0;
+    transform: translateY(2px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pixel-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes blueprint-scan {
+  0% {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.85;
+  }
+  80% {
+    opacity: 0.85;
+  }
+  100% {
+    transform: translateY(1600%);
+    opacity: 0;
+  }
+}
+
+@keyframes circuit-pulse {
+  from {
+    stroke-dashoffset: 62;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes matrix-flash {
+  0% {
+    opacity: 0;
+  }
+  30% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes matrix-lock {
+  from {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .logo-stroke-y,
+  .logo-stroke-g {
+    stroke-dashoffset: 0;
+    animation: none;
+  }
+
+  .logo-wordmark-reveal {
+    clip-path: inset(0 0% 0 0);
+    animation: none;
+  }
+
+  .logo-cursor {
+    opacity: 1;
+    transform: translateX(114px);
+    animation: none;
+  }
+}
