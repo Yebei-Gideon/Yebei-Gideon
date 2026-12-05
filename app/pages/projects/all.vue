@@ -3,6 +3,7 @@ import { usePreferredReducedMotion } from '@vueuse/core';
 
 import { useProjects } from '~/composables/projects/use-projects';
 import { useProjectFilters } from '~/composables/projects/use-projects-filters';
+import { useEditorialMotion } from '~/utils/motion/presets';
 import {
   formatProjectCategory,
   formatProjectStatus,
@@ -10,6 +11,7 @@ import {
 } from '~/utils/projects/project-filters';
 
 const { projects, status: fetchStatus } = useProjects();
+const { fadeUp } = useEditorialMotion();
 
 const {
   searchInput,
@@ -50,10 +52,10 @@ watch(currentPage, async (newPage, oldPage) => {
 useSeoMeta({
   title: 'All Projects & Archive | Gideon Yebei',
   description:
-      'Search, filter, and explore all software engineering, IoT, embedded systems, cybersecurity, and open-source projects by Gideon Yebei.',
+    'Search, filter, and explore all software engineering, IoT, embedded systems, cybersecurity, and open-source projects by Gideon Yebei.',
   ogTitle: 'All Projects | Gideon Yebei',
   ogDescription:
-      'Complete searchable directory of engineering projects, libraries, and technical case studies.',
+    'Complete searchable directory of engineering projects, libraries, and technical case studies.',
   ogType: 'website',
   twitterCard: 'summary_large_image',
 });
@@ -74,37 +76,56 @@ useHead({
       aria-labelledby="all-projects-page-heading"
       class="pt-0 sm:pt-6 md:pt-8 lg:pt-12"
     >
-      <div class="border-y border-x-0 border-t-0 sm:border border-default">
-        <!-- Breadcrumb Navigation -->
-        <nav
-          aria-label="Breadcrumb"
-          class="px-4 py-3.5 sm:px-8 md:px-10 border-b border-default flex flex-wrap items-center gap-2 font-mono text-xs text-muted"
+      <div class="border-y border-x-0 border-t-0 sm:border border-default bg-transparent">
+        <!-- Top Architectural Breadcrumb & Status Bar -->
+        <div
+          v-motion="fadeUp(0)"
+          class="px-4 py-3 sm:px-8 md:px-10 border-b border-default bg-muted/20 flex items-center justify-between gap-4"
         >
-          <NuxtLink
-            to="/"
-            class="hover:text-primary transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+          <nav
+            aria-label="Breadcrumb"
+            class="flex flex-wrap items-center gap-2 font-mono text-[11px] sm:text-xs uppercase tracking-widest text-muted"
           >
-            Home
-          </NuxtLink>
-          <span aria-hidden="true">/</span>
-          <NuxtLink
-            to="/projects"
-            class="hover:text-primary transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
-          >
-            Projects
-          </NuxtLink>
-          <span aria-hidden="true">/</span>
-          <span
-            aria-current="page"
-            class="text-highlighted"
-          >
-            All Projects
-          </span>
-        </nav>
+            <span class="text-primary font-bold">00 //</span>
+            <NuxtLink
+              to="/"
+              class="hover:text-primary transition-colors no-underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+            >
+              Home
+            </NuxtLink>
+            <span aria-hidden="true">/</span>
+            <NuxtLink
+              to="/projects"
+              class="hover:text-primary transition-colors no-underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+            >
+              Projects
+            </NuxtLink>
+            <span aria-hidden="true">/</span>
+            <span
+              aria-current="page"
+              class="text-highlighted font-semibold"
+            >
+              All Projects
+            </span>
+          </nav>
+
+          <div class="flex items-center gap-3 shrink-0">
+            <span class="font-mono text-[10px] uppercase tracking-wider text-muted hidden sm:inline">
+              <strong class="text-highlighted">{{ String(totalCount).padStart(2, '0') }}</strong> Indexed
+            </span>
+            <span
+              aria-hidden="true"
+              class="size-2 bg-primary shrink-0"
+            />
+          </div>
+        </div>
 
         <!-- Directory Header -->
-        <div class="px-4 py-7 sm:px-8 sm:py-9 md:px-10 border-b border-default flex flex-col md:flex-row md:items-end justify-between gap-4">
-          <div class="space-y-2 max-w-2xl">
+        <div
+          v-motion="fadeUp(40)"
+          class="px-4 py-7 sm:px-8 sm:py-9 md:px-10 border-b border-default flex flex-col md:flex-row md:items-end justify-between gap-6"
+        >
+          <div class="space-y-2.5 max-w-2xl">
             <p class="font-mono text-[11px] sm:text-xs uppercase tracking-widest text-primary">
               Complete Project Archive
             </p>
@@ -119,44 +140,41 @@ useHead({
             </p>
           </div>
 
-          <UButton
+          <NuxtLink
             to="/projects"
-            color="neutral"
-            variant="outline"
-            size="md"
-            icon="i-lucide-arrow-left"
-            class="self-start md:self-auto rounded-none font-mono text-xs uppercase tracking-wider min-h-10 shrink-0"
+            class="group/back inline-flex items-center justify-center gap-2.5 self-start md:self-auto min-h-10 px-4 border border-default bg-default/40 text-highlighted hover:border-primary hover:text-primary hover:bg-primary/5 font-mono text-xs uppercase tracking-wider transition-colors no-underline shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
           >
-            Featured overview
-          </UButton>
+            <UIcon
+              name="i-lucide-arrow-left"
+              class="size-3.5 text-primary shrink-0 transition-transform duration-200 group-hover/back:-translate-x-0.5"
+              aria-hidden="true"
+            />
+            <span>Featured overview</span>
+          </NuxtLink>
         </div>
 
         <!-- Sticky Unified Control Bar -->
-        <div class="sticky top-16 z-30 border-b border-default bg-white/90 dark:bg-neutral-950/90 backdrop-blur-md">
+        <div class="sticky top-16 z-30 border-b border-default bg-default/90 backdrop-blur-md">
           <div class="grid grid-cols-1 lg:grid-cols-12 lg:divide-x lg:divide-default">
             <!-- Left Header Cell (Desktop Collapsible Sidebar Header) -->
             <div
               v-if="isDesktopSidebarOpen"
-              class="hidden lg:flex lg:col-span-4 xl:col-span-3 px-5 py-3.5 items-center justify-between gap-2"
+              class="hidden lg:flex lg:col-span-4 xl:col-span-3 px-5 py-3.5 items-center justify-between gap-2 bg-muted/15"
             >
               <div class="flex items-center gap-2 min-w-0">
-                <UIcon
-                  name="i-lucide-sliders-horizontal"
-                  class="size-4 text-primary shrink-0"
+                <span
                   aria-hidden="true"
+                  class="size-1.5 bg-primary shrink-0"
                 />
                 <span class="font-mono text-xs uppercase tracking-wider font-semibold text-highlighted truncate">
                   Filter &amp; Search
                 </span>
-                <UBadge
+                <span
                   v-if="activeFilterCount > 0"
-                  color="primary"
-                  variant="subtle"
-                  size="xs"
-                  class="rounded-none font-mono shrink-0"
+                  class="inline-flex items-center px-1.5 py-0.5 border border-primary/40 bg-primary/10 font-mono text-[10px] font-semibold text-primary shrink-0"
                 >
-                  {{ activeFilterCount }}
-                </UBadge>
+                  {{ String(activeFilterCount).padStart(2, '0') }}
+                </span>
               </div>
 
               <div class="flex items-center gap-1 shrink-0">
@@ -205,15 +223,12 @@ useHead({
                   @click="isDesktopSidebarOpen = true"
                 >
                   <span>Filter &amp; Search</span>
-                  <UBadge
+                  <span
                     v-if="activeFilterCount > 0"
-                    color="primary"
-                    variant="subtle"
-                    size="xs"
-                    class="ml-1 rounded-none font-mono"
+                    class="ml-1.5 inline-flex items-center px-1.5 py-0.5 border border-primary/40 bg-primary/10 font-mono text-[10px] font-semibold text-primary"
                   >
-                    {{ activeFilterCount }}
-                  </UBadge>
+                    {{ String(activeFilterCount).padStart(2, '0') }}
+                  </span>
                 </UButton>
 
                 <!-- Mobile Filter Drawer Trigger -->
@@ -223,12 +238,12 @@ useHead({
                   title="Filter & Search"
                   description="Filter by keyword, domain, status, technology, or type."
                   :ui="{
-                    content: 'w-full max-w-xs sm:max-w-sm rounded-none border-r border-default bg-white dark:bg-neutral-950 divide-y divide-default',
+                    content: 'w-full max-w-xs sm:max-w-sm rounded-none border-r border-default bg-default divide-y divide-default',
                     header: 'px-4 py-4 sm:px-5',
                     title: 'font-mono text-xs uppercase tracking-wider font-semibold text-highlighted',
                     description: 'font-mono text-[11px] text-muted mt-1',
                     body: 'p-0 overflow-y-auto',
-                    footer: 'px-4 py-3 sm:px-5 bg-white dark:bg-neutral-950',
+                    footer: 'px-4 py-3 sm:px-5 bg-default',
                   }"
                 >
                   <UButton
@@ -240,15 +255,12 @@ useHead({
                     class="lg:hidden rounded-none font-mono text-xs uppercase tracking-wider min-h-9"
                   >
                     <span>Filters</span>
-                    <UBadge
+                    <span
                       v-if="activeFilterCount > 0"
-                      color="primary"
-                      variant="subtle"
-                      size="xs"
-                      class="ml-1 rounded-none font-mono"
+                      class="ml-1.5 inline-flex items-center px-1.5 py-0.5 border border-primary/40 bg-primary/10 font-mono text-[10px] font-semibold text-primary"
                     >
-                      {{ activeFilterCount }}
-                    </UBadge>
+                      {{ String(activeFilterCount).padStart(2, '0') }}
+                    </span>
                   </UButton>
 
                   <template #body>
@@ -315,7 +327,7 @@ useHead({
           <!-- Desktop Sticky Collapsible Filter Sidebar -->
           <div
             v-if="isDesktopSidebarOpen"
-            class="hidden lg:block lg:col-span-4 xl:col-span-3"
+            class="hidden lg:block lg:col-span-4 xl:col-span-3 bg-muted/10"
           >
             <div class="sticky top-[7.75rem] max-h-[calc(100vh-8.25rem)] overflow-y-auto">
               <ProjectsFilters
@@ -339,17 +351,18 @@ useHead({
             :class="isDesktopSidebarOpen ? 'lg:col-span-8 xl:col-span-9' : 'lg:col-span-12'"
           >
             <div>
-              <!-- Active Filter Removable Badges -->
+              <!-- Active Filter Removable Tags -->
               <div
                 v-if="hasActiveFilters"
-                class="px-4 py-3 sm:px-6 border-b border-default bg-white/40 dark:bg-neutral-950/40 flex flex-wrap items-center gap-2"
+                class="px-4 py-3 sm:px-6 border-b border-default bg-muted/15 flex flex-wrap items-center gap-2"
               >
-                <UBadge
+                <span class="font-mono text-[10px] uppercase tracking-widest text-muted mr-1">
+                  Active:
+                </span>
+
+                <span
                   v-if="searchInput.trim().length > 0"
-                  color="primary"
-                  variant="subtle"
-                  size="sm"
-                  class="rounded-none font-mono text-[11px] gap-1.5"
+                  class="inline-flex items-center gap-1.5 px-2 py-0.5 border border-primary/40 bg-primary/10 font-mono text-[11px] text-primary"
                 >
                   <span>"{{ searchInput.trim() }}"</span>
                   <button
@@ -363,14 +376,11 @@ useHead({
                       class="size-3"
                     />
                   </button>
-                </UBadge>
+                </span>
 
-                <UBadge
+                <span
                   v-if="category !== 'all'"
-                  color="primary"
-                  variant="subtle"
-                  size="sm"
-                  class="rounded-none font-mono text-[11px] gap-1.5"
+                  class="inline-flex items-center gap-1.5 px-2 py-0.5 border border-primary/40 bg-primary/10 font-mono text-[11px] text-primary"
                 >
                   <span>{{ formatProjectCategory(category) }}</span>
                   <button
@@ -384,14 +394,11 @@ useHead({
                       class="size-3"
                     />
                   </button>
-                </UBadge>
+                </span>
 
-                <UBadge
+                <span
                   v-if="status !== 'all'"
-                  color="primary"
-                  variant="subtle"
-                  size="sm"
-                  class="rounded-none font-mono text-[11px] gap-1.5"
+                  class="inline-flex items-center gap-1.5 px-2 py-0.5 border border-primary/40 bg-primary/10 font-mono text-[11px] text-primary"
                 >
                   <span>{{ formatProjectStatus(status) }}</span>
                   <button
@@ -405,14 +412,11 @@ useHead({
                       class="size-3"
                     />
                   </button>
-                </UBadge>
+                </span>
 
-                <UBadge
+                <span
                   v-if="technology !== 'all'"
-                  color="primary"
-                  variant="subtle"
-                  size="sm"
-                  class="rounded-none font-mono text-[11px] gap-1.5"
+                  class="inline-flex items-center gap-1.5 px-2 py-0.5 border border-primary/40 bg-primary/10 font-mono text-[11px] text-primary"
                 >
                   <span>{{ technology }}</span>
                   <button
@@ -426,14 +430,11 @@ useHead({
                       class="size-3"
                     />
                   </button>
-                </UBadge>
+                </span>
 
-                <UBadge
+                <span
                   v-if="type !== 'all'"
-                  color="primary"
-                  variant="subtle"
-                  size="sm"
-                  class="rounded-none font-mono text-[11px] gap-1.5"
+                  class="inline-flex items-center gap-1.5 px-2 py-0.5 border border-primary/40 bg-primary/10 font-mono text-[11px] text-primary"
                 >
                   <span>{{ formatProjectType(type) }}</span>
                   <button
@@ -447,7 +448,7 @@ useHead({
                       class="size-3"
                     />
                   </button>
-                </UBadge>
+                </span>
 
                 <UButton
                   type="button"
@@ -480,6 +481,6 @@ useHead({
       </div>
     </section>
 
-    <ProjectsCta />
+    <ProjectsCta index="01" />
   </UContainer>
 </template>

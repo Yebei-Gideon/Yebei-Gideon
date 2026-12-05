@@ -44,6 +44,47 @@ const relatedProjects = computed<Project[]>(() => {
 
 const { previousProject, nextProject } = useProjectNavigation(slug, publishedProjects);
 
+const sectionIndices = computed(() => {
+  const current = project.value;
+  if (!current)
+    return {} as Record<string, string>;
+
+  const visibleKeys = [
+    'metadata',
+    'overview',
+    ...(current.gallery.length > 0
+      ? ['gallery']
+      : []),
+    'content',
+    ...(current.architecture
+      ? ['architecture']
+      : []),
+    'techStack',
+    ...(current.features.length > 0
+      ? ['features']
+      : []),
+    ...(current.challenges.length > 0
+      ? ['challenges']
+      : []),
+    ...(current.outcomes
+      ? ['outcomes']
+      : []),
+    ...(current.links.length > 0
+      ? ['links']
+      : []),
+    ...(relatedProjects.value.length > 0
+      ? ['related']
+      : []),
+  ];
+
+  return Object.fromEntries(
+    visibleKeys.map((key, idx) => [
+      key,
+      String(idx + 1).padStart(2, '0'),
+    ]),
+  );
+});
+
 const seoPayload = computed(() =>
   project.value
     ? buildProjectSeoPayload(project.value)
@@ -85,50 +126,72 @@ useHead({
 <template>
   <UContainer
     v-if="project"
-    class="max-w-7xl px-0 sm:px-6 lg:px-8"
+    class="max-w-7xl px-0 sm:px-6 lg:px-8 pb-8 sm:pb-12"
   >
     <ProjectsDetailsHero :project="project" />
 
-    <ProjectsDetailsMetadata :project="project" />
+    <ProjectsDetailsMetadata
+      :project="project"
+      :index="sectionIndices.metadata"
+    />
 
-    <ProjectsDetailsOverview :project="project" />
+    <ProjectsDetailsOverview
+      :project="project"
+      :index="sectionIndices.overview"
+    />
 
     <ProjectsDetailsGallery
       v-if="project.gallery.length > 0"
       :images="project.gallery"
+      :index="sectionIndices.gallery"
     />
 
-    <ProjectsDetailsContent :project="project" />
+    <ProjectsDetailsContent
+      :project="project"
+      :index="sectionIndices.content"
+    />
 
     <ProjectsDetailsArchitecture
       v-if="project.architecture"
       :architecture="project.architecture"
+      :index="sectionIndices.architecture"
     />
 
-    <ProjectsDetailsTechStack :technologies="project.technologies" />
+    <ProjectsDetailsTechStack
+      :technologies="project.technologies"
+      :index="sectionIndices.techStack"
+    />
 
     <ProjectsDetailsFeatures
       v-if="project.features.length > 0"
       :features="project.features"
+      :index="sectionIndices.features"
     />
 
     <ProjectsDetailsChalleges
       v-if="project.challenges.length > 0"
       :challenges="project.challenges"
+      :index="sectionIndices.challenges"
     />
 
     <ProjectsDetailsOutcomes
       v-if="project.outcomes"
       :outcomes="project.outcomes"
+      :index="sectionIndices.outcomes"
     />
 
     <ProjectsDetailsLinks
       v-if="project.links.length > 0"
       :links="project.links"
       :project-title="project.title"
+      :index="sectionIndices.links"
     />
 
-    <ProjectsDetailsRelated :projects="relatedProjects" />
+    <ProjectsDetailsRelated
+      v-if="relatedProjects.length > 0"
+      :projects="relatedProjects"
+      :index="sectionIndices.related"
+    />
 
     <ProjectsDetailsNavigation
       :previous-project="previousProject"
