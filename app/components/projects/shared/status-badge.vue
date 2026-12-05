@@ -15,7 +15,7 @@ const statusConfig = computed(() => {
   switch (props.status) {
     case 'completed':
       return {
-        wrapper: 'border-success/35 bg-success/10 text-success',
+        wrapper: 'border-success/40 bg-success/10 text-success',
         dot: 'bg-success',
         pulse: false,
       };
@@ -27,14 +27,14 @@ const statusConfig = computed(() => {
       };
     case 'experimental':
       return {
-        wrapper: 'border-warning/35 bg-warning/10 text-warning',
+        wrapper: 'border-warning/40 bg-warning/10 text-warning',
         dot: 'bg-warning',
         pulse: false,
       };
     case 'archived':
     default:
       return {
-        wrapper: 'border-default bg-muted/30 text-muted',
+        wrapper: 'border-default bg-muted/25 text-muted',
         dot: 'bg-muted',
         pulse: false,
       };

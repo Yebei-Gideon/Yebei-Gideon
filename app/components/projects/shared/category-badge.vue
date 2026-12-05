@@ -34,7 +34,7 @@ const categoryIcon = computed(() => {
 </script>
 
 <template>
-  <span class="inline-flex items-center gap-1.5 px-2 py-0.5 border border-primary/35 bg-primary/10 font-mono text-[10px] sm:text-[11px] font-medium uppercase tracking-wider text-primary">
+  <span class="inline-flex items-center gap-1.5 px-2 py-0.5 border border-primary/40 bg-primary/10 font-mono text-[10px] sm:text-[11px] font-medium uppercase tracking-wider text-primary">
     <UIcon
       :name="categoryIcon"
       class="size-3 shrink-0"

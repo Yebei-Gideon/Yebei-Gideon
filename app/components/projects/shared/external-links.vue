@@ -5,7 +5,7 @@ defineOptions({
   name: 'ProjectsSharedExternalLinks',
 });
 
-withDefaults(defineProps<{
+const props = withDefaults(defineProps<{
   links: ProjectExternalLinkItem[];
   projectTitle: string;
   compact?: boolean;
@@ -18,6 +18,15 @@ export interface ProjectExternalLinkItem {
   url: string;
   type: ProjectLinkType;
 }
+
+const gridCols = computed(() => {
+  const count = props.links.length;
+  if (count === 1)
+    return 'grid-cols-1';
+  if (count === 2)
+    return 'grid-cols-1 sm:grid-cols-2';
+  return 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-3';
+});
 
 function resolveLinkIcon(type: ProjectLinkType): string {
   switch (type) {
@@ -34,65 +43,95 @@ function resolveLinkIcon(type: ProjectLinkType): string {
       return 'i-lucide-link-2';
   }
 }
+
+function formatLinkHost(url: string): string {
+  try {
+    return new URL(url).hostname.replace(/^www\./, '');
+  } catch {
+    return url;
+  }
+}
 </script>
 
 <template>
-  <div
-    v-if="links.length > 0"
-    class="flex flex-wrap items-center gap-2"
-  >
-    <template v-if="compact">
-      <NuxtLink
+  <div v-if="links.length > 0">
+    <div
+      v-if="compact"
+      class="inline-flex items-center border border-default divide-x divide-default bg-default/40"
+    >
+      <UTooltip
         v-for="link in links"
         :key="link.url"
-        :to="link.url"
-        target="_blank"
-        rel="noopener noreferrer"
-        :icon="false"
-        :underline="false"
-        :aria-label="`${link.label} for ${projectTitle} (opens in a new tab)`"
-        class="inline-flex items-center justify-center size-8 border border-default bg-default/40 text-muted hover:text-primary hover:border-primary hover:bg-primary/5 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
-        @click.stop
+        :text="link.label"
       >
-        <UIcon
-          :name="resolveLinkIcon(link.type)"
-          class="size-3.5 shrink-0"
-          aria-hidden="true"
-        />
-        <span class="sr-only">{{ link.label }} (opens in a new tab)</span>
-      </NuxtLink>
-    </template>
+        <NuxtLink
+          :to="link.url"
+          target="_blank"
+          rel="noopener noreferrer"
+          :aria-label="`${link.label} for ${projectTitle} (opens in a new tab)`"
+          class="inline-flex items-center justify-center size-8 text-muted hover:text-primary hover:bg-primary/10 transition-colors no-underline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary"
+          @click.stop
+        >
+          <UIcon
+            :name="resolveLinkIcon(link.type)"
+            class="size-3.5 shrink-0"
+            aria-hidden="true"
+          />
+          <span class="sr-only">{{ link.label }} (opens in a new tab)</span>
+        </NuxtLink>
+      </UTooltip>
+    </div>
 
-    <template v-else>
+    <div
+      v-else
+      class="grid border border-default bg-transparent"
+      :class="gridCols"
+    >
       <NuxtLink
         v-for="(link, idx) in links"
         :key="link.url"
         :to="link.url"
         target="_blank"
         rel="noopener noreferrer"
-        :icon="false"
-        :underline="false"
         :aria-label="`${link.label} for ${projectTitle} (opens in a new tab)`"
-        class="group/link inline-flex items-center justify-center gap-2.5 min-h-10 px-4 border font-mono text-xs uppercase tracking-wider transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
-        :class="
-          idx === 0
-            ? 'border-primary bg-primary text-inverted font-semibold hover:bg-primary/90'
-            : 'border-default bg-default/40 text-highlighted hover:border-primary hover:text-primary hover:bg-primary/5'
-        "
+        class="group/link px-4 py-3.5 sm:px-5 sm:py-4 flex items-center justify-between gap-4 bg-transparent hover:bg-default/40 transition-colors no-underline border-default focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary"
+        :class="[
+          idx > 0 ? 'max-sm:border-t' : '',
+          idx % 2 === 1 ? 'sm:border-l' : '',
+          idx >= 2 ? 'sm:max-lg:border-t' : '',
+          idx > 0 ? 'lg:border-l' : '',
+          idx >= 3 ? 'lg:border-t' : '',
+        ]"
       >
-        <UIcon
-          :name="resolveLinkIcon(link.type)"
-          class="size-3.5 shrink-0"
-          aria-hidden="true"
-        />
-        <span>{{ link.label }}</span>
+        <div class="flex items-start gap-3 min-w-0">
+          <UIcon
+            :name="resolveLinkIcon(link.type)"
+            class="size-4 shrink-0 mt-0.5 transition-colors"
+            :class="idx === 0 ? 'text-primary' : 'text-muted group-hover/link:text-primary'"
+            aria-hidden="true"
+          />
+
+          <div class="min-w-0 font-mono">
+            <p
+              class="text-xs font-semibold uppercase tracking-wider truncate transition-colors"
+              :class="idx === 0 ? 'text-primary' : 'text-highlighted group-hover/link:text-primary'"
+            >
+              {{ link.label }}
+            </p>
+            <p class="text-[11px] text-muted mt-0.5 truncate">
+              {{ formatLinkHost(link.url) }}
+            </p>
+          </div>
+        </div>
+
         <UIcon
           name="i-lucide-arrow-up-right"
-          class="size-3.5 shrink-0 opacity-85 transition-transform duration-200 group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5"
+          class="size-4 shrink-0 transition-transform duration-200 group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5"
+          :class="idx === 0 ? 'text-primary' : 'text-muted group-hover/link:text-primary'"
           aria-hidden="true"
         />
         <span class="sr-only">(opens in a new tab)</span>
       </NuxtLink>
-    </template>
+    </div>
   </div>
 </template>

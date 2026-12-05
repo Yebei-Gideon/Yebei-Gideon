@@ -29,7 +29,7 @@ function formatDisplayDate(dateStr?: string): string | null {
   }).format(parsed);
 }
 
-const timelineItems = computed(() => {
+const contextItems = computed(() => {
   const items: { label: string; value: string; icon: string }[] = [];
 
   if (props.project.startDate) {
@@ -56,13 +56,21 @@ const timelineItems = computed(() => {
     });
   }
 
+  if (props.project.collaborators.length > 0) {
+    items.push({
+      label: 'Team',
+      value: props.project.collaborators.join(', '),
+      icon: 'i-lucide-users',
+    });
+  }
+
   return items;
 });
 </script>
 
 <template>
   <section
-    v-if="project.tags.length > 0 || project.collaborators.length > 0 || timelineItems.length > 0"
+    v-if="project.tags.length > 0 || contextItems.length > 0"
     aria-labelledby="case-study-context-heading"
     class="pt-6 sm:pt-8"
   >
@@ -85,53 +93,70 @@ const timelineItems = computed(() => {
         />
       </div>
 
-      <div class="grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-default">
-        <div class="lg:col-span-5 p-4 sm:p-6 flex flex-col justify-between gap-3.5">
-          <div class="flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-wider text-muted">
-            <UIcon
-              name="i-lucide-calendar-range"
-              class="size-3.5 text-primary shrink-0"
-              aria-hidden="true"
-            />
-            <span>Timeline &amp; Attribution</span>
+      <div
+        class="grid grid-cols-1 divide-y lg:divide-y-0 lg:divide-x divide-default"
+        :class="project.tags.length > 0 && contextItems.length > 0 ? 'lg:grid-cols-12' : 'lg:grid-cols-1'"
+      >
+        <div
+          v-if="contextItems.length > 0"
+          class="flex flex-col"
+          :class="project.tags.length > 0 ? 'lg:col-span-5' : ''"
+        >
+          <div class="px-4 py-2.5 sm:px-5 border-b border-default bg-muted/10 flex items-center justify-between gap-2 font-mono text-[11px] uppercase tracking-wider text-muted">
+            <span class="flex items-center gap-1.5">
+              <UIcon
+                name="i-lucide-calendar-range"
+                class="size-3.5 text-primary shrink-0"
+                aria-hidden="true"
+              />
+              <span>Timeline &amp; Attribution</span>
+            </span>
+            <span class="text-[10px]">
+              [{{ String(contextItems.length).padStart(2, '0') }}]
+            </span>
           </div>
 
-          <div class="flex flex-wrap items-center gap-x-5 gap-y-2 font-mono text-xs">
+          <dl
+            class="grid flex-1 bg-transparent font-mono text-xs"
+            :class="contextItems.length === 1 ? 'grid-cols-1' : 'grid-cols-1 sm:grid-cols-2'"
+          >
             <div
-              v-for="item in timelineItems"
+              v-for="(item, idx) in contextItems"
               :key="item.label"
-              class="inline-flex items-center gap-1.5 text-muted"
+              class="p-4 sm:px-5 flex flex-col justify-center gap-1 border-default"
+              :class="[
+                idx > 0 ? 'border-t sm:border-t-0' : '',
+                contextItems.length > 1 && idx % 2 === 1 ? 'sm:border-l' : '',
+                contextItems.length > 1 && idx >= 2 ? 'sm:border-t' : '',
+                contextItems.length > 1
+                  && idx === contextItems.length - 1
+                  && contextItems.length % 2 === 1
+                  ? 'sm:col-span-2'
+                  : '',
+              ]"
             >
-              <UIcon
-                :name="item.icon"
-                class="size-3.5 text-muted/80 shrink-0"
-                aria-hidden="true"
-              />
-              <span>{{ item.label }}:</span>
-              <strong class="font-semibold text-highlighted">{{ item.value }}</strong>
+              <dt class="inline-flex items-center gap-1.5 text-[10px] uppercase tracking-wider text-muted">
+                <UIcon
+                  :name="item.icon"
+                  class="size-3 text-primary shrink-0"
+                  aria-hidden="true"
+                />
+                <span>{{ item.label }}</span>
+              </dt>
+              <dd class="font-semibold text-highlighted truncate">
+                {{ item.value }}
+              </dd>
             </div>
-
-            <div
-              v-if="project.collaborators.length > 0"
-              class="inline-flex items-center gap-1.5 text-muted"
-            >
-              <UIcon
-                name="i-lucide-users"
-                class="size-3.5 text-muted/80 shrink-0"
-                aria-hidden="true"
-              />
-              <span>Team:</span>
-              <strong class="font-semibold text-highlighted">{{ project.collaborators.join(', ') }}</strong>
-            </div>
-          </div>
+          </dl>
         </div>
 
         <div
           v-if="project.tags.length > 0"
-          class="lg:col-span-7 p-4 sm:p-6 flex flex-col justify-between gap-3.5"
+          class="flex flex-col"
+          :class="contextItems.length > 0 ? 'lg:col-span-7' : ''"
         >
-          <div class="flex items-center justify-between gap-2">
-            <span class="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-wider text-muted">
+          <div class="px-4 py-2.5 sm:px-5 border-b border-default bg-muted/10 flex items-center justify-between gap-2 font-mono text-[11px] uppercase tracking-wider text-muted">
+            <span class="inline-flex items-center gap-1.5">
               <UIcon
                 name="i-lucide-hash"
                 class="size-3.5 text-primary shrink-0"
@@ -140,25 +165,48 @@ const timelineItems = computed(() => {
               <span>Classification Tags</span>
             </span>
 
-            <span class="font-mono text-[10px] uppercase tracking-wider text-muted">
+            <span class="text-[10px]">
               [{{ String(project.tags.length).padStart(2, '0') }}]
             </span>
           </div>
 
           <ul
             aria-label="Project tags"
-            class="flex flex-wrap gap-1.5"
+            class="grid grid-cols-2 sm:grid-cols-3 flex-1 bg-transparent"
           >
             <li
-              v-for="tag in project.tags"
+              v-for="(tag, idx) in project.tags"
               :key="tag"
+              class="border-default flex"
+              :class="[
+                idx % 2 === 1 ? 'max-sm:border-l' : '',
+                idx >= 2 ? 'max-sm:border-t' : '',
+                idx % 3 !== 0 ? 'sm:border-l' : '',
+                idx >= 3 ? 'sm:border-t' : '',
+                idx === project.tags.length - 1 && project.tags.length % 2 === 1
+                  ? 'max-sm:col-span-2'
+                  : '',
+                idx === project.tags.length - 1 && project.tags.length % 3 === 1
+                  ? 'sm:col-span-3'
+                  : '',
+                idx === project.tags.length - 1 && project.tags.length % 3 === 2
+                  ? 'sm:col-span-2'
+                  : '',
+              ]"
             >
               <NuxtLink
                 :to="{ path: '/projects/all', query: { q: tag } }"
-                class="inline-flex items-center gap-0.5 px-2.5 py-1 bg-default/40 border border-default hover:border-primary hover:text-primary font-mono text-[11px] text-muted transition-colors no-underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                class="group/tag flex-1 px-4 py-3 sm:px-5 flex items-center justify-between gap-2 bg-transparent hover:bg-default/40 font-mono text-[11px] text-muted hover:text-primary transition-colors no-underline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary"
               >
-                <span class="text-primary">#</span>
-                <span>{{ tag }}</span>
+                <span class="flex items-center gap-1 min-w-0">
+                  <span class="text-primary font-bold">#</span>
+                  <span class="truncate">{{ tag }}</span>
+                </span>
+                <UIcon
+                  name="i-lucide-arrow-up-right"
+                  class="size-3 text-muted/60 group-hover/tag:text-primary shrink-0 transition-transform duration-200 group-hover/tag:translate-x-0.5 group-hover/tag:-translate-y-0.5"
+                  aria-hidden="true"
+                />
               </NuxtLink>
             </li>
           </ul>

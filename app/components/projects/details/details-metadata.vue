@@ -54,69 +54,104 @@ const primaryTechItems = computed(() => {
       </div>
 
       <dl class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 bg-transparent">
-        <div class="p-4 sm:p-5 flex flex-col justify-between gap-2.5">
-          <dt class="flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-wider text-muted">
-            <UIcon
-              name="i-lucide-briefcase"
-              class="size-3.5 text-primary shrink-0"
-              aria-hidden="true"
-            />
-            <span>Project Type</span>
+        <div class="flex flex-col justify-between">
+          <dt class="px-4 py-2.5 sm:px-5 border-b border-default bg-muted/10 flex items-center justify-between gap-2 font-mono text-[11px] uppercase tracking-wider text-muted">
+            <span class="flex items-center gap-1.5">
+              <UIcon
+                name="i-lucide-briefcase"
+                class="size-3.5 text-primary shrink-0"
+                aria-hidden="true"
+              />
+              <span>Project Type</span>
+            </span>
+            <span class="text-[10px]">[01]</span>
           </dt>
-          <dd class="flex items-center justify-between gap-2">
+          <dd class="p-4 sm:p-5 flex-1 flex items-center justify-between gap-2">
             <span class="text-sm sm:text-[15px] font-bold text-highlighted">
               {{ formatProjectType(project.type) }}
             </span>
-            <span class="font-mono text-[10px] uppercase tracking-wider px-2 py-0.5 border border-default bg-default/40 text-muted">
+            <span class="font-mono text-[10px] uppercase tracking-wider px-2 py-0.5 border border-primary/40 bg-primary/10 text-primary">
               {{ formatProjectStatus(project.status) }}
             </span>
           </dd>
         </div>
 
-        <div class="p-4 sm:p-5 flex flex-col justify-between gap-2.5 sm:border-l sm:border-default">
-          <dt class="flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-wider text-muted">
-            <UIcon
-              name="i-lucide-user-cog"
-              class="size-3.5 text-primary shrink-0"
-              aria-hidden="true"
-            />
-            <span>Role</span>
+        <div class="flex flex-col justify-between sm:border-l sm:border-default">
+          <dt class="px-4 py-2.5 sm:px-5 border-b border-default bg-muted/10 flex items-center justify-between gap-2 font-mono text-[11px] uppercase tracking-wider text-muted">
+            <span class="flex items-center gap-1.5">
+              <UIcon
+                name="i-lucide-user-cog"
+                class="size-3.5 text-primary shrink-0"
+                aria-hidden="true"
+              />
+              <span>Role</span>
+            </span>
+            <span class="text-[10px]">[02]</span>
           </dt>
-          <dd class="text-sm sm:text-[15px] font-bold text-highlighted leading-snug">
+          <dd class="p-4 sm:p-5 flex-1 flex items-center text-sm sm:text-[15px] font-bold text-highlighted leading-snug">
             {{ project.role }}
           </dd>
         </div>
 
-        <div class="p-4 sm:p-5 flex flex-col justify-between gap-2.5 sm:border-t sm:border-default lg:border-t-0 lg:border-l">
-          <dt class="flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-wider text-muted">
-            <UIcon
-              name="i-lucide-layers"
-              class="size-3.5 text-primary shrink-0"
-              aria-hidden="true"
-            />
-            <span>Domain</span>
+        <div class="flex flex-col justify-between sm:border-t sm:border-default lg:border-t-0 lg:border-l">
+          <dt class="px-4 py-2.5 sm:px-5 border-b border-default bg-muted/10 flex items-center justify-between gap-2 font-mono text-[11px] uppercase tracking-wider text-muted">
+            <span class="flex items-center gap-1.5">
+              <UIcon
+                name="i-lucide-layers"
+                class="size-3.5 text-primary shrink-0"
+                aria-hidden="true"
+              />
+              <span>Domain</span>
+            </span>
+            <span class="text-[10px]">[03]</span>
           </dt>
-          <dd class="text-sm sm:text-[15px] font-bold text-highlighted leading-snug">
+          <dd class="p-4 sm:p-5 flex-1 flex items-center text-sm sm:text-[15px] font-bold text-highlighted leading-snug">
             {{ project.domain ?? formatProjectCategory(project.category) }}
           </dd>
         </div>
 
-        <div class="p-4 sm:p-5 flex flex-col justify-between gap-2.5 sm:border-t sm:border-l sm:border-default lg:border-t-0">
-          <dt class="flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-wider text-muted">
-            <UIcon
-              name="i-lucide-cpu"
-              class="size-3.5 text-primary shrink-0"
-              aria-hidden="true"
-            />
-            <span>Core Stack</span>
+        <div class="flex flex-col justify-between sm:border-t sm:border-l sm:border-default lg:border-t-0">
+          <dt class="px-4 py-2.5 sm:px-5 border-b border-default bg-muted/10 flex items-center justify-between gap-2 font-mono text-[11px] uppercase tracking-wider text-muted">
+            <span class="flex items-center gap-1.5">
+              <UIcon
+                name="i-lucide-cpu"
+                class="size-3.5 text-primary shrink-0"
+                aria-hidden="true"
+              />
+              <span>Core Stack</span>
+            </span>
+            <span class="text-[10px]">[04]</span>
           </dt>
-          <dd class="flex flex-wrap gap-1">
-            <ProjectsSharedTechnologyBadge
-              v-for="tech in primaryTechItems"
-              :key="tech.name"
-              :name="tech.name"
-              :primary="tech.primary"
-            />
+          <dd class="flex-1 flex flex-col">
+            <ul
+              v-if="primaryTechItems.length > 0"
+              aria-label="Core technologies"
+              class="grid flex-1 bg-transparent"
+              :class="primaryTechItems.length === 1 ? 'grid-cols-1' : 'grid-cols-2'"
+            >
+              <li
+                v-for="(tech, idx) in primaryTechItems"
+                :key="tech.name"
+                class="px-3.5 py-2.5 flex items-center gap-1.5 font-mono text-[11px] text-highlighted border-default"
+                :class="[
+                  tech.primary ? 'bg-primary/5 font-medium' : 'text-muted',
+                  primaryTechItems.length > 1 && idx % 2 === 1 ? 'border-l' : '',
+                  primaryTechItems.length > 1 && idx >= 2 ? 'border-t' : '',
+                  primaryTechItems.length > 1
+                    && idx === primaryTechItems.length - 1
+                    && primaryTechItems.length % 2 === 1
+                    ? 'col-span-2'
+                    : '',
+                ]"
+              >
+                <span
+                  aria-hidden="true"
+                  class="size-1.5 shrink-0"
+                  :class="tech.primary ? 'bg-primary' : 'bg-muted/60'"
+                />
+                <span class="truncate">{{ tech.name }}</span>
+              </li>
+            </ul>
           </dd>
         </div>
       </dl>

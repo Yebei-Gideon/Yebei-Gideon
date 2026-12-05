@@ -1,24 +1,42 @@
 <script setup lang="ts">
 import { formatProjectType } from '~/utils/projects/project-filters';
 
-import type { Project } from '~/types/project';
+import type { Project, ProjectLinkType } from '~/types/project';
 
 defineOptions({
   name: 'ProjectsCard',
 });
 
-withDefaults(defineProps<{
+const props = withDefaults(defineProps<{
   project: Project;
   index?: number;
 }>(), {
   index: undefined,
 });
+
+const displayedTechnologies = computed(() =>
+  (props.project.technologies ?? []).slice(0, 6));
+
+function resolveLinkIcon(type: ProjectLinkType): string {
+  switch (type) {
+    case 'github':
+      return 'i-simple-icons-github';
+    case 'live':
+    case 'demo':
+      return 'i-lucide-globe';
+    case 'documentation':
+      return 'i-lucide-book-open';
+    case 'article':
+      return 'i-lucide-file-text';
+    default:
+      return 'i-lucide-link-2';
+  }
+}
 </script>
 
 <template>
   <article class="group flex flex-col justify-between bg-transparent transition-colors hover:bg-default/35">
     <div>
-      <!-- Top Architectural Metadata Bar -->
       <div class="px-4 py-2.5 sm:px-6 border-b border-default bg-muted/15 flex items-center justify-between gap-2">
         <div class="flex items-center gap-2 min-w-0">
           <span
@@ -33,12 +51,11 @@ withDefaults(defineProps<{
         <ProjectsSharedStatusBadge :status="project.status" />
       </div>
 
-      <!-- Framed Cover Preview -->
-      <div class="relative aspect-video overflow-hidden border-b border-default bg-muted/20 p-3 sm:p-4">
+      <div class="relative aspect-video w-full overflow-hidden border-b border-default bg-muted/20">
         <NuxtLink
           :to="`/projects/${project.slug}`"
           :aria-label="`Open ${project.title} case study`"
-          class="block h-full w-full overflow-hidden border border-default bg-default/40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+          class="block h-full w-full focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary"
         >
           <NuxtImg
             :src="project.cover.src"
@@ -50,13 +67,13 @@ withDefaults(defineProps<{
             quality="85"
             loading="lazy"
             decoding="async"
-            class="h-full w-full object-contain transition-transform duration-300 group-hover:scale-[1.02]"
+            class="h-full w-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.02]"
           />
         </NuxtLink>
 
         <span
           v-if="project.featured"
-          class="absolute top-5 left-5 sm:top-6 sm:left-6 inline-flex items-center gap-1.5 px-2 py-0.5 bg-default/95 backdrop-blur-sm border border-primary/40 font-mono text-[10px] uppercase tracking-wider text-primary"
+          class="absolute top-3 left-3 inline-flex items-center gap-1.5 px-2 py-0.5 bg-default/95 backdrop-blur-sm border border-primary/40 font-mono text-[10px] uppercase tracking-wider text-primary pointer-events-none"
         >
           <span
             aria-hidden="true"
@@ -66,7 +83,6 @@ withDefaults(defineProps<{
         </span>
       </div>
 
-      <!-- Card Body -->
       <div class="px-4 py-5 sm:px-6 sm:py-6 space-y-2.5">
         <p class="font-mono text-[11px] uppercase tracking-wider text-muted flex items-center gap-1.5">
           <span
@@ -79,7 +95,7 @@ withDefaults(defineProps<{
         <h3 class="text-lg sm:text-xl font-bold tracking-tight text-highlighted group-hover:text-primary transition-colors">
           <NuxtLink
             :to="`/projects/${project.slug}`"
-            class="focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+            class="no-underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
           >
             {{ project.title }}
           </NuxtLink>
@@ -91,28 +107,50 @@ withDefaults(defineProps<{
       </div>
     </div>
 
-    <!-- Card Footer -->
     <div class="mt-auto">
       <ul
-        v-if="project.technologies.length > 0"
+        v-if="displayedTechnologies.length > 0"
         :aria-label="`Technologies used in ${project.title}`"
-        class="px-4 py-3.5 sm:px-6 border-t border-default flex flex-wrap gap-1.5"
+        class="border-t border-default grid bg-transparent"
+        :class="displayedTechnologies.length === 1 ? 'grid-cols-1' : 'grid-cols-2'"
       >
         <li
-          v-for="tech in project.technologies.slice(0, 5)"
+          v-for="(tech, techIdx) in displayedTechnologies"
           :key="tech.name"
+          class="px-4 py-2.5 sm:px-5 flex items-center justify-between gap-2 font-mono text-[11px] border-default"
+          :class="[
+            tech.primary ? 'bg-primary/5 text-highlighted font-medium' : 'text-muted',
+            displayedTechnologies.length > 1 && techIdx % 2 === 1 ? 'border-l' : '',
+            displayedTechnologies.length > 1 && techIdx >= 2 ? 'border-t' : '',
+            displayedTechnologies.length > 1
+              && techIdx === displayedTechnologies.length - 1
+              && displayedTechnologies.length % 2 === 1
+              ? 'col-span-2'
+              : '',
+          ]"
         >
-          <ProjectsSharedTechnologyBadge
-            :name="tech.name"
-            :primary="tech.primary"
-          />
+          <span class="flex items-center gap-1.5 min-w-0">
+            <span
+              aria-hidden="true"
+              class="size-1.5 shrink-0"
+              :class="tech.primary ? 'bg-primary' : 'bg-muted/60'"
+            />
+            <span class="truncate">{{ tech.name }}</span>
+          </span>
+
+          <span
+            v-if="tech.primary"
+            class="text-[9px] uppercase tracking-wider text-primary shrink-0"
+          >
+            CORE
+          </span>
         </li>
       </ul>
 
-      <div class="px-4 py-3 sm:px-6 border-t border-default bg-muted/10 flex items-center justify-between gap-2">
+      <div class="border-t border-default bg-muted/10 flex items-stretch justify-between divide-x divide-default">
         <NuxtLink
           :to="`/projects/${project.slug}`"
-          class="group/btn inline-flex items-center gap-2 min-h-8 px-3 border border-default bg-default/50 hover:border-primary hover:text-primary font-mono text-xs uppercase tracking-wider text-highlighted transition-colors no-underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+          class="group/btn flex-1 px-4 py-3 sm:px-6 flex items-center justify-between gap-2 hover:bg-default/40 font-mono text-xs uppercase tracking-wider text-highlighted hover:text-primary transition-colors no-underline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary"
         >
           <span>View project</span>
           <UIcon
@@ -122,11 +160,32 @@ withDefaults(defineProps<{
           />
         </NuxtLink>
 
-        <ProjectsSharedExternalLinks
-          :links="project.links"
-          :project-title="project.title"
-          compact
-        />
+        <div
+          v-if="project.links.length > 0"
+          class="flex items-stretch divide-x divide-default"
+        >
+          <UTooltip
+            v-for="link in project.links"
+            :key="link.url"
+            :text="link.label"
+          >
+            <NuxtLink
+              :to="link.url"
+              target="_blank"
+              rel="noopener noreferrer"
+              :aria-label="`${link.label} for ${project.title} (opens in a new tab)`"
+              class="inline-flex items-center justify-center w-11 text-muted hover:text-primary hover:bg-primary/10 transition-colors no-underline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary"
+              @click.stop
+            >
+              <UIcon
+                :name="resolveLinkIcon(link.type)"
+                class="size-3.5 shrink-0"
+                aria-hidden="true"
+              />
+              <span class="sr-only">{{ link.label }} (opens in a new tab)</span>
+            </NuxtLink>
+          </UTooltip>
+        </div>
       </div>
     </div>
   </article>
