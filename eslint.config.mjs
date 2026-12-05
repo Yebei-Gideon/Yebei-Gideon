@@ -112,4 +112,10 @@ export default withNuxt(
       'node/no-process-env': ['error'],
     },
   },
+  {
+    files: ['**/components/prose/*.vue'],
+    rules: {
+      'unicorn/filename-case': 'off',
+    },
+  },
 );

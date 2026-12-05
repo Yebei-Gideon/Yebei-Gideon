@@ -73,8 +73,8 @@ const hero = {
     },
     {
       label: 'X',
-      handle: '@0x00GK',
-      to: 'https://x.com/0x00GK',
+      handle: '@0x00_GK',
+      to: 'https://x.com/0x00_GK',
       icon: 'i-simple-icons-x',
       ariaLabel: 'Follow Gideon Yebei on X (opens in a new tab)',
     },

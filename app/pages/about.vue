@@ -40,7 +40,7 @@ useHead({
         'sameAs': [
           'https://github.com/Yebei-Gideon',
           'https://www.linkedin.com/in/gideon-yebei/',
-          'https://x.com/0x00GK',
+          'https://x.com/0x00_GK',
         ],
       }),
     },
