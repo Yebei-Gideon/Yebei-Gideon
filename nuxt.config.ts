@@ -159,6 +159,7 @@ export default defineNuxtConfig({
       siteUrl: env.siteUrl,
       blogUrl: env.blogUrl,
     },
+    logLevel: env.logLevel,
   },
 
   turnstile: {
