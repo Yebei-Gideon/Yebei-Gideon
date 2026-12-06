@@ -10,6 +10,7 @@ const booleanFromEnv = z
 
 const envSchema = z.object({
   NUXT_PUBLIC_SITE_URL: z.string({ error: 'NUXT_PUBLIC_SITE_URL is required' }).url('Must be a valid URL'),
+  NUXT_PUBLIC_BLOG_SITE: z.string({ error: 'NUXT_PUBLIC_BLOG_SITE is required' }).url('Must be a valid URL'),
   NUXT_PUBLIC_TURNSTILE_SITE_KEY: z.string({ error: 'NUXT_PUBLIC_TURNSTILE_SITE_KEY is required' }).min(1, 'Cannot be empty'),
   NUXT_TURNSTILE_SECRET_KEY: z.string({ error: 'NUXT_TURNSTILE_SECRET_KEY is required' }).min(1, 'Cannot be empty'),
   NUXT_SMTP_HOST: z.string({ error: 'NUXT_SMTP_HOST is required' }).min(1, 'Cannot be empty'),
@@ -44,6 +45,7 @@ if (!parsed.success) {
 
 export const env = {
   siteUrl: parsed.data.NUXT_PUBLIC_SITE_URL,
+  blogUrl: parsed.data.NUXT_PUBLIC_BLOG_SITE,
   turnstileSiteKey: parsed.data.NUXT_PUBLIC_TURNSTILE_SITE_KEY,
   turnstileSecretKey: parsed.data.NUXT_TURNSTILE_SECRET_KEY,
   smtpHost: parsed.data.NUXT_SMTP_HOST,

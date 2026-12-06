@@ -157,6 +157,7 @@ export default defineNuxtConfig({
         siteKey: env.turnstileSiteKey,
       },
       siteUrl: env.siteUrl,
+      blogUrl: env.blogUrl,
     },
   },
 

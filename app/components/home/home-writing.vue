@@ -1,13 +1,13 @@
 <script setup lang="ts">
 import { usePreferredReducedMotion } from '@vueuse/core';
 
-import { useBlogsContent } from '~/composables/blog/use-blogs-content';
+import { useExternalFeaturedBlogs } from '~/composables/blog/use-external-blogs';
 
 defineOptions({
   name: 'HomeWriting',
 });
 
-const { blogs } = useBlogsContent();
+const { blogs, pending, allBlogsUrl } = useExternalFeaturedBlogs(4);
 
 const featuredArticles = computed(() => blogs.value.slice(0, 4));
 
@@ -16,24 +16,21 @@ const sectionData = {
   heading: 'Implementation notes on web systems, firmware, and security.',
   summary:
     'Write-ups covering architectural trade-offs, OTA firmware delivery, backend APIs, and Linux workflows.',
-  cta: {
-    label: 'Visit Blogs',
-    to: '/blogs',
-  },
+  ctaLabel: 'Visit Blog Site',
   emptyState: {
-    badge: 'In Preparation',
-    title: 'Technical write-ups coming soon.',
+    badge: 'External Publication',
+    title: 'Technical write-ups on NodeWave Blog.',
     description:
-      'Currently preparing implementation notes on signed ESP32 OTA firmware rollouts, NestJS/PostgreSQL API architecture, and Linux deployment workflows.',
+      'Implementation notes on signed ESP32 OTA firmware rollouts, DevOps automation, terminal workflows, and backend systems are published on my standalone engineering blog.',
   },
-  topicsHeading: 'Planned Topics',
+  topicsHeading: 'Core Writing Topics',
   topics: [
     'Full-Stack Web Development',
     'Backend APIs & Data Modeling',
     'ESP32 & Embedded Systems',
     'Signed OTA Firmware & Auth',
-    'Linux & Docker Workflows',
-    'Security & Privacy',
+    'Linux & DevOps Workflows',
+    'Terminal & Developer Tooling',
   ],
 };
 
@@ -49,6 +46,10 @@ function formatPublishedDate(dateStr?: string): string {
     month: 'short',
     day: 'numeric',
   }).format(parsed);
+}
+
+function formatCategoryLabel(category: string): string {
+  return category.replace(/-/g, ' ');
 }
 
 function getTagCellClass(idx: number, total: number): string {
@@ -133,9 +134,9 @@ function reveal(delayMs: number) {
     <div class="border-y border-x-0 sm:border border-default bg-transparent text-left">
       <div
         v-motion="reveal(0)"
-        class="px-4 py-5 sm:px-8 sm:py-7 md:px-10 border-b border-default flex flex-col lg:flex-row lg:items-end justify-between gap-6"
+        class="grid grid-cols-1 lg:grid-cols-12 border-b border-default divide-y lg:divide-y-0 lg:divide-x divide-default"
       >
-        <div class="max-w-2xl space-y-1.5">
+        <div class="lg:col-span-8 px-4 py-6 sm:px-8 sm:py-7 md:px-10 space-y-2">
           <p class="font-mono text-[11px] sm:text-xs uppercase tracking-wider text-primary font-medium">
             {{ sectionData.eyebrow }}
           </p>
@@ -145,62 +146,94 @@ function reveal(delayMs: number) {
           >
             {{ sectionData.heading }}
           </h2>
-        </div>
-
-        <div class="max-w-md space-y-3.5 lg:text-left">
-          <p class="text-sm text-muted leading-relaxed">
+          <p class="max-w-2xl text-sm text-muted leading-relaxed pt-1">
             {{ sectionData.summary }}
           </p>
+        </div>
 
-          <UButton
-            :to="sectionData.cta.to"
-            color="neutral"
-            variant="outline"
-            size="md"
-            icon="i-lucide-arrow-right"
-            trailing
-            class="rounded-none font-mono text-xs uppercase tracking-wider min-h-10 px-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
-          >
-            {{ sectionData.cta.label }}
-          </UButton>
+        <NuxtLink
+          :to="allBlogsUrl"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Visit external engineering blog (opens in a new tab)"
+          class="group/cta lg:col-span-4 px-4 py-5 sm:px-8 flex items-center justify-between gap-4 bg-muted/10 hover:bg-default/40 transition-colors no-underline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary"
+        >
+          <div class="font-mono space-y-1 min-w-0">
+            <p class="text-xs font-semibold uppercase tracking-wider text-primary">
+              {{ sectionData.ctaLabel }}
+            </p>
+            <p class="text-[11px] text-muted truncate">
+              nodewaveblog.vercel.app
+            </p>
+          </div>
+          <UIcon
+            name="i-lucide-arrow-up-right"
+            class="size-4 text-primary shrink-0 transition-transform duration-200 group-hover/cta:translate-x-0.5 group-hover/cta:-translate-y-0.5"
+            aria-hidden="true"
+          />
+        </NuxtLink>
+      </div>
+
+      <div
+        v-if="pending && featuredArticles.length === 0"
+        class="grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0"
+      >
+        <div
+          v-for="skeletonIdx in 2"
+          :key="skeletonIdx"
+          class="p-6 sm:p-8 space-y-4"
+          :class="skeletonIdx === 2 ? 'md:border-l md:border-default' : ''"
+        >
+          <div class="aspect-video w-full border border-default bg-muted/20 animate-pulse" />
+          <div class="h-4 w-32 bg-muted/20 animate-pulse" />
+          <div class="h-6 w-3/4 bg-muted/20 animate-pulse" />
+          <div class="h-12 w-full bg-muted/20 animate-pulse" />
         </div>
       </div>
 
       <div
-        v-if="featuredArticles.length > 0"
+        v-else-if="featuredArticles.length > 0"
         class="grid grid-cols-1 md:grid-cols-2"
       >
         <article
           v-for="(article, idx) in featuredArticles"
-          :key="article.id"
+          :key="article.slug"
           v-motion="reveal(60 + idx * 55)"
-          class="group flex flex-col justify-between"
+          class="group flex flex-col justify-between transition-colors hover:bg-default/30"
           :class="[
             idx > 0 ? 'max-md:border-t max-md:border-default' : '',
             idx % 2 === 1 ? 'md:border-l md:border-default' : '',
-            idx % 2 === 0 && featuredArticles.length === 1 ? 'md:border-r md:border-default' : '',
+            idx === featuredArticles.length - 1 && featuredArticles.length % 2 === 1
+              ? 'md:col-span-2'
+              : '',
             idx >= 2 ? 'md:border-t md:border-default' : '',
           ]"
         >
           <div>
             <NuxtLink
-              v-if="article.cover?.src"
-              :to="article.path || `/blogs/${article.slug}`"
-              :aria-label="`Read ${article.title}`"
-              class="relative block aspect-video w-full overflow-hidden border-b border-default focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+              v-if="article.coverUrl"
+              :to="article.url"
+              target="_blank"
+              rel="noopener noreferrer"
+              :aria-label="`Read ${article.title} on NodeWave Blog (opens in a new tab)`"
+              class="relative block aspect-video w-full overflow-hidden border-b border-default bg-muted/20 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary"
             >
-              <NuxtImg
-                :src="article.cover.src"
-                :alt="article.cover.alt"
+              <img
+                :src="article.coverUrl"
+                :alt="article.coverImage?.alt || article.title"
                 loading="lazy"
                 decoding="async"
                 class="h-full w-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.02]"
-              />
+              >
               <span
                 v-if="article.featured"
-                class="absolute top-3 left-3 px-2 py-0.5 bg-default/90 border border-default font-mono text-[10px] uppercase tracking-wider text-primary font-semibold"
+                class="absolute top-3 left-3 inline-flex items-center gap-1.5 px-2 py-0.5 bg-default/95 backdrop-blur-sm border border-primary/40 font-mono text-[10px] uppercase tracking-wider text-primary font-semibold"
               >
-                Featured
+                <span
+                  aria-hidden="true"
+                  class="size-1.5 bg-primary shrink-0"
+                />
+                <span>Featured</span>
               </span>
             </NuxtLink>
 
@@ -211,24 +244,26 @@ function reveal(delayMs: number) {
                     {{ String(idx + 1).padStart(2, '0') }} //
                   </span>
                   <span class="text-muted uppercase truncate">
-                    {{ article.category }}
+                    {{ formatCategoryLabel(article.category) }}
                   </span>
                 </div>
 
                 <time
-                  v-if="article.publishedAt"
-                  :datetime="article.publishedAt"
+                  v-if="article.date"
+                  :datetime="article.date"
                   class="text-[11px] text-muted shrink-0"
                 >
-                  {{ formatPublishedDate(article.publishedAt) }}
+                  {{ formatPublishedDate(article.date) }}
                 </time>
               </div>
 
               <div class="space-y-2">
                 <h3 class="font-display text-lg sm:text-xl font-bold text-highlighted group-hover:text-primary transition-colors">
                   <NuxtLink
-                    :to="article.path || `/blogs/${article.slug}`"
-                    class="focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                    :to="article.url"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="no-underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
                   >
                     {{ article.title }}
                   </NuxtLink>
@@ -241,17 +276,17 @@ function reveal(delayMs: number) {
             </div>
           </div>
 
-          <div class="px-4 pb-6 sm:px-8 sm:pb-7 space-y-4">
+          <div class="mt-auto">
             <div
               v-if="article.tags.length > 0"
-              class="border border-default bg-transparent"
+              class="border-t border-default bg-transparent"
             >
-              <div class="px-3 py-1.5 border-b border-default flex items-center justify-between gap-2">
+              <div class="px-4 py-2 sm:px-8 border-b border-default bg-muted/10 flex items-center justify-between gap-2">
                 <span class="font-mono text-[10px] uppercase tracking-wider font-semibold text-muted">
                   Topics
                 </span>
                 <span class="font-mono text-[10px] text-muted">
-                  {{ String(Math.min(article.tags.length, 6)).padStart(2, '0') }}
+                  [{{ String(Math.min(article.tags.length, 6)).padStart(2, '0') }}]
                 </span>
               </div>
 
@@ -266,32 +301,39 @@ function reveal(delayMs: number) {
               >
                 <li
                   v-for="(tag, tIdx) in article.tags.slice(0, 6)"
-                  :key="tag"
-                  class="px-3 py-1.5 font-mono text-[11px] text-highlighted flex items-center truncate"
+                  :key="tag.slug || tag.name"
+                  class="px-4 py-2 sm:px-6 font-mono text-[11px] text-highlighted flex items-center gap-1.5 truncate"
                   :class="getTagCellClass(tIdx, Math.min(article.tags.length, 6))"
                 >
-                  <span class="truncate">{{ tag }}</span>
+                  <span
+                    aria-hidden="true"
+                    class="size-1 bg-primary shrink-0"
+                  />
+                  <span class="truncate">{{ tag.name }}</span>
                 </li>
               </ul>
             </div>
 
-            <div class="flex items-center justify-between gap-3 border-t border-default pt-3.5 font-mono text-[11px]">
+            <NuxtLink
+              :to="article.url"
+              target="_blank"
+              rel="noopener noreferrer"
+              :aria-label="`Read ${article.title} (opens in a new tab)`"
+              class="group/read border-t border-default bg-muted/10 hover:bg-default/40 px-4 py-3.5 sm:px-8 flex items-center justify-between gap-3 font-mono text-[11px] transition-colors no-underline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary"
+            >
               <span class="text-muted uppercase tracking-wider">
-                {{ article.readingTime ? `${article.readingTime} min read` : article.articleType }}
+                {{ article.readingTime || 'Technical Article' }}
               </span>
 
-              <NuxtLink
-                :to="article.path || `/blogs/${article.slug}`"
-                class="inline-flex items-center gap-1.5 uppercase tracking-wider font-medium text-primary hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
-              >
+              <span class="inline-flex items-center gap-1.5 uppercase tracking-wider font-semibold text-primary">
                 <span>Read Article</span>
                 <UIcon
-                  name="i-lucide-arrow-right"
-                  class="size-3 shrink-0"
+                  name="i-lucide-arrow-up-right"
+                  class="size-3.5 shrink-0 transition-transform duration-200 group-hover/read:translate-x-0.5 group-hover/read:-translate-y-0.5"
                   aria-hidden="true"
                 />
-              </NuxtLink>
-            </div>
+              </span>
+            </NuxtLink>
           </div>
         </article>
       </div>
@@ -302,7 +344,7 @@ function reveal(delayMs: number) {
       >
         <div
           v-motion="reveal(60)"
-          class="lg:col-span-5 px-4 py-7 sm:p-8 md:p-10 flex flex-col justify-between gap-4"
+          class="lg:col-span-5 px-4 py-7 sm:p-8 md:p-10 flex flex-col justify-between gap-5"
         >
           <div class="space-y-2.5">
             <div class="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-primary font-medium">
@@ -320,23 +362,37 @@ function reveal(delayMs: number) {
               {{ sectionData.emptyState.description }}
             </p>
           </div>
+
+          <NuxtLink
+            :to="allBlogsUrl"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="group/fallback inline-flex items-center justify-between px-4 py-3 border border-default bg-default/40 hover:border-primary hover:text-primary font-mono text-xs uppercase tracking-wider text-highlighted transition-colors no-underline"
+          >
+            <span>Open NodeWave Blog</span>
+            <UIcon
+              name="i-lucide-arrow-up-right"
+              class="size-4 text-primary shrink-0 transition-transform duration-200 group-hover/fallback:translate-x-0.5 group-hover/fallback:-translate-y-0.5"
+              aria-hidden="true"
+            />
+          </NuxtLink>
         </div>
 
         <div
           v-motion="reveal(120)"
           class="lg:col-span-7 flex flex-col justify-between"
         >
-          <div class="px-4 py-3 sm:px-8 border-b border-default flex items-center justify-between">
+          <div class="px-4 py-3 sm:px-8 border-b border-default bg-muted/10 flex items-center justify-between">
             <span class="font-mono text-[11px] uppercase tracking-wider font-semibold text-highlighted">
               {{ sectionData.topicsHeading }}
             </span>
             <span class="font-mono text-[10px] text-muted">
-              {{ String(sectionData.topics.length).padStart(2, '0') }}
+              [{{ String(sectionData.topics.length).padStart(2, '0') }}]
             </span>
           </div>
 
           <ul
-            aria-label="Planned technical writing topics"
+            aria-label="Technical writing topics"
             class="grid grid-cols-1 sm:grid-cols-2 divide-y sm:divide-y-0 flex-1"
           >
             <li
