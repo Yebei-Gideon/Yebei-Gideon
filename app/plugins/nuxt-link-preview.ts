@@ -98,6 +98,10 @@ const PreviewNuxtLink = defineComponent({
   },
 });
 
-export default defineNuxtPlugin((nuxtApp) => {
-  nuxtApp.vueApp.component('NuxtLink', PreviewNuxtLink);
+export default defineNuxtPlugin({
+  name: 'nuxt-link-preview',
+  enforce: 'post',
+  setup(nuxtApp) {
+    nuxtApp.vueApp.component('NuxtLink', PreviewNuxtLink);
+  },
 });

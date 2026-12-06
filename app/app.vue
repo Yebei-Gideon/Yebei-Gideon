@@ -10,6 +10,6 @@
     <NuxtLayout>
       <NuxtPage />
     </NuxtLayout>
-    <GlobalLinkPreview />
+    <LinkPreview global />
   </UApp>
 </template>
