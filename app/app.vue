@@ -11,5 +11,6 @@
       <NuxtPage />
     </NuxtLayout>
     <LinkPreview global />
+    <UiAppScrollToTop />
   </UApp>
 </template>
