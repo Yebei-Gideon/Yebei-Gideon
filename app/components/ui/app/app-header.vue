@@ -28,8 +28,20 @@ const isTabletOrUp = useMediaQuery('(min-width: 640px)');
 const { y: scrollY } = useWindowScroll();
 const isScrolled = computed(() => scrollY.value > 8);
 
+const headerEl = ref<HTMLElement | null>(null);
+const headerHeight = ref(58);
+
+useResizeObserver(headerEl, (entries) => {
+  const height = entries[0]?.borderBoxSize?.[0]?.blockSize ?? entries[0]?.contentRect.height;
+  if (height)
+    headerHeight.value = Math.round(height);
+});
+
 onMounted(() => {
   isHydrated.value = true;
+  headerEl.value = document.querySelector<HTMLElement>('header[aria-label="Primary site header"]');
+  if (headerEl.value)
+    headerHeight.value = headerEl.value.offsetHeight;
 });
 
 const quoteBoxRef = ref<HTMLElement | null>(null);
@@ -173,6 +185,59 @@ const headerMotion = computed(() =>
 </script>
 
 <template>
+  <nav
+    aria-label="Primary navigation"
+    class="no-print hidden lg:flex fixed left-0 bottom-0 z-40 border-r border-default bg-transparent transition-all duration-200"
+    :class="isScrolled ? 'backdrop-blur-md' : 'backdrop-blur-none'"
+    :style="{
+      top: `${headerHeight}px`,
+      height: `calc(100vh - ${headerHeight}px)`,
+    }"
+  >
+    <UNavigationMenu
+      aria-label="Desktop section navigation"
+      :items="navItems"
+      orientation="vertical"
+      variant="link"
+      color="primary"
+      :ui="{
+        root: 'h-full flex flex-col',
+        list: 'h-full grid grid-cols-2 grid-rows-4 gap-0',
+        item: 'flex items-stretch py-0 border-b border-r border-default nth-[2n]:border-r-0 nth-[n+7]:border-b-0',
+        link: 'group w-full h-full rounded-none px-2.5 py-3 flex items-center justify-center font-mono text-highlighted hover:bg-muted/45 hover:text-primary data-active:bg-primary/15 data-active:text-primary data-active:font-semibold before:hidden',
+      }"
+    >
+      <template #item="{ item, active }">
+        <div class="h-full flex flex-col items-center justify-between gap-2">
+          <span
+            aria-hidden="true"
+            class="size-1.5 shrink-0 transition-colors"
+            :class="active ? 'bg-primary' : 'bg-transparent group-hover:bg-primary/60'"
+          />
+
+          <span class="[writing-mode:vertical-rl] rotate-180 inline-flex items-center gap-1.5 whitespace-nowrap">
+            <span
+              class="text-[10px] font-semibold shrink-0"
+              :class="active ? 'text-primary' : 'text-primary/80 group-hover:text-primary'"
+            >
+              {{ item.index }}
+            </span>
+            <span class="text-[11px] uppercase tracking-wider font-medium">
+              {{ item.label }}
+            </span>
+          </span>
+
+          <UIcon
+            :name="item.icon"
+            class="size-3.5 shrink-0 transition-colors"
+            :class="active ? 'text-primary' : 'text-default group-hover:text-primary'"
+            aria-hidden="true"
+          />
+        </div>
+      </template>
+    </UNavigationMenu>
+  </nav>
+
   <UHeader
     v-model:open="mobileMenuOpen"
     :mode="isTabletOrUp ? 'slideover' : 'drawer'"
@@ -197,7 +262,6 @@ const headerMotion = computed(() =>
           class="border-x-0 sm:border-x border-default bg-transparent transition-all duration-200"
           :class="isScrolled ? 'backdrop-blur-md' : 'backdrop-blur-none'"
         >
-          <!-- Top Bento Row: Brand + 2-Row Tech Quote + Dedicated Refresh Cell + Clocks + Controls -->
           <div class="flex items-stretch justify-between divide-x divide-default">
             <div class="px-4 py-2.5 sm:px-6 flex items-center shrink-0">
               <UiAppLogo
@@ -207,12 +271,10 @@ const headerMotion = computed(() =>
               />
             </div>
 
-            <!-- Two-Row Tech Quote Cell (Auto-Marquee if > 2 lines) -->
             <div
               ref="quoteBoxRef"
               class="relative hidden xl:flex flex-1 min-w-0 px-4 py-2 items-center overflow-hidden font-mono"
             >
-              <!-- Hidden un-clamped measurer to detect > 2-row overflow -->
               <p
                 ref="quoteMeasureRef"
                 aria-hidden="true"
@@ -221,7 +283,6 @@ const headerMotion = computed(() =>
                 “{{ quote.quote }}” - {{ quote.author }}
               </p>
 
-              <!-- Standard 2-row wrapped view when text fits -->
               <p
                 v-if="!isQuoteOverflowing || isReduced"
                 class="text-[11px] leading-snug text-highlighted line-clamp-2"
@@ -230,7 +291,6 @@ const headerMotion = computed(() =>
                 <span class="text-primary ml-1">- {{ quote.author }}</span>
               </p>
 
-              <!-- Auto-scrolling ticker when text exceeds 2 rows -->
               <div
                 v-else
                 class="w-full overflow-hidden whitespace-nowrap"
@@ -255,7 +315,6 @@ const headerMotion = computed(() =>
               </div>
             </div>
 
-            <!-- Dedicated Borderless-Background Refresh Bento Cell -->
             <UTooltip text="New tech quote">
               <button
                 type="button"
@@ -272,7 +331,6 @@ const headerMotion = computed(() =>
               </button>
             </UTooltip>
 
-            <!-- Nairobi & User Local Time Cell -->
             <div class="hidden md:flex flex-col justify-center px-4 lg:px-5 py-2 font-mono text-[10px] leading-tight shrink-0">
               <div class="flex items-center gap-1.5 uppercase tracking-widest text-highlighted font-medium">
                 <span
@@ -295,7 +353,6 @@ const headerMotion = computed(() =>
               </ClientOnly>
             </div>
 
-            <!-- Utility & CTA Bento Cells -->
             <div class="flex items-stretch divide-x divide-default ml-auto xl:ml-0 shrink-0">
               <UTooltip text="Switch color theme">
                 <div class="flex items-stretch">
@@ -356,58 +413,12 @@ const headerMotion = computed(() =>
               </UButton>
             </div>
           </div>
-
-          <!-- Bottom Bento Row (Desktop): High-Contrast 7-Column Navigation Matrix -->
-          <UNavigationMenu
-            aria-label="Primary navigation"
-            :items="navItems"
-            variant="link"
-            color="primary"
-            class="hidden lg:block w-full border-t border-default bg-transparent transition-all duration-200"
-            :class="isScrolled ? 'backdrop-blur-md' : 'backdrop-blur-none'"
-            :ui="{
-              root: 'w-full block',
-              list: 'w-full grid grid-cols-7 divide-x divide-default gap-0',
-              item: 'flex items-stretch py-0 min-w-0',
-              link: 'group w-full rounded-none px-4 py-3 flex items-center justify-between gap-2 font-mono text-highlighted hover:bg-muted/45 hover:text-primary data-active:bg-primary/15 data-active:text-primary data-active:font-semibold before:hidden',
-            }"
-          >
-            <template #item="{ item, active }">
-              <div class="w-full flex items-center justify-between gap-2 min-w-0">
-                <span class="flex items-center gap-2 min-w-0">
-                  <span
-                    class="text-[11px] font-semibold shrink-0"
-                    :class="active ? 'text-primary' : 'text-primary/80 group-hover:text-primary'"
-                  >
-                    {{ item.index }}
-                  </span>
-                  <UIcon
-                    :name="item.icon"
-                    class="size-3.5 shrink-0 transition-colors"
-                    :class="active ? 'text-primary' : 'text-default group-hover:text-primary'"
-                    aria-hidden="true"
-                  />
-                  <span class="text-xs uppercase tracking-wider font-medium truncate">
-                    {{ item.label }}
-                  </span>
-                </span>
-
-                <span
-                  aria-hidden="true"
-                  class="size-1.5 shrink-0 transition-colors"
-                  :class="active ? 'bg-primary' : 'bg-transparent group-hover:bg-primary/60'"
-                />
-              </div>
-            </template>
-          </UNavigationMenu>
         </div>
       </div>
     </template>
 
-    <!-- Mobile Drawer (<640px) & Tablet Slideover (>=640px) -->
     <template #body>
       <div class="flex flex-col divide-y divide-default bg-transparent">
-        <!-- Mobile/Tablet Quote Bento Strip + Live Clock -->
         <div class="bg-transparent font-mono divide-y divide-default">
           <div class="flex items-stretch divide-x divide-default">
             <div class="flex-1 p-4 sm:px-5">
