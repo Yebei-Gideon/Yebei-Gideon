@@ -78,9 +78,19 @@
     --ui-primary: #09755a !important;
   }
 
+  html {
+    -webkit-text-size-adjust: 100% !important;
+    text-size-adjust: 100% !important;
+    zoom: 1 !important;
+  }
+
   html,
   body,
   #__nuxt {
+    display: block !important;
+    width: 210mm !important;
+    min-width: 210mm !important;
+    max-width: 210mm !important;
     background: #ffffff !important;
     color: #1e293b !important;
     margin: 0 !important;
@@ -98,6 +108,7 @@
   [role='banner'],
   [role='contentinfo'],
   [role='region'][aria-label*='Notification'],
+  [role='tooltip'],
   #nuxt-devtools-container,
   #nuxt-devtools-anchor,
   [id^='nuxt-devtools'],
@@ -108,21 +119,28 @@
     visibility: hidden !important;
   }
 
-  #__nuxt .fixed {
+  #__nuxt .fixed,
+  .no-print {
     display: none !important;
+    visibility: hidden !important;
   }
 
+  #__nuxt > div,
   .resume-page-wrapper {
-    max-width: none !important;
-    width: 100% !important;
+    display: block !important;
+    width: 210mm !important;
+    min-width: 210mm !important;
+    max-width: 210mm !important;
     margin: 0 !important;
-    padding: 0 !important;
+    padding: 10mm 12mm !important;
     background: #ffffff !important;
   }
 
   .resume-document {
+    display: block !important;
     width: 100% !important;
-    max-width: none !important;
+    min-width: 100% !important;
+    max-width: 100% !important;
     margin: 0 !important;
     padding: 0 !important;
     border: none !important;
@@ -149,6 +167,7 @@
   .resume-header {
     display: block !important;
     visibility: visible !important;
+    width: 100% !important;
     margin-bottom: 8pt !important;
     border: 1pt solid #94a3b8 !important;
     background-color: #ffffff !important;
@@ -179,7 +198,8 @@
     background-color: #ffffff !important;
   }
 
-  .resume-contact-grid > .bento-cell {
+  .resume-contact-grid > .bento-cell,
+  .resume-contact-grid > div {
     padding: 4pt 8pt !important;
     background-color: #ffffff !important;
     border-color: #cbd5e1 !important;
