@@ -102,6 +102,14 @@ export default defineNuxtConfig({
         { rel: 'manifest', href: '/manifest.json' },
       ],
     },
+    pageTransition: {
+      name: 'page',
+      mode: 'out-in',
+    },
+    layoutTransition: {
+      name: 'layout',
+      mode: 'out-in',
+    },
   },
 
   studio: {
