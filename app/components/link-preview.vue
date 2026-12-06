@@ -1,6 +1,4 @@
 <script setup lang="ts">
-import { defineNuxtLink } from '#app';
-
 import type { CSSProperties } from 'vue';
 import type { LinkPreviewPayload } from '~/composables/use-link-preview';
 
@@ -10,9 +8,7 @@ defineOptions({
 });
 
 const props = withDefaults(defineProps<{
-  /** When true, acts as the single global listener for all external <a> links on the page */
   global?: boolean;
-  /** Destination URL when used as an inline link component */
   to?: string;
   target?: '_blank' | '_parent' | '_self' | '_top' | (string & {}) | null;
   preview?: boolean;
@@ -34,10 +30,6 @@ type PlacementSide = 'top' | 'bottom' | 'right' | 'left';
 const VIEWPORT_PADDING = 16;
 const ANCHOR_GAP = 10;
 const ARROW_EDGE_PADDING = 14;
-
-const BaseNuxtLink = defineNuxtLink({
-  componentName: 'BaseNuxtLink',
-});
 
 const isExternal = computed(() => /^https?:\/\//i.test(props.to));
 const shouldPreview = computed(() => isExternal.value && props.preview);
@@ -100,10 +92,10 @@ function clamp(value: number, min: number, max: number): number {
 
 function measurePopoverDimensions(): { width: number; height: number } {
   const el = popoverRef.value;
-  const fallbackWidth = Math.min(384, window.innerWidth - VIEWPORT_PADDING * 2);
+  const fallbackWidth = Math.min(368, window.innerWidth - VIEWPORT_PADDING * 2);
   const fallbackHeight = data.value?.image && !imageFailed.value
-    ? 310
-    : 148;
+    ? 318
+    : 156;
 
   if (!el) {
     return { width: fallbackWidth, height: fallbackHeight };
@@ -393,7 +385,6 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <!-- Inline External Link Mode -->
   <a
     v-if="!global && isExternal"
     ref="triggerRef"
@@ -422,8 +413,7 @@ onBeforeUnmount(() => {
     />
   </a>
 
-  <!-- Inline Internal / Anchor Link Mode -->
-  <BaseNuxtLink
+  <NuxtLink
     v-else-if="!global"
     :to="to"
     :target="target"
@@ -441,24 +431,23 @@ onBeforeUnmount(() => {
       class="app-link-icon size-3.5 text-primary/85 shrink-0"
       aria-hidden="true"
     />
-  </BaseNuxtLink>
+  </NuxtLink>
 
-  <!-- Shared Floating Preview Card -->
   <Teleport to="body">
     <Transition
       enter-active-class="transition duration-150 ease-out"
-      enter-from-class="opacity-0 scale-[0.97]"
+      enter-from-class="opacity-0 scale-[0.98]"
       enter-to-class="opacity-100 scale-100"
       leave-active-class="transition duration-100 ease-in"
       leave-from-class="opacity-100 scale-100"
-      leave-to-class="opacity-0 scale-[0.97]"
+      leave-to-class="opacity-0 scale-[0.98]"
     >
       <div
         v-if="visible && activeAnchor"
         ref="popoverRef"
         role="tooltip"
         :data-side="activeSide"
-        class="fixed z-50 w-80 sm:w-96 p-0 rounded-xs border border-(--app-border) bg-(--app-surface-subtle)/95 dark:bg-(--app-surface-subtle)/95 backdrop-blur-md shadow-xl overflow-visible text-left pointer-events-auto"
+        class="fixed z-50 w-80 sm:w-92 p-0 border border-default bg-default/95 backdrop-blur-md shadow-2xl overflow-visible text-left pointer-events-auto"
         :class="transformOriginClass"
         :style="{
           left: `${coords.left}px`,
@@ -467,10 +456,9 @@ onBeforeUnmount(() => {
         @pointerenter="cancelClose"
         @pointerleave="scheduleClose"
       >
-        <!-- Directional Pointer Arrow -->
         <span
           aria-hidden="true"
-          class="pointer-events-none absolute z-10 size-2.5 rotate-45 border-(--app-border) bg-(--app-surface-subtle)"
+          class="pointer-events-none absolute z-10 size-2.5 rotate-45 border-default bg-default"
           :class="arrowClasses"
           :style="arrowStyle"
         />
@@ -480,25 +468,41 @@ onBeforeUnmount(() => {
           target="_blank"
           rel="noopener noreferrer"
           data-preview="false"
-          class="relative block rounded-xs overflow-hidden focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary"
+          class="group/preview relative block overflow-hidden no-underline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary"
         >
+          <div class="px-3.5 py-2 border-b border-default bg-muted/20 flex items-center gap-2 font-mono text-[10px] uppercase tracking-wider min-w-0">
+            <span
+              aria-hidden="true"
+              class="size-1.5 bg-primary shrink-0"
+            />
+            <img
+              v-if="data?.favicon"
+              :src="data.favicon"
+              alt=""
+              class="size-3.5 shrink-0 object-contain"
+              @error="($event.target as HTMLImageElement).style.display = 'none'"
+            >
+            <span class="text-highlighted font-semibold truncate">
+              {{ data?.siteName || cleanHost }}
+            </span>
+          </div>
+
           <div
             v-if="loading && !data"
             class="p-4 space-y-2.5"
           >
-            <div class="flex items-center gap-2">
-              <USkeleton class="size-4 rounded-xs" />
-              <USkeleton class="h-3 w-28 rounded-xs" />
-            </div>
-            <USkeleton class="h-4 w-3/4 rounded-xs" />
-            <USkeleton class="h-3 w-full rounded-xs" />
-            <USkeleton class="h-3 w-2/3 rounded-xs" />
+            <div class="h-3.5 w-3/4 bg-muted/25 animate-pulse" />
+            <div class="h-3 w-full bg-muted/20 animate-pulse" />
+            <div class="h-3 w-2/3 bg-muted/20 animate-pulse" />
           </div>
 
-          <div v-else>
+          <div
+            v-else
+            class="divide-y divide-default"
+          >
             <div
               v-if="data?.image && !imageFailed"
-              class="aspect-[1.91/1] w-full overflow-hidden border-b border-(--app-border) bg-muted/20"
+              class="aspect-[1.91/1] w-full overflow-hidden bg-muted/15"
             >
               <img
                 :src="data.image"
@@ -510,29 +514,8 @@ onBeforeUnmount(() => {
               >
             </div>
 
-            <div class="p-3.5 sm:p-4 space-y-1.5">
-              <div class="flex items-center justify-between gap-2">
-                <div class="flex items-center gap-2 min-w-0">
-                  <img
-                    v-if="data?.favicon"
-                    :src="data.favicon"
-                    alt=""
-                    class="size-3.5 shrink-0 object-contain"
-                    @error="($event.target as HTMLImageElement).style.display = 'none'"
-                  >
-                  <span class="font-mono text-[10px] uppercase tracking-wider text-primary truncate">
-                    {{ data?.siteName || cleanHost }}
-                  </span>
-                </div>
-
-                <UIcon
-                  name="i-lucide-external-link"
-                  class="size-3 text-muted shrink-0"
-                  aria-hidden="true"
-                />
-              </div>
-
-              <p class="font-display text-xs sm:text-sm font-bold text-highlighted leading-snug line-clamp-2">
+            <div class="p-3.5 sm:p-4 space-y-1.5 bg-transparent">
+              <p class="font-display text-xs sm:text-sm font-bold text-highlighted group-hover/preview:text-primary transition-colors leading-snug line-clamp-2">
                 {{ data?.title || cleanHost }}
               </p>
 
@@ -542,10 +525,20 @@ onBeforeUnmount(() => {
               >
                 {{ data.description }}
               </p>
+            </div>
 
-              <p class="pt-1 font-mono text-[10px] text-muted/80 truncate">
+            <div class="px-3.5 py-2 bg-muted/15 flex items-center justify-between gap-2 font-mono text-[10px]">
+              <span class="text-muted truncate">
                 {{ data?.hostname || cleanHost }}
-              </p>
+              </span>
+              <span class="inline-flex items-center gap-1 uppercase tracking-wider text-primary font-semibold shrink-0">
+                <span>Open</span>
+                <UIcon
+                  name="i-lucide-arrow-up-right"
+                  class="size-3 transition-transform duration-200 group-hover/preview:translate-x-0.5 group-hover/preview:-translate-y-0.5"
+                  aria-hidden="true"
+                />
+              </span>
             </div>
           </div>
         </a>

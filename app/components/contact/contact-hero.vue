@@ -213,7 +213,7 @@ async function copyEmail() {
             idx === 2 ? 'max-lg:border-t max-lg:border-default' : '',
           ]"
         >
-          <UiAppLink
+          <NuxtLink
             :to="channel.url"
             class="group w-full px-4 py-4 sm:px-6 sm:py-5 flex items-center justify-between gap-3 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary"
           >
@@ -237,7 +237,7 @@ async function copyEmail() {
               aria-hidden="true"
             />
             <span class="sr-only">(opens in a new tab)</span>
-          </UiAppLink>
+          </NuxtLink>
         </div>
       </div>
     </div>
