@@ -1,0 +1,843 @@
+<svg
+  width="298"
+  height="64"
+  viewBox="0 0 298 64"
+  fill="none"
+  xmlns="http://www.w3.org/2000/svg"
+  role="img"
+  aria-label="Yebei-Gideon Blueprint Pixel Logo"
+
+  <g>
+    <rect x="0.5" y="0.5" width="63" height="63" fill="#0F172A" stroke="#1E293B" stroke-width="1" />
+    <g stroke="#1E293B" stroke-width="1">
+      <line x1="21.5" y1="1" x2="21.5" y2="63" />
+      <line x1="42.5" y1="1" x2="42.5" y2="63" />
+      <line x1="1" y1="21.5" x2="63" y2="21.5" />
+      <line x1="1" y1="42.5" x2="63" y2="42.5" />
+    </g>
+    <path d="M32 3V8M32 56V61M3 32H8M56 32H61" stroke="#334155" stroke-width="1" />
+
+    <g transform="translate(2, 2) scale(5)">
+
+      <rect x="10" y="1" width="1" height="1" fill="#00DC82">
+        <animate
+          attributeName="opacity"
+          values="1;1;0.2;0.2;1"
+          keyTimes="0;0.49;0.5;0.99;1"
+          dur="1.8s"
+          repeatCount="indefinite"
+        />
+      </rect>
+      <rect x="1" y="2" width="1" height="1" fill="#00DC82">
+        <animate attributeName="opacity" from="0" to="1" dur="0.08s" begin="0.040s" fill="freeze" />
+      </rect>
+      <rect x="4" y="2" width="1" height="1" fill="#00DC82">
+        <animate attributeName="opacity" from="0" to="1" dur="0.08s" begin="0.062s" fill="freeze" />
+      </rect>
+      <rect x="1" y="3" width="1" height="1" fill="#00DC82">
+        <animate attributeName="opacity" from="0" to="1" dur="0.08s" begin="0.084s" fill="freeze" />
+      </rect>
+      <rect x="4" y="3" width="1" height="1" fill="#00DC82">
+        <animate attributeName="opacity" from="0" to="1" dur="0.08s" begin="0.106s" fill="freeze" />
+      </rect>
+      <rect x="2" y="4" width="1" height="1" fill="#00DC82">
+        <animate attributeName="opacity" from="0" to="1" dur="0.08s" begin="0.128s" fill="freeze" />
+      </rect>
+      <rect x="3" y="4" width="1" height="1" fill="#00DC82">
+        <animate attributeName="opacity" from="0" to="1" dur="0.08s" begin="0.150s" fill="freeze" />
+      </rect>
+      <rect x="2" y="5" width="1" height="1" fill="#00DC82">
+        <animate attributeName="opacity" from="0" to="1" dur="0.08s" begin="0.172s" fill="freeze" />
+      </rect>
+      <rect x="3" y="5" width="1" height="1" fill="#00DC82">
+        <animate attributeName="opacity" from="0" to="1" dur="0.08s" begin="0.194s" fill="freeze" />
+      </rect>
+      <rect x="2" y="6" width="1" height="1" fill="#00DC82">
+        <animate attributeName="opacity" from="0" to="1" dur="0.08s" begin="0.216s" fill="freeze" />
+      </rect>
+      <rect x="2" y="7" width="1" height="1" fill="#00DC82">
+        <animate attributeName="opacity" from="0" to="1" dur="0.08s" begin="0.238s" fill="freeze" />
+      </rect>
+      <rect x="2" y="8" width="1" height="1" fill="#00DC82">
+        <animate attributeName="opacity" from="0" to="1" dur="0.08s" begin="0.260s" fill="freeze" />
+      </rect>
+      <rect x="2" y="9" width="1" height="1" fill="#00DC82">
+        <animate attributeName="opacity" from="0" to="1" dur="0.08s" begin="0.282s" fill="freeze" />
+      </rect>
+
+      <rect x="7" y="2" width="1" height="1" fill="#F8FAFC">
+        <animate attributeName="opacity" from="0" to="1" dur="0.08s" begin="0.220s" fill="freeze" />
+      </rect>
+      <rect x="8" y="2" width="1" height="1" fill="#F8FAFC">
+        <animate attributeName="opacity" from="0" to="1" dur="0.08s" begin="0.238s" fill="freeze" />
+      </rect>
+      <rect x="9" y="2" width="1" height="1" fill="#F8FAFC">
+        <animate attributeName="opacity" from="0" to="1" dur="0.08s" begin="0.256s" fill="freeze" />
+      </rect>
+      <rect x="10" y="2" width="1" height="1" fill="#F8FAFC">
+        <animate attributeName="opacity" from="0" to="1" dur="0.08s" begin="0.274s" fill="freeze" />
+      </rect>
+      <rect x="6" y="3" width="1" height="1" fill="#F8FAFC">
+        <animate attributeName="opacity" from="0" to="1" dur="0.08s" begin="0.292s" fill="freeze" />
+      </rect>
+      <rect x="10" y="3" width="1" height="1" fill="#F8FAFC">
+        <animate attributeName="opacity" from="0" to="1" dur="0.08s" begin="0.310s" fill="freeze" />
+      </rect>
+      <rect x="6" y="4" width="1" height="1" fill="#F8FAFC">
+        <animate attributeName="opacity" from="0" to="1" dur="0.08s" begin="0.328s" fill="freeze" />
+      </rect>
+      <rect x="6" y="5" width="1" height="1" fill="#F8FAFC">
+        <animate attributeName="opacity" from="0" to="1" dur="0.08s" begin="0.346s" fill="freeze" />
+      </rect>
+      <rect x="6" y="6" width="1" height="1" fill="#F8FAFC">
+        <animate attributeName="opacity" from="0" to="1" dur="0.08s" begin="0.364s" fill="freeze" />
+      </rect>
+      <rect x="8" y="6" width="1" height="1" fill="#F8FAFC">
+        <animate attributeName="opacity" from="0" to="1" dur="0.08s" begin="0.382s" fill="freeze" />
+      </rect>
+      <rect x="9" y="6" width="1" height="1" fill="#F8FAFC">
+        <animate attributeName="opacity" from="0" to="1" dur="0.08s" begin="0.400s" fill="freeze" />
+      </rect>
+      <rect x="10" y="6" width="1" height="1" fill="#F8FAFC">
+        <animate attributeName="opacity" from="0" to="1" dur="0.08s" begin="0.418s" fill="freeze" />
+      </rect>
+      <rect x="6" y="7" width="1" height="1" fill="#F8FAFC">
+        <animate attributeName="opacity" from="0" to="1" dur="0.08s" begin="0.436s" fill="freeze" />
+      </rect>
+      <rect x="10" y="7" width="1" height="1" fill="#F8FAFC">
+        <animate attributeName="opacity" from="0" to="1" dur="0.08s" begin="0.454s" fill="freeze" />
+      </rect>
+      <rect x="6" y="8" width="1" height="1" fill="#F8FAFC">
+        <animate attributeName="opacity" from="0" to="1" dur="0.08s" begin="0.472s" fill="freeze" />
+      </rect>
+      <rect x="10" y="8" width="1" height="1" fill="#F8FAFC">
+        <animate attributeName="opacity" from="0" to="1" dur="0.08s" begin="0.490s" fill="freeze" />
+      </rect>
+      <rect x="7" y="9" width="1" height="1" fill="#F8FAFC">
+        <animate attributeName="opacity" from="0" to="1" dur="0.08s" begin="0.508s" fill="freeze" />
+      </rect>
+      <rect x="8" y="9" width="1" height="1" fill="#F8FAFC">
+        <animate attributeName="opacity" from="0" to="1" dur="0.08s" begin="0.526s" fill="freeze" />
+      </rect>
+      <rect x="9" y="9" width="1" height="1" fill="#F8FAFC">
+        <animate attributeName="opacity" from="0" to="1" dur="0.08s" begin="0.544s" fill="freeze" />
+      </rect>
+      <rect x="10" y="9" width="1" height="1" fill="#F8FAFC">
+        <animate attributeName="opacity" from="0" to="1" dur="0.08s" begin="0.562s" fill="freeze" />
+      </rect>
+    </g>
+    <rect x="1" y="1" width="62" height="2" fill="#00DC82" opacity="0.55">
+      <animateTransform
+        attributeName="transform"
+        type="translate"
+        from="0 0"
+        to="0 60"
+        dur="3.2s"
+        repeatCount="indefinite"
+      />
+      <animate
+        attributeName="opacity"
+        values="0;0.75;0.75;0"
+        keyTimes="0;0.1;0.9;1"
+        dur="3.2s"
+        repeatCount="indefinite"
+      />
+    </rect>
+  </g>
+  <g transform="translate(82, 0)">
+    <rect x="0" y="12" width="3" height="3" fill="#F8FAFC">
+      <animate attributeName="opacity" from="0" to="1" dur="0.06s" begin="0.160s" fill="freeze" />
+    </rect>
+    <rect x="12" y="12" width="3" height="3" fill="#F8FAFC">
+      <animate attributeName="opacity" from="0" to="1" dur="0.06s" begin="0.160s" fill="freeze" />
+    </rect>
+    <rect x="0" y="15" width="3" height="3" fill="#F8FAFC">
+      <animate attributeName="opacity" from="0" to="1" dur="0.06s" begin="0.160s" fill="freeze" />
+    </rect>
+    <rect x="12" y="15" width="3" height="3" fill="#F8FAFC">
+      <animate attributeName="opacity" from="0" to="1" dur="0.06s" begin="0.160s" fill="freeze" />
+    </rect>
+    <rect x="3" y="18" width="3" height="3" fill="#F8FAFC">
+      <animate attributeName="opacity" from="0" to="1" dur="0.06s" begin="0.160s" fill="freeze" />
+    </rect>
+    <rect x="9" y="18" width="3" height="3" fill="#F8FAFC">
+      <animate attributeName="opacity" from="0" to="1" dur="0.06s" begin="0.160s" fill="freeze" />
+    </rect>
+    <rect x="6" y="21" width="3" height="3" fill="#F8FAFC">
+      <animate attributeName="opacity" from="0" to="1" dur="0.06s" begin="0.160s" fill="freeze" />
+    </rect>
+    <rect x="6" y="24" width="3" height="3" fill="#F8FAFC">
+      <animate attributeName="opacity" from="0" to="1" dur="0.06s" begin="0.160s" fill="freeze" />
+    </rect>
+    <rect x="6" y="27" width="3" height="3" fill="#F8FAFC">
+      <animate attributeName="opacity" from="0" to="1" dur="0.06s" begin="0.160s" fill="freeze" />
+    </rect>
+    <rect x="6" y="30" width="3" height="3" fill="#F8FAFC">
+      <animate attributeName="opacity" from="0" to="1" dur="0.06s" begin="0.160s" fill="freeze" />
+    </rect>
+    <rect x="21" y="18" width="3" height="3" fill="#F8FAFC">
+      <animate attributeName="opacity" from="0" to="1" dur="0.06s" begin="0.192s" fill="freeze" />
+    </rect>
+    <rect x="24" y="18" width="3" height="3" fill="#F8FAFC">
+      <animate attributeName="opacity" from="0" to="1" dur="0.06s" begin="0.192s" fill="freeze" />
+    </rect>
+    <rect x="27" y="18" width="3" height="3" fill="#F8FAFC">
+      <animate attributeName="opacity" from="0" to="1" dur="0.06s" begin="0.192s" fill="freeze" />
+    </rect>
+    <rect x="18" y="21" width="3" height="3" fill="#F8FAFC">
+      <animate attributeName="opacity" from="0" to="1" dur="0.06s" begin="0.192s" fill="freeze" />
+    </rect>
+    <rect x="30" y="21" width="3" height="3" fill="#F8FAFC">
+      <animate attributeName="opacity" from="0" to="1" dur="0.06s" begin="0.192s" fill="freeze" />
+    </rect>
+    <rect x="18" y="24" width="3" height="3" fill="#F8FAFC">
+      <animate attributeName="opacity" from="0" to="1" dur="0.06s" begin="0.192s" fill="freeze" />
+    </rect>
+    <rect x="21" y="24" width="3" height="3" fill="#F8FAFC">
+      <animate attributeName="opacity" from="0" to="1" dur="0.06s" begin="0.192s" fill="freeze" />
+    </rect>
+    <rect x="24" y="24" width="3" height="3" fill="#F8FAFC">
+      <animate attributeName="opacity" from="0" to="1" dur="0.06s" begin="0.192s" fill="freeze" />
+    </rect>
+    <rect x="27" y="24" width="3" height="3" fill="#F8FAFC">
+      <animate attributeName="opacity" from="0" to="1" dur="0.06s" begin="0.192s" fill="freeze" />
+    </rect>
+    <rect x="30" y="24" width="3" height="3" fill="#F8FAFC">
+      <animate attributeName="opacity" from="0" to="1" dur="0.06s" begin="0.192s" fill="freeze" />
+    </rect>
+    <rect x="18" y="27" width="3" height="3" fill="#F8FAFC">
+      <animate attributeName="opacity" from="0" to="1" dur="0.06s" begin="0.192s" fill="freeze" />
+    </rect>
+    <rect x="21" y="30" width="3" height="3" fill="#F8FAFC">
+      <animate attributeName="opacity" from="0" to="1" dur="0.06s" begin="0.192s" fill="freeze" />
+    </rect>
+    <rect x="24" y="30" width="3" height="3" fill="#F8FAFC">
+      <animate attributeName="opacity" from="0" to="1" dur="0.06s" begin="0.192s" fill="freeze" />
+    </rect>
+    <rect x="27" y="30" width="3" height="3" fill="#F8FAFC">
+      <animate attributeName="opacity" from="0" to="1" dur="0.06s" begin="0.192s" fill="freeze" />
+    </rect>
+    <rect x="36" y="12" width="3" height="3" fill="#F8FAFC">
+      <animate attributeName="opacity" from="0" to="1" dur="0.06s" begin="0.224s" fill="freeze" />
+    </rect>
+    <rect x="36" y="15" width="3" height="3" fill="#F8FAFC">
+      <animate attributeName="opacity" from="0" to="1" dur="0.06s" begin="0.224s" fill="freeze" />
+    </rect>
+    <rect x="36" y="18" width="3" height="3" fill="#F8FAFC">
+      <animate attributeName="opacity" from="0" to="1" dur="0.06s" begin="0.224s" fill="freeze" />
+    </rect>
+    <rect x="42" y="18" width="3" height="3" fill="#F8FAFC">
+      <animate attributeName="opacity" from="0" to="1" dur="0.06s" begin="0.224s" fill="freeze" />
+    </rect>
+    <rect x="45" y="18" width="3" height="3" fill="#F8FAFC">
+      <animate attributeName="opacity" from="0" to="1" dur="0.06s" begin="0.224s" fill="freeze" />
+    </rect>
+    <rect x="36" y="21" width="3" height="3" fill="#F8FAFC">
+      <animate attributeName="opacity" from="0" to="1" dur="0.06s" begin="0.224s" fill="freeze" />
+    </rect>
+    <rect x="39" y="21" width="3" height="3" fill="#F8FAFC">
+      <animate attributeName="opacity" from="0" to="1" dur="0.06s" begin="0.224s" fill="freeze" />
+    </rect>
+    <rect x="48" y="21" width="3" height="3" fill="#F8FAFC">
+      <animate attributeName="opacity" from="0" to="1" dur="0.06s" begin="0.224s" fill="freeze" />
+    </rect>
+    <rect x="36" y="24" width="3" height="3" fill="#F8FAFC">
+      <animate attributeName="opacity" from="0" to="1" dur="0.06s" begin="0.224s" fill="freeze" />
+    </rect>
+    <rect x="48" y="24" width="3" height="3" fill="#F8FAFC">
+      <animate attributeName="opacity" from="0" to="1" dur="0.06s" begin="0.224s" fill="freeze" />
+    </rect>
+    <rect x="36" y="27" width="3" height="3" fill="#F8FAFC">
+      <animate attributeName="opacity" from="0" to="1" dur="0.06s" begin="0.224s" fill="freeze" />
+    </rect>
+    <rect x="39" y="27" width="3" height="3" fill="#F8FAFC">
+      <animate attributeName="opacity" from="0" to="1" dur="0.06s" begin="0.224s" fill="freeze" />
+    </rect>
+    <rect x="48" y="27" width="3" height="3" fill="#F8FAFC">
+      <animate attributeName="opacity" from="0" to="1" dur="0.06s" begin="0.224s" fill="freeze" />
+    </rect>
+    <rect x="36" y="30" width="3" height="3" fill="#F8FAFC">
+      <animate attributeName="opacity" from="0" to="1" dur="0.06s" begin="0.224s" fill="freeze" />
+    </rect>
+    <rect x="42" y="30" width="3" height="3" fill="#F8FAFC">
+      <animate attributeName="opacity" from="0" to="1" dur="0.06s" begin="0.224s" fill="freeze" />
+    </rect>
+    <rect x="45" y="30" width="3" height="3" fill="#F8FAFC">
+      <animate attributeName="opacity" from="0" to="1" dur="0.06s" begin="0.224s" fill="freeze" />
+    </rect>
+    <rect x="57" y="18" width="3" height="3" fill="#F8FAFC">
+      <animate attributeName="opacity" from="0" to="1" dur="0.06s" begin="0.256s" fill="freeze" />
+    </rect>
+    <rect x="60" y="18" width="3" height="3" fill="#F8FAFC">
+      <animate attributeName="opacity" from="0" to="1" dur="0.06s" begin="0.256s" fill="freeze" />
+    </rect>
+    <rect x="63" y="18" width="3" height="3" fill="#F8FAFC">
+      <animate attributeName="opacity" from="0" to="1" dur="0.06s" begin="0.256s" fill="freeze" />
+    </rect>
+    <rect x="54" y="21" width="3" height="3" fill="#F8FAFC">
+      <animate attributeName="opacity" from="0" to="1" dur="0.06s" begin="0.256s" fill="freeze" />
+    </rect>
+    <rect x="66" y="21" width="3" height="3" fill="#F8FAFC">
+      <animate attributeName="opacity" from="0" to="1" dur="0.06s" begin="0.256s" fill="freeze" />
+    </rect>
+    <rect x="54" y="24" width="3" height="3" fill="#F8FAFC">
+      <animate attributeName="opacity" from="0" to="1" dur="0.06s" begin="0.256s" fill="freeze" />
+    </rect>
+    <rect x="57" y="24" width="3" height="3" fill="#F8FAFC">
+      <animate attributeName="opacity" from="0" to="1" dur="0.06s" begin="0.256s" fill="freeze" />
+    </rect>
+    <rect x="60" y="24" width="3" height="3" fill="#F8FAFC">
+      <animate attributeName="opacity" from="0" to="1" dur="0.06s" begin="0.256s" fill="freeze" />
+    </rect>
+    <rect x="63" y="24" width="3" height="3" fill="#F8FAFC">
+      <animate attributeName="opacity" from="0" to="1" dur="0.06s" begin="0.256s" fill="freeze" />
+    </rect>
+    <rect x="66" y="24" width="3" height="3" fill="#F8FAFC">
+      <animate attributeName="opacity" from="0" to="1" dur="0.06s" begin="0.256s" fill="freeze" />
+    </rect>
+    <rect x="54" y="27" width="3" height="3" fill="#F8FAFC">
+      <animate attributeName="opacity" from="0" to="1" dur="0.06s" begin="0.256s" fill="freeze" />
+    </rect>
+    <rect x="57" y="30" width="3" height="3" fill="#F8FAFC">
+      <animate attributeName="opacity" from="0" to="1" dur="0.06s" begin="0.256s" fill="freeze" />
+    </rect>
+    <rect x="60" y="30" width="3" height="3" fill="#F8FAFC">
+      <animate attributeName="opacity" from="0" to="1" dur="0.06s" begin="0.256s" fill="freeze" />
+    </rect>
+    <rect x="63" y="30" width="3" height="3" fill="#F8FAFC">
+      <animate attributeName="opacity" from="0" to="1" dur="0.06s" begin="0.256s" fill="freeze" />
+    </rect>
+    <rect x="75" y="12" width="3" height="3" fill="#F8FAFC">
+      <animate attributeName="opacity" from="0" to="1" dur="0.06s" begin="0.288s" fill="freeze" />
+    </rect>
+    <rect x="72" y="18" width="3" height="3" fill="#F8FAFC">
+      <animate attributeName="opacity" from="0" to="1" dur="0.06s" begin="0.288s" fill="freeze" />
+    </rect>
+    <rect x="75" y="18" width="3" height="3" fill="#F8FAFC">
+      <animate attributeName="opacity" from="0" to="1" dur="0.06s" begin="0.288s" fill="freeze" />
+    </rect>
+    <rect x="75" y="21" width="3" height="3" fill="#F8FAFC">
+      <animate attributeName="opacity" from="0" to="1" dur="0.06s" begin="0.288s" fill="freeze" />
+    </rect>
+    <rect x="75" y="24" width="3" height="3" fill="#F8FAFC">
+      <animate attributeName="opacity" from="0" to="1" dur="0.06s" begin="0.288s" fill="freeze" />
+    </rect>
+    <rect x="75" y="27" width="3" height="3" fill="#F8FAFC">
+      <animate attributeName="opacity" from="0" to="1" dur="0.06s" begin="0.288s" fill="freeze" />
+    </rect>
+    <rect x="72" y="30" width="3" height="3" fill="#F8FAFC">
+      <animate attributeName="opacity" from="0" to="1" dur="0.06s" begin="0.288s" fill="freeze" />
+    </rect>
+    <rect x="75" y="30" width="3" height="3" fill="#F8FAFC">
+      <animate attributeName="opacity" from="0" to="1" dur="0.06s" begin="0.288s" fill="freeze" />
+    </rect>
+    <rect x="78" y="30" width="3" height="3" fill="#F8FAFC">
+      <animate attributeName="opacity" from="0" to="1" dur="0.06s" begin="0.288s" fill="freeze" />
+    </rect>
+    <rect x="84" y="21" width="3" height="3" fill="#00DC82">
+      <animate attributeName="opacity" from="0" to="1" dur="0.06s" begin="0.320s" fill="freeze" />
+    </rect>
+    <rect x="87" y="21" width="3" height="3" fill="#00DC82">
+      <animate attributeName="opacity" from="0" to="1" dur="0.06s" begin="0.320s" fill="freeze" />
+    </rect>
+    <rect x="90" y="21" width="3" height="3" fill="#00DC82">
+      <animate attributeName="opacity" from="0" to="1" dur="0.06s" begin="0.320s" fill="freeze" />
+    </rect>
+    <rect x="93" y="21" width="3" height="3" fill="#00DC82">
+      <animate attributeName="opacity" from="0" to="1" dur="0.06s" begin="0.320s" fill="freeze" />
+    </rect>
+    <rect x="102" y="12" width="3" height="3" fill="#F8FAFC">
+      <animate attributeName="opacity" from="0" to="1" dur="0.06s" begin="0.352s" fill="freeze" />
+    </rect>
+    <rect x="105" y="12" width="3" height="3" fill="#F8FAFC">
+      <animate attributeName="opacity" from="0" to="1" dur="0.06s" begin="0.352s" fill="freeze" />
+    </rect>
+    <rect x="108" y="12" width="3" height="3" fill="#F8FAFC">
+      <animate attributeName="opacity" from="0" to="1" dur="0.06s" begin="0.352s" fill="freeze" />
+    </rect>
+    <rect x="99" y="15" width="3" height="3" fill="#F8FAFC">
+      <animate attributeName="opacity" from="0" to="1" dur="0.06s" begin="0.352s" fill="freeze" />
+    </rect>
+    <rect x="111" y="15" width="3" height="3" fill="#F8FAFC">
+      <animate attributeName="opacity" from="0" to="1" dur="0.06s" begin="0.352s" fill="freeze" />
+    </rect>
+    <rect x="99" y="18" width="3" height="3" fill="#F8FAFC">
+      <animate attributeName="opacity" from="0" to="1" dur="0.06s" begin="0.352s" fill="freeze" />
+    </rect>
+    <rect x="99" y="21" width="3" height="3" fill="#F8FAFC">
+      <animate attributeName="opacity" from="0" to="1" dur="0.06s" begin="0.352s" fill="freeze" />
+    </rect>
+    <rect x="105" y="21" width="3" height="3" fill="#F8FAFC">
+      <animate attributeName="opacity" from="0" to="1" dur="0.06s" begin="0.352s" fill="freeze" />
+    </rect>
+    <rect x="108" y="21" width="3" height="3" fill="#F8FAFC">
+      <animate attributeName="opacity" from="0" to="1" dur="0.06s" begin="0.352s" fill="freeze" />
+    </rect>
+    <rect x="111" y="21" width="3" height="3" fill="#F8FAFC">
+      <animate attributeName="opacity" from="0" to="1" dur="0.06s" begin="0.352s" fill="freeze" />
+    </rect>
+    <rect x="99" y="24" width="3" height="3" fill="#F8FAFC">
+      <animate attributeName="opacity" from="0" to="1" dur="0.06s" begin="0.352s" fill="freeze" />
+    </rect>
+    <rect x="111" y="24" width="3" height="3" fill="#F8FAFC">
+      <animate attributeName="opacity" from="0" to="1" dur="0.06s" begin="0.352s" fill="freeze" />
+    </rect>
+    <rect x="99" y="27" width="3" height="3" fill="#F8FAFC">
+      <animate attributeName="opacity" from="0" to="1" dur="0.06s" begin="0.352s" fill="freeze" />
+    </rect>
+    <rect x="111" y="27" width="3" height="3" fill="#F8FAFC">
+      <animate attributeName="opacity" from="0" to="1" dur="0.06s" begin="0.352s" fill="freeze" />
+    </rect>
+    <rect x="102" y="30" width="3" height="3" fill="#F8FAFC">
+      <animate attributeName="opacity" from="0" to="1" dur="0.06s" begin="0.352s" fill="freeze" />
+    </rect>
+    <rect x="105" y="30" width="3" height="3" fill="#F8FAFC">
+      <animate attributeName="opacity" from="0" to="1" dur="0.06s" begin="0.352s" fill="freeze" />
+    </rect>
+    <rect x="108" y="30" width="3" height="3" fill="#F8FAFC">
+      <animate attributeName="opacity" from="0" to="1" dur="0.06s" begin="0.352s" fill="freeze" />
+    </rect>
+    <rect x="120" y="12" width="3" height="3" fill="#F8FAFC">
+      <animate attributeName="opacity" from="0" to="1" dur="0.06s" begin="0.384s" fill="freeze" />
+    </rect>
+    <rect x="117" y="18" width="3" height="3" fill="#F8FAFC">
+      <animate attributeName="opacity" from="0" to="1" dur="0.06s" begin="0.384s" fill="freeze" />
+    </rect>
+    <rect x="120" y="18" width="3" height="3" fill="#F8FAFC">
+      <animate attributeName="opacity" from="0" to="1" dur="0.06s" begin="0.384s" fill="freeze" />
+    </rect>
+    <rect x="120" y="21" width="3" height="3" fill="#F8FAFC">
+      <animate attributeName="opacity" from="0" to="1" dur="0.06s" begin="0.384s" fill="freeze" />
+    </rect>
+    <rect x="120" y="24" width="3" height="3" fill="#F8FAFC">
+      <animate attributeName="opacity" from="0" to="1" dur="0.06s" begin="0.384s" fill="freeze" />
+    </rect>
+    <rect x="120" y="27" width="3" height="3" fill="#F8FAFC">
+      <animate attributeName="opacity" from="0" to="1" dur="0.06s" begin="0.384s" fill="freeze" />
+    </rect>
+    <rect x="117" y="30" width="3" height="3" fill="#F8FAFC">
+      <animate attributeName="opacity" from="0" to="1" dur="0.06s" begin="0.384s" fill="freeze" />
+    </rect>
+    <rect x="120" y="30" width="3" height="3" fill="#F8FAFC">
+      <animate attributeName="opacity" from="0" to="1" dur="0.06s" begin="0.384s" fill="freeze" />
+    </rect>
+    <rect x="123" y="30" width="3" height="3" fill="#F8FAFC">
+      <animate attributeName="opacity" from="0" to="1" dur="0.06s" begin="0.384s" fill="freeze" />
+    </rect>
+    <rect x="141" y="12" width="3" height="3" fill="#F8FAFC">
+      <animate attributeName="opacity" from="0" to="1" dur="0.06s" begin="0.416s" fill="freeze" />
+    </rect>
+    <rect x="141" y="15" width="3" height="3" fill="#F8FAFC">
+      <animate attributeName="opacity" from="0" to="1" dur="0.06s" begin="0.416s" fill="freeze" />
+    </rect>
+    <rect x="132" y="18" width="3" height="3" fill="#F8FAFC">
+      <animate attributeName="opacity" from="0" to="1" dur="0.06s" begin="0.416s" fill="freeze" />
+    </rect>
+    <rect x="135" y="18" width="3" height="3" fill="#F8FAFC">
+      <animate attributeName="opacity" from="0" to="1" dur="0.06s" begin="0.416s" fill="freeze" />
+    </rect>
+    <rect x="141" y="18" width="3" height="3" fill="#F8FAFC">
+      <animate attributeName="opacity" from="0" to="1" dur="0.06s" begin="0.416s" fill="freeze" />
+    </rect>
+    <rect x="129" y="21" width="3" height="3" fill="#F8FAFC">
+      <animate attributeName="opacity" from="0" to="1" dur="0.06s" begin="0.416s" fill="freeze" />
+    </rect>
+    <rect x="138" y="21" width="3" height="3" fill="#F8FAFC">
+      <animate attributeName="opacity" from="0" to="1" dur="0.06s" begin="0.416s" fill="freeze" />
+    </rect>
+    <rect x="141" y="21" width="3" height="3" fill="#F8FAFC">
+      <animate attributeName="opacity" from="0" to="1" dur="0.06s" begin="0.416s" fill="freeze" />
+    </rect>
+    <rect x="129" y="24" width="3" height="3" fill="#F8FAFC">
+      <animate attributeName="opacity" from="0" to="1" dur="0.06s" begin="0.416s" fill="freeze" />
+    </rect>
+    <rect x="141" y="24" width="3" height="3" fill="#F8FAFC">
+      <animate attributeName="opacity" from="0" to="1" dur="0.06s" begin="0.416s" fill="freeze" />
+    </rect>
+    <rect x="129" y="27" width="3" height="3" fill="#F8FAFC">
+      <animate attributeName="opacity" from="0" to="1" dur="0.06s" begin="0.416s" fill="freeze" />
+    </rect>
+    <rect x="138" y="27" width="3" height="3" fill="#F8FAFC">
+      <animate attributeName="opacity" from="0" to="1" dur="0.06s" begin="0.416s" fill="freeze" />
+    </rect>
+    <rect x="141" y="27" width="3" height="3" fill="#F8FAFC">
+      <animate attributeName="opacity" from="0" to="1" dur="0.06s" begin="0.416s" fill="freeze" />
+    </rect>
+    <rect x="132" y="30" width="3" height="3" fill="#F8FAFC">
+      <animate attributeName="opacity" from="0" to="1" dur="0.06s" begin="0.416s" fill="freeze" />
+    </rect>
+    <rect x="135" y="30" width="3" height="3" fill="#F8FAFC">
+      <animate attributeName="opacity" from="0" to="1" dur="0.06s" begin="0.416s" fill="freeze" />
+    </rect>
+    <rect x="141" y="30" width="3" height="3" fill="#F8FAFC">
+      <animate attributeName="opacity" from="0" to="1" dur="0.06s" begin="0.416s" fill="freeze" />
+    </rect>
+    <rect x="150" y="18" width="3" height="3" fill="#F8FAFC">
+      <animate attributeName="opacity" from="0" to="1" dur="0.06s" begin="0.448s" fill="freeze" />
+    </rect>
+    <rect x="153" y="18" width="3" height="3" fill="#F8FAFC">
+      <animate attributeName="opacity" from="0" to="1" dur="0.06s" begin="0.448s" fill="freeze" />
+    </rect>
+    <rect x="156" y="18" width="3" height="3" fill="#F8FAFC">
+      <animate attributeName="opacity" from="0" to="1" dur="0.06s" begin="0.448s" fill="freeze" />
+    </rect>
+    <rect x="147" y="21" width="3" height="3" fill="#F8FAFC">
+      <animate attributeName="opacity" from="0" to="1" dur="0.06s" begin="0.448s" fill="freeze" />
+    </rect>
+    <rect x="159" y="21" width="3" height="3" fill="#F8FAFC">
+      <animate attributeName="opacity" from="0" to="1" dur="0.06s" begin="0.448s" fill="freeze" />
+    </rect>
+    <rect x="147" y="24" width="3" height="3" fill="#F8FAFC">
+      <animate attributeName="opacity" from="0" to="1" dur="0.06s" begin="0.448s" fill="freeze" />
+    </rect>
+    <rect x="150" y="24" width="3" height="3" fill="#F8FAFC">
+      <animate attributeName="opacity" from="0" to="1" dur="0.06s" begin="0.448s" fill="freeze" />
+    </rect>
+    <rect x="153" y="24" width="3" height="3" fill="#F8FAFC">
+      <animate attributeName="opacity" from="0" to="1" dur="0.06s" begin="0.448s" fill="freeze" />
+    </rect>
+    <rect x="156" y="24" width="3" height="3" fill="#F8FAFC">
+      <animate attributeName="opacity" from="0" to="1" dur="0.06s" begin="0.448s" fill="freeze" />
+    </rect>
+    <rect x="159" y="24" width="3" height="3" fill="#F8FAFC">
+      <animate attributeName="opacity" from="0" to="1" dur="0.06s" begin="0.448s" fill="freeze" />
+    </rect>
+    <rect x="147" y="27" width="3" height="3" fill="#F8FAFC">
+      <animate attributeName="opacity" from="0" to="1" dur="0.06s" begin="0.448s" fill="freeze" />
+    </rect>
+    <rect x="150" y="30" width="3" height="3" fill="#F8FAFC">
+      <animate attributeName="opacity" from="0" to="1" dur="0.06s" begin="0.448s" fill="freeze" />
+    </rect>
+    <rect x="153" y="30" width="3" height="3" fill="#F8FAFC">
+      <animate attributeName="opacity" from="0" to="1" dur="0.06s" begin="0.448s" fill="freeze" />
+    </rect>
+    <rect x="156" y="30" width="3" height="3" fill="#F8FAFC">
+      <animate attributeName="opacity" from="0" to="1" dur="0.06s" begin="0.448s" fill="freeze" />
+    </rect>
+    <rect x="168" y="18" width="3" height="3" fill="#F8FAFC">
+      <animate attributeName="opacity" from="0" to="1" dur="0.06s" begin="0.480s" fill="freeze" />
+    </rect>
+    <rect x="171" y="18" width="3" height="3" fill="#F8FAFC">
+      <animate attributeName="opacity" from="0" to="1" dur="0.06s" begin="0.480s" fill="freeze" />
+    </rect>
+    <rect x="174" y="18" width="3" height="3" fill="#F8FAFC">
+      <animate attributeName="opacity" from="0" to="1" dur="0.06s" begin="0.480s" fill="freeze" />
+    </rect>
+    <rect x="165" y="21" width="3" height="3" fill="#F8FAFC">
+      <animate attributeName="opacity" from="0" to="1" dur="0.06s" begin="0.480s" fill="freeze" />
+    </rect>
+    <rect x="177" y="21" width="3" height="3" fill="#F8FAFC">
+      <animate attributeName="opacity" from="0" to="1" dur="0.06s" begin="0.480s" fill="freeze" />
+    </rect>
+    <rect x="165" y="24" width="3" height="3" fill="#F8FAFC">
+      <animate attributeName="opacity" from="0" to="1" dur="0.06s" begin="0.480s" fill="freeze" />
+    </rect>
+    <rect x="177" y="24" width="3" height="3" fill="#F8FAFC">
+      <animate attributeName="opacity" from="0" to="1" dur="0.06s" begin="0.480s" fill="freeze" />
+    </rect>
+    <rect x="165" y="27" width="3" height="3" fill="#F8FAFC">
+      <animate attributeName="opacity" from="0" to="1" dur="0.06s" begin="0.480s" fill="freeze" />
+    </rect>
+    <rect x="177" y="27" width="3" height="3" fill="#F8FAFC">
+      <animate attributeName="opacity" from="0" to="1" dur="0.06s" begin="0.480s" fill="freeze" />
+    </rect>
+    <rect x="168" y="30" width="3" height="3" fill="#F8FAFC">
+      <animate attributeName="opacity" from="0" to="1" dur="0.06s" begin="0.480s" fill="freeze" />
+    </rect>
+    <rect x="171" y="30" width="3" height="3" fill="#F8FAFC">
+      <animate attributeName="opacity" from="0" to="1" dur="0.06s" begin="0.480s" fill="freeze" />
+    </rect>
+    <rect x="174" y="30" width="3" height="3" fill="#F8FAFC">
+      <animate attributeName="opacity" from="0" to="1" dur="0.06s" begin="0.480s" fill="freeze" />
+    </rect>
+    <rect x="183" y="18" width="3" height="3" fill="#F8FAFC">
+      <animate attributeName="opacity" from="0" to="1" dur="0.06s" begin="0.512s" fill="freeze" />
+    </rect>
+    <rect x="189" y="18" width="3" height="3" fill="#F8FAFC">
+      <animate attributeName="opacity" from="0" to="1" dur="0.06s" begin="0.512s" fill="freeze" />
+    </rect>
+    <rect x="192" y="18" width="3" height="3" fill="#F8FAFC">
+      <animate attributeName="opacity" from="0" to="1" dur="0.06s" begin="0.512s" fill="freeze" />
+    </rect>
+    <rect x="183" y="21" width="3" height="3" fill="#F8FAFC">
+      <animate attributeName="opacity" from="0" to="1" dur="0.06s" begin="0.512s" fill="freeze" />
+    </rect>
+    <rect x="186" y="21" width="3" height="3" fill="#F8FAFC">
+      <animate attributeName="opacity" from="0" to="1" dur="0.06s" begin="0.512s" fill="freeze" />
+    </rect>
+    <rect x="195" y="21" width="3" height="3" fill="#F8FAFC">
+      <animate attributeName="opacity" from="0" to="1" dur="0.06s" begin="0.512s" fill="freeze" />
+    </rect>
+    <rect x="183" y="24" width="3" height="3" fill="#F8FAFC">
+      <animate attributeName="opacity" from="0" to="1" dur="0.06s" begin="0.512s" fill="freeze" />
+    </rect>
+    <rect x="195" y="24" width="3" height="3" fill="#F8FAFC">
+      <animate attributeName="opacity" from="0" to="1" dur="0.06s" begin="0.512s" fill="freeze" />
+    </rect>
+    <rect x="183" y="27" width="3" height="3" fill="#F8FAFC">
+      <animate attributeName="opacity" from="0" to="1" dur="0.06s" begin="0.512s" fill="freeze" />
+    </rect>
+    <rect x="195" y="27" width="3" height="3" fill="#F8FAFC">
+      <animate attributeName="opacity" from="0" to="1" dur="0.06s" begin="0.512s" fill="freeze" />
+    </rect>
+    <rect x="183" y="30" width="3" height="3" fill="#F8FAFC">
+      <animate attributeName="opacity" from="0" to="1" dur="0.06s" begin="0.512s" fill="freeze" />
+    </rect>
+    <rect x="195" y="30" width="3" height="3" fill="#F8FAFC">
+      <animate attributeName="opacity" from="0" to="1" dur="0.06s" begin="0.512s" fill="freeze" />
+    </rect>
+
+    <rect x="204" y="12" width="6" height="21" fill="#00DC82">
+      <animate attributeName="x" from="0" to="204" dur="0.38s" begin="0.16s" fill="freeze" />
+      <animate
+        attributeName="opacity"
+        values="1;1;0;0"
+        keyTimes="0;0.49;0.5;1"
+        dur="1.05s"
+        begin="0.55s"
+        repeatCount="indefinite"
+      />
+    </rect>
+
+    <g>
+      <rect x="0.0" y="43.0" width="1.7" height="1.7" fill="#94A3B8" />
+      <rect x="1.7" y="43.0" width="1.7" height="1.7" fill="#94A3B8" />
+      <rect x="3.4" y="43.0" width="1.7" height="1.7" fill="#94A3B8" />
+      <rect x="0.0" y="44.7" width="1.7" height="1.7" fill="#94A3B8" />
+      <rect x="0.0" y="46.4" width="1.7" height="1.7" fill="#94A3B8" />
+      <rect x="1.7" y="46.4" width="1.7" height="1.7" fill="#94A3B8" />
+      <rect x="0.0" y="48.1" width="1.7" height="1.7" fill="#94A3B8" />
+      <rect x="0.0" y="49.8" width="1.7" height="1.7" fill="#94A3B8" />
+      <rect x="6.8" y="43.0" width="1.7" height="1.7" fill="#94A3B8" />
+      <rect x="10.2" y="43.0" width="1.7" height="1.7" fill="#94A3B8" />
+      <rect x="6.8" y="44.7" width="1.7" height="1.7" fill="#94A3B8" />
+      <rect x="10.2" y="44.7" width="1.7" height="1.7" fill="#94A3B8" />
+      <rect x="6.8" y="46.4" width="1.7" height="1.7" fill="#94A3B8" />
+      <rect x="10.2" y="46.4" width="1.7" height="1.7" fill="#94A3B8" />
+      <rect x="6.8" y="48.1" width="1.7" height="1.7" fill="#94A3B8" />
+      <rect x="10.2" y="48.1" width="1.7" height="1.7" fill="#94A3B8" />
+      <rect x="6.8" y="49.8" width="1.7" height="1.7" fill="#94A3B8" />
+      <rect x="8.5" y="49.8" width="1.7" height="1.7" fill="#94A3B8" />
+      <rect x="10.2" y="49.8" width="1.7" height="1.7" fill="#94A3B8" />
+      <rect x="13.6" y="43.0" width="1.7" height="1.7" fill="#94A3B8" />
+      <rect x="13.6" y="44.7" width="1.7" height="1.7" fill="#94A3B8" />
+      <rect x="13.6" y="46.4" width="1.7" height="1.7" fill="#94A3B8" />
+      <rect x="13.6" y="48.1" width="1.7" height="1.7" fill="#94A3B8" />
+      <rect x="13.6" y="49.8" width="1.7" height="1.7" fill="#94A3B8" />
+      <rect x="15.3" y="49.8" width="1.7" height="1.7" fill="#94A3B8" />
+      <rect x="17.0" y="49.8" width="1.7" height="1.7" fill="#94A3B8" />
+      <rect x="20.4" y="43.0" width="1.7" height="1.7" fill="#94A3B8" />
+      <rect x="20.4" y="44.7" width="1.7" height="1.7" fill="#94A3B8" />
+      <rect x="20.4" y="46.4" width="1.7" height="1.7" fill="#94A3B8" />
+      <rect x="20.4" y="48.1" width="1.7" height="1.7" fill="#94A3B8" />
+      <rect x="20.4" y="49.8" width="1.7" height="1.7" fill="#94A3B8" />
+      <rect x="22.1" y="49.8" width="1.7" height="1.7" fill="#94A3B8" />
+      <rect x="23.8" y="49.8" width="1.7" height="1.7" fill="#94A3B8" />
+      <rect x="27.2" y="49.8" width="1.7" height="1.7" fill="#94A3B8" />
+      <rect x="28.9" y="49.8" width="1.7" height="1.7" fill="#94A3B8" />
+      <rect x="30.6" y="49.8" width="1.7" height="1.7" fill="#94A3B8" />
+      <rect x="35.7" y="43.0" width="1.7" height="1.7" fill="#94A3B8" />
+      <rect x="37.4" y="43.0" width="1.7" height="1.7" fill="#94A3B8" />
+      <rect x="34.0" y="44.7" width="1.7" height="1.7" fill="#94A3B8" />
+      <rect x="35.7" y="46.4" width="1.7" height="1.7" fill="#94A3B8" />
+      <rect x="37.4" y="48.1" width="1.7" height="1.7" fill="#94A3B8" />
+      <rect x="34.0" y="49.8" width="1.7" height="1.7" fill="#94A3B8" />
+      <rect x="35.7" y="49.8" width="1.7" height="1.7" fill="#94A3B8" />
+      <rect x="40.8" y="43.0" width="1.7" height="1.7" fill="#94A3B8" />
+      <rect x="42.5" y="43.0" width="1.7" height="1.7" fill="#94A3B8" />
+      <rect x="44.2" y="43.0" width="1.7" height="1.7" fill="#94A3B8" />
+      <rect x="42.5" y="44.7" width="1.7" height="1.7" fill="#94A3B8" />
+      <rect x="42.5" y="46.4" width="1.7" height="1.7" fill="#94A3B8" />
+      <rect x="42.5" y="48.1" width="1.7" height="1.7" fill="#94A3B8" />
+      <rect x="42.5" y="49.8" width="1.7" height="1.7" fill="#94A3B8" />
+      <rect x="49.3" y="43.0" width="1.7" height="1.7" fill="#94A3B8" />
+      <rect x="47.6" y="44.7" width="1.7" height="1.7" fill="#94A3B8" />
+      <rect x="51.0" y="44.7" width="1.7" height="1.7" fill="#94A3B8" />
+      <rect x="47.6" y="46.4" width="1.7" height="1.7" fill="#94A3B8" />
+      <rect x="49.3" y="46.4" width="1.7" height="1.7" fill="#94A3B8" />
+      <rect x="51.0" y="46.4" width="1.7" height="1.7" fill="#94A3B8" />
+      <rect x="47.6" y="48.1" width="1.7" height="1.7" fill="#94A3B8" />
+      <rect x="51.0" y="48.1" width="1.7" height="1.7" fill="#94A3B8" />
+      <rect x="47.6" y="49.8" width="1.7" height="1.7" fill="#94A3B8" />
+      <rect x="51.0" y="49.8" width="1.7" height="1.7" fill="#94A3B8" />
+      <rect x="56.1" y="43.0" width="1.7" height="1.7" fill="#94A3B8" />
+      <rect x="57.8" y="43.0" width="1.7" height="1.7" fill="#94A3B8" />
+      <rect x="54.4" y="44.7" width="1.7" height="1.7" fill="#94A3B8" />
+      <rect x="54.4" y="46.4" width="1.7" height="1.7" fill="#94A3B8" />
+      <rect x="54.4" y="48.1" width="1.7" height="1.7" fill="#94A3B8" />
+      <rect x="56.1" y="49.8" width="1.7" height="1.7" fill="#94A3B8" />
+      <rect x="57.8" y="49.8" width="1.7" height="1.7" fill="#94A3B8" />
+      <rect x="61.2" y="43.0" width="1.7" height="1.7" fill="#94A3B8" />
+      <rect x="64.6" y="43.0" width="1.7" height="1.7" fill="#94A3B8" />
+      <rect x="61.2" y="44.7" width="1.7" height="1.7" fill="#94A3B8" />
+      <rect x="64.6" y="44.7" width="1.7" height="1.7" fill="#94A3B8" />
+      <rect x="61.2" y="46.4" width="1.7" height="1.7" fill="#94A3B8" />
+      <rect x="62.9" y="46.4" width="1.7" height="1.7" fill="#94A3B8" />
+      <rect x="61.2" y="48.1" width="1.7" height="1.7" fill="#94A3B8" />
+      <rect x="64.6" y="48.1" width="1.7" height="1.7" fill="#94A3B8" />
+      <rect x="61.2" y="49.8" width="1.7" height="1.7" fill="#94A3B8" />
+      <rect x="64.6" y="49.8" width="1.7" height="1.7" fill="#94A3B8" />
+      <rect x="68.0" y="49.8" width="1.7" height="1.7" fill="#94A3B8" />
+      <rect x="69.7" y="49.8" width="1.7" height="1.7" fill="#94A3B8" />
+      <rect x="71.4" y="49.8" width="1.7" height="1.7" fill="#94A3B8" />
+      <rect x="74.8" y="43.0" width="1.7" height="1.7" fill="#94A3B8" />
+      <rect x="76.5" y="43.0" width="1.7" height="1.7" fill="#94A3B8" />
+      <rect x="74.8" y="44.7" width="1.7" height="1.7" fill="#94A3B8" />
+      <rect x="78.2" y="44.7" width="1.7" height="1.7" fill="#94A3B8" />
+      <rect x="74.8" y="46.4" width="1.7" height="1.7" fill="#94A3B8" />
+      <rect x="78.2" y="46.4" width="1.7" height="1.7" fill="#94A3B8" />
+      <rect x="74.8" y="48.1" width="1.7" height="1.7" fill="#94A3B8" />
+      <rect x="78.2" y="48.1" width="1.7" height="1.7" fill="#94A3B8" />
+      <rect x="74.8" y="49.8" width="1.7" height="1.7" fill="#94A3B8" />
+      <rect x="76.5" y="49.8" width="1.7" height="1.7" fill="#94A3B8" />
+      <rect x="81.6" y="43.0" width="1.7" height="1.7" fill="#94A3B8" />
+      <rect x="83.3" y="43.0" width="1.7" height="1.7" fill="#94A3B8" />
+      <rect x="85.0" y="43.0" width="1.7" height="1.7" fill="#94A3B8" />
+      <rect x="81.6" y="44.7" width="1.7" height="1.7" fill="#94A3B8" />
+      <rect x="81.6" y="46.4" width="1.7" height="1.7" fill="#94A3B8" />
+      <rect x="83.3" y="46.4" width="1.7" height="1.7" fill="#94A3B8" />
+      <rect x="81.6" y="48.1" width="1.7" height="1.7" fill="#94A3B8" />
+      <rect x="81.6" y="49.8" width="1.7" height="1.7" fill="#94A3B8" />
+      <rect x="83.3" y="49.8" width="1.7" height="1.7" fill="#94A3B8" />
+      <rect x="85.0" y="49.8" width="1.7" height="1.7" fill="#94A3B8" />
+      <rect x="88.4" y="43.0" width="1.7" height="1.7" fill="#94A3B8" />
+      <rect x="91.8" y="43.0" width="1.7" height="1.7" fill="#94A3B8" />
+      <rect x="88.4" y="44.7" width="1.7" height="1.7" fill="#94A3B8" />
+      <rect x="91.8" y="44.7" width="1.7" height="1.7" fill="#94A3B8" />
+      <rect x="88.4" y="46.4" width="1.7" height="1.7" fill="#94A3B8" />
+      <rect x="91.8" y="46.4" width="1.7" height="1.7" fill="#94A3B8" />
+      <rect x="88.4" y="48.1" width="1.7" height="1.7" fill="#94A3B8" />
+      <rect x="91.8" y="48.1" width="1.7" height="1.7" fill="#94A3B8" />
+      <rect x="90.1" y="49.8" width="1.7" height="1.7" fill="#94A3B8" />
+      <rect x="103.7" y="43.0" width="1.7" height="1.7" fill="#94A3B8" />
+      <rect x="103.7" y="44.7" width="1.7" height="1.7" fill="#94A3B8" />
+      <rect x="102.0" y="46.4" width="1.7" height="1.7" fill="#94A3B8" />
+      <rect x="100.3" y="48.1" width="1.7" height="1.7" fill="#94A3B8" />
+      <rect x="100.3" y="49.8" width="1.7" height="1.7" fill="#94A3B8" />
+      <rect x="110.5" y="43.0" width="1.7" height="1.7" fill="#94A3B8" />
+      <rect x="110.5" y="44.7" width="1.7" height="1.7" fill="#94A3B8" />
+      <rect x="108.8" y="46.4" width="1.7" height="1.7" fill="#94A3B8" />
+      <rect x="107.1" y="48.1" width="1.7" height="1.7" fill="#94A3B8" />
+      <rect x="107.1" y="49.8" width="1.7" height="1.7" fill="#94A3B8" />
+      <rect x="119.0" y="43.0" width="1.7" height="1.7" fill="#94A3B8" />
+      <rect x="119.0" y="44.7" width="1.7" height="1.7" fill="#94A3B8" />
+      <rect x="119.0" y="46.4" width="1.7" height="1.7" fill="#94A3B8" />
+      <rect x="119.0" y="48.1" width="1.7" height="1.7" fill="#94A3B8" />
+      <rect x="119.0" y="49.8" width="1.7" height="1.7" fill="#94A3B8" />
+      <rect x="120.7" y="49.8" width="1.7" height="1.7" fill="#94A3B8" />
+      <rect x="122.4" y="49.8" width="1.7" height="1.7" fill="#94A3B8" />
+      <rect x="125.8" y="43.0" width="1.7" height="1.7" fill="#94A3B8" />
+      <rect x="127.5" y="43.0" width="1.7" height="1.7" fill="#94A3B8" />
+      <rect x="129.2" y="43.0" width="1.7" height="1.7" fill="#94A3B8" />
+      <rect x="127.5" y="44.7" width="1.7" height="1.7" fill="#94A3B8" />
+      <rect x="127.5" y="46.4" width="1.7" height="1.7" fill="#94A3B8" />
+      <rect x="127.5" y="48.1" width="1.7" height="1.7" fill="#94A3B8" />
+      <rect x="125.8" y="49.8" width="1.7" height="1.7" fill="#94A3B8" />
+      <rect x="127.5" y="49.8" width="1.7" height="1.7" fill="#94A3B8" />
+      <rect x="129.2" y="49.8" width="1.7" height="1.7" fill="#94A3B8" />
+      <rect x="132.6" y="43.0" width="1.7" height="1.7" fill="#94A3B8" />
+      <rect x="136.0" y="43.0" width="1.7" height="1.7" fill="#94A3B8" />
+      <rect x="132.6" y="44.7" width="1.7" height="1.7" fill="#94A3B8" />
+      <rect x="134.3" y="44.7" width="1.7" height="1.7" fill="#94A3B8" />
+      <rect x="136.0" y="44.7" width="1.7" height="1.7" fill="#94A3B8" />
+      <rect x="132.6" y="46.4" width="1.7" height="1.7" fill="#94A3B8" />
+      <rect x="134.3" y="46.4" width="1.7" height="1.7" fill="#94A3B8" />
+      <rect x="136.0" y="46.4" width="1.7" height="1.7" fill="#94A3B8" />
+      <rect x="132.6" y="48.1" width="1.7" height="1.7" fill="#94A3B8" />
+      <rect x="134.3" y="48.1" width="1.7" height="1.7" fill="#94A3B8" />
+      <rect x="136.0" y="48.1" width="1.7" height="1.7" fill="#94A3B8" />
+      <rect x="132.6" y="49.8" width="1.7" height="1.7" fill="#94A3B8" />
+      <rect x="136.0" y="49.8" width="1.7" height="1.7" fill="#94A3B8" />
+      <rect x="139.4" y="43.0" width="1.7" height="1.7" fill="#94A3B8" />
+      <rect x="142.8" y="43.0" width="1.7" height="1.7" fill="#94A3B8" />
+      <rect x="139.4" y="44.7" width="1.7" height="1.7" fill="#94A3B8" />
+      <rect x="142.8" y="44.7" width="1.7" height="1.7" fill="#94A3B8" />
+      <rect x="139.4" y="46.4" width="1.7" height="1.7" fill="#94A3B8" />
+      <rect x="142.8" y="46.4" width="1.7" height="1.7" fill="#94A3B8" />
+      <rect x="139.4" y="48.1" width="1.7" height="1.7" fill="#94A3B8" />
+      <rect x="142.8" y="48.1" width="1.7" height="1.7" fill="#94A3B8" />
+      <rect x="139.4" y="49.8" width="1.7" height="1.7" fill="#94A3B8" />
+      <rect x="141.1" y="49.8" width="1.7" height="1.7" fill="#94A3B8" />
+      <rect x="142.8" y="49.8" width="1.7" height="1.7" fill="#94A3B8" />
+      <rect x="146.2" y="43.0" width="1.7" height="1.7" fill="#94A3B8" />
+      <rect x="149.6" y="43.0" width="1.7" height="1.7" fill="#94A3B8" />
+      <rect x="146.2" y="44.7" width="1.7" height="1.7" fill="#94A3B8" />
+      <rect x="149.6" y="44.7" width="1.7" height="1.7" fill="#94A3B8" />
+      <rect x="147.9" y="46.4" width="1.7" height="1.7" fill="#94A3B8" />
+      <rect x="146.2" y="48.1" width="1.7" height="1.7" fill="#94A3B8" />
+      <rect x="149.6" y="48.1" width="1.7" height="1.7" fill="#94A3B8" />
+      <rect x="146.2" y="49.8" width="1.7" height="1.7" fill="#94A3B8" />
+      <rect x="149.6" y="49.8" width="1.7" height="1.7" fill="#94A3B8" />
+      <rect x="153.0" y="49.8" width="1.7" height="1.7" fill="#94A3B8" />
+      <rect x="154.7" y="49.8" width="1.7" height="1.7" fill="#94A3B8" />
+      <rect x="156.4" y="49.8" width="1.7" height="1.7" fill="#94A3B8" />
+      <rect x="161.5" y="43.0" width="1.7" height="1.7" fill="#94A3B8" />
+      <rect x="163.2" y="43.0" width="1.7" height="1.7" fill="#94A3B8" />
+      <rect x="159.8" y="44.7" width="1.7" height="1.7" fill="#94A3B8" />
+      <rect x="161.5" y="46.4" width="1.7" height="1.7" fill="#94A3B8" />
+      <rect x="163.2" y="48.1" width="1.7" height="1.7" fill="#94A3B8" />
+      <rect x="159.8" y="49.8" width="1.7" height="1.7" fill="#94A3B8" />
+      <rect x="161.5" y="49.8" width="1.7" height="1.7" fill="#94A3B8" />
+      <rect x="166.6" y="43.0" width="1.7" height="1.7" fill="#94A3B8" />
+      <rect x="170.0" y="43.0" width="1.7" height="1.7" fill="#94A3B8" />
+      <rect x="166.6" y="44.7" width="1.7" height="1.7" fill="#94A3B8" />
+      <rect x="170.0" y="44.7" width="1.7" height="1.7" fill="#94A3B8" />
+      <rect x="168.3" y="46.4" width="1.7" height="1.7" fill="#94A3B8" />
+      <rect x="168.3" y="48.1" width="1.7" height="1.7" fill="#94A3B8" />
+      <rect x="168.3" y="49.8" width="1.7" height="1.7" fill="#94A3B8" />
+      <rect x="175.1" y="43.0" width="1.7" height="1.7" fill="#94A3B8" />
+      <rect x="176.8" y="43.0" width="1.7" height="1.7" fill="#94A3B8" />
+      <rect x="173.4" y="44.7" width="1.7" height="1.7" fill="#94A3B8" />
+      <rect x="175.1" y="46.4" width="1.7" height="1.7" fill="#94A3B8" />
+      <rect x="176.8" y="48.1" width="1.7" height="1.7" fill="#94A3B8" />
+      <rect x="173.4" y="49.8" width="1.7" height="1.7" fill="#94A3B8" />
+      <rect x="175.1" y="49.8" width="1.7" height="1.7" fill="#94A3B8" />
+      <rect x="180.2" y="43.0" width="1.7" height="1.7" fill="#94A3B8" />
+      <rect x="181.9" y="43.0" width="1.7" height="1.7" fill="#94A3B8" />
+      <rect x="183.6" y="43.0" width="1.7" height="1.7" fill="#94A3B8" />
+      <rect x="181.9" y="44.7" width="1.7" height="1.7" fill="#94A3B8" />
+      <rect x="181.9" y="46.4" width="1.7" height="1.7" fill="#94A3B8" />
+      <rect x="181.9" y="48.1" width="1.7" height="1.7" fill="#94A3B8" />
+      <rect x="181.9" y="49.8" width="1.7" height="1.7" fill="#94A3B8" />
+      <rect x="187.0" y="43.0" width="1.7" height="1.7" fill="#94A3B8" />
+      <rect x="188.7" y="43.0" width="1.7" height="1.7" fill="#94A3B8" />
+      <rect x="190.4" y="43.0" width="1.7" height="1.7" fill="#94A3B8" />
+      <rect x="187.0" y="44.7" width="1.7" height="1.7" fill="#94A3B8" />
+      <rect x="187.0" y="46.4" width="1.7" height="1.7" fill="#94A3B8" />
+      <rect x="188.7" y="46.4" width="1.7" height="1.7" fill="#94A3B8" />
+      <rect x="187.0" y="48.1" width="1.7" height="1.7" fill="#94A3B8" />
+      <rect x="187.0" y="49.8" width="1.7" height="1.7" fill="#94A3B8" />
+      <rect x="188.7" y="49.8" width="1.7" height="1.7" fill="#94A3B8" />
+      <rect x="190.4" y="49.8" width="1.7" height="1.7" fill="#94A3B8" />
+      <rect x="193.8" y="43.0" width="1.7" height="1.7" fill="#94A3B8" />
+      <rect x="197.2" y="43.0" width="1.7" height="1.7" fill="#94A3B8" />
+      <rect x="193.8" y="44.7" width="1.7" height="1.7" fill="#94A3B8" />
+      <rect x="195.5" y="44.7" width="1.7" height="1.7" fill="#94A3B8" />
+      <rect x="197.2" y="44.7" width="1.7" height="1.7" fill="#94A3B8" />
+      <rect x="193.8" y="46.4" width="1.7" height="1.7" fill="#94A3B8" />
+      <rect x="195.5" y="46.4" width="1.7" height="1.7" fill="#94A3B8" />
+      <rect x="197.2" y="46.4" width="1.7" height="1.7" fill="#94A3B8" />
+      <rect x="193.8" y="48.1" width="1.7" height="1.7" fill="#94A3B8" />
+      <rect x="197.2" y="48.1" width="1.7" height="1.7" fill="#94A3B8" />
+      <rect x="193.8" y="49.8" width="1.7" height="1.7" fill="#94A3B8" />
+      <rect x="197.2" y="49.8" width="1.7" height="1.7" fill="#94A3B8" />
+      <rect x="202.3" y="43.0" width="1.7" height="1.7" fill="#94A3B8" />
+      <rect x="204.0" y="43.0" width="1.7" height="1.7" fill="#94A3B8" />
+      <rect x="200.6" y="44.7" width="1.7" height="1.7" fill="#94A3B8" />
+      <rect x="202.3" y="46.4" width="1.7" height="1.7" fill="#94A3B8" />
+      <rect x="204.0" y="48.1" width="1.7" height="1.7" fill="#94A3B8" />
+      <rect x="200.6" y="49.8" width="1.7" height="1.7" fill="#94A3B8" />
+      <rect x="202.3" y="49.8" width="1.7" height="1.7" fill="#94A3B8" />
+      <animate attributeName="opacity" from="0" to="1" dur="0.35s" begin="0.48s" fill="freeze" />
+      <animateTransform
+        attributeName="transform"
+        type="translate"
+        from="0 3"
+        to="0 0"
+        dur="0.35s"
+        begin="0.48s"
+        fill="freeze"
+      />
+    </g>
+  </g>
+</svg>
