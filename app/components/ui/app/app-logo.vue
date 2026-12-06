@@ -16,6 +16,7 @@ const props = withDefaults(defineProps<{
   animated?: boolean;
   replayOnHover?: boolean;
   interactive?: boolean;
+  framed?: boolean;
   to?: string;
 }>(), {
   preset: 'default',
@@ -29,6 +30,7 @@ const props = withDefaults(defineProps<{
   animated: true,
   replayOnHover: true,
   interactive: true,
+  framed: false,
   to: '/',
 });
 
@@ -241,10 +243,7 @@ function replay() {
       :class="[
         resolved.isStacked ? 'flex-col items-start' : 'flex-row items-center',
         resolved.dims.gap,
-        resolved.isMonoWordmark ? 'px-2.5 py-1.5 surface-panel border border-default' : '',
-        preset === 'terminal' ? 'px-2.5 py-1.5 surface-panel border border-default' : '',
-        preset === 'kernel' ? 'px-2.5 py-1.5 surface-panel border border-default' : '',
-        preset === 'blueprint' ? 'px-2.5 py-1.5 surface-panel border border-default' : '',
+        framed ? 'px-2.5 py-1.5 surface-panel border border-default' : '',
       ]"
     >
       <!-- ICON CELL -->
