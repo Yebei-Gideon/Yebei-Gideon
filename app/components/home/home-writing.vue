@@ -128,6 +128,7 @@ function reveal(delayMs: number) {
 
 <template>
   <section
+    id="blogs"
     aria-labelledby="writing-heading"
     class="pt-8 sm:pt-10 md:pt-12 lg:pt-16"
   >

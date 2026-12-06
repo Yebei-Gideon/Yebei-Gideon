@@ -76,7 +76,11 @@ const footerGroups = computed<FooterGroup[]>(() => [
     label: 'Work & Writing',
     links: [
       { label: 'Projects', to: '/projects' },
-      { label: 'Blogs', to: '/blogs' },
+      {
+        label: 'Blogs',
+        to: '/#blogs',
+        exactHash: true,
+      },
       { label: 'Contact', to: '/contact' },
     ],
   },

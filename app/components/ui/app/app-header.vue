@@ -43,9 +43,9 @@ const navItems = computed<NavigationMenuItem[]>(() => [
   },
   {
     label: 'Blogs',
-    to: '/blogs',
+    to: '/#blogs',
     icon: 'i-lucide-file-text',
-    active: isRouteActive('/blog'),
+    exactHash: true,
   },
   {
     label: 'Contact',
@@ -108,7 +108,7 @@ const headerMotion = computed(() =>
         variant="link"
         color="primary"
         :ui="{
-          link: 'px-3 py-2 text-muted hover:text-highlighted data-[active]:text-primary data-[active]:font-semibold',
+          link: 'px-3 py-2 text-muted hover:text-highlighted data-active:text-primary data-active:font-semibold',
         }"
       />
     </div>
@@ -170,7 +170,7 @@ const headerMotion = computed(() =>
           color="primary"
           :ui="{
             list: 'space-y-1',
-            link: 'py-2.5 px-3 border border-transparent data-[active]:border-primary/40 data-[active]:bg-primary/10 data-[active]:text-primary',
+            link: 'py-2.5 px-3 border border-transparent data-active:border-primary/40 data-active:bg-primary/10 data-active:text-primary',
             linkLeadingIcon: 'size-4',
           }"
         />
