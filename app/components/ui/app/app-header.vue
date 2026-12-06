@@ -22,10 +22,15 @@ const route = useRoute();
 const { isReduced } = useEditorialMotion();
 const { quote, refreshQuote, pending: quotePending } = useTechQuote();
 
+const isHydrated = ref(false);
 const mobileMenuOpen = ref(false);
 const isTabletOrUp = useMediaQuery('(min-width: 640px)');
 const { y: scrollY } = useWindowScroll();
 const isScrolled = computed(() => scrollY.value > 8);
+
+onMounted(() => {
+  isHydrated.value = true;
+});
 
 const quoteBoxRef = ref<HTMLElement | null>(null);
 const quoteMeasureRef = ref<HTMLElement | null>(null);
@@ -82,13 +87,16 @@ const userTimeZoneShort = computed(() => {
   }
 });
 
+const isBlogsHashActive = computed(() =>
+  isHydrated.value && route.path === '/' && route.hash === '#blogs');
+
 const navItems = computed<HeaderNavItem[]>(() => [
   {
     label: 'Home',
     to: '/',
     icon: 'i-lucide-home',
     index: '01',
-    active: route.path === '/' && route.hash !== '#blogs',
+    active: route.path === '/' && !isBlogsHashActive.value,
   },
   {
     label: 'About',
@@ -117,8 +125,7 @@ const navItems = computed<HeaderNavItem[]>(() => [
     icon: 'i-lucide-file-text',
     index: '05',
     isHash: true,
-    exactHash: true,
-    active: route.path === '/' && route.hash === '#blogs',
+    active: isBlogsHashActive.value,
   },
   {
     label: 'Contact',
@@ -292,7 +299,7 @@ const headerMotion = computed(() =>
             <div class="flex items-stretch divide-x divide-default ml-auto xl:ml-0 shrink-0">
               <UTooltip text="Switch color theme">
                 <div class="flex items-stretch">
-                  <UColorModeButton
+                  <UiAppThemeToggle
                     color="neutral"
                     variant="ghost"
                     aria-label="Toggle light or dark color theme"

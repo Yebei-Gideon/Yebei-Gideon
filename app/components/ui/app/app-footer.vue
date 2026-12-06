@@ -324,7 +324,7 @@ function scrollToTop() {
               </UTooltip>
 
               <UTooltip text="Switch color theme">
-                <UColorModeButton
+                <UiAppThemeToggle
                   color="neutral"
                   variant="ghost"
                   aria-label="Toggle light or dark color theme"
